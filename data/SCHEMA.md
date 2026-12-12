@@ -31,7 +31,7 @@ Other data files:
 - `about.json`: `{"<row>": "What the paper claims, in one or two sentences."}`
 - `disputes.json`: `{"<row>": "Our summary of the authors' position (only with their permission)."}`
 - `topics.json`: topic list and `tags`, e.g. `"row:1": ["withdrawal", "backtests"]` (up to two).
-- `checked.json`: the running screened count. Papers below Medium are counted here and never named.
+- `checked.json`: the running screened count, plus `cleared` (papers with nothing at Medium or above, listed as "No substantive error found"). Papers with a Medium or High finding are never listed here.
 - `site_updates.json`: changes to the website itself (newest first).
 - `custom_entries.json`: hand-written entry pages (rarely needed).
 - `writeups/<entry-id>.html`: optional longer write-up shown on the entry page.

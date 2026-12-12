@@ -12,7 +12,7 @@ Not investment advice. The site checks whether published results hold up; it nev
   `tools/head.html` and `tools/foot.html`, so the header, menu and "Not investment advice" notice are the same on
   every page. Edit the files in `pages/`, never the built copies at the top level.
 - `data/register_rows.json`: the register. Fields are in `data/SCHEMA.md` (including paper type, data used and conflict flag).
-- `data/checked.json`: the running "What we checked" count. Papers below Medium (3 of 6) are counted, never named.
+- `data/checked.json`: the running "What we checked" count and the `cleared` list (papers where nothing reached Medium, 3 of 6, shown as "No substantive error found").
 - `entries/<id>.html`, `entries.json`, `checked.html`, `topics/`, `updates.html`, `feed.xml`, `site-updates.xml`: built.
 - `report.html` and `subscribe.html` use Netlify Forms (`contact`, `updates`). Turn on form detection once in the Netlify project.
 - Comments: giscus on GitHub Discussions. Before launch, turn on Discussions in this repo and fill in

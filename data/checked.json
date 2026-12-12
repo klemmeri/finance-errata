@@ -1,7 +1,25 @@
 {
- "_about": "Running count for checked.html (tools/build.py). 'screened' = papers from the screening list that we have read and finished with, whatever the outcome. Papers with no finding, or a finding below Medium (3/6), are counted here and never named. Papers with a Medium or High finding are named only through their register entry, once the author has replied or three weeks have passed. 'with_authors' = findings sent and still inside the contact window (counted, not named). 'since' = date the screen began; 'updated' = date of the last change to these numbers.",
- "since": "",
+ "_about": "Running count for checked.html (tools/build.py). 'screened' = papers from the screening list that we have read and finished with, whatever the outcome. Papers whose checks found nothing at Medium (3/6) or above are listed in 'cleared' as 'No substantive error found' (policy from 12 Dec 2026). Papers with a Medium or High finding are never listed here; they are named only through a register entry, or counted and not named if the finding is not taken forward. Papers with a Medium or High finding are named only through their register entry, once the author has replied or three weeks have passed. 'with_authors' = findings sent and still inside the contact window (counted, not named). 'since' = date the screen began; 'updated' = date of the last change to these numbers.",
+ "since": "12 December 2026",
  "updated": "2026-12-12",
- "screened": 0,
- "with_authors": 0
+ "screened": 5,
+ "with_authors": 0,
+ "cleared": [
+  {
+   "authors": "Robert M. Dammon, Chester S. Spatt and Harold H. Zhang",
+   "year": "2004",
+   "title": "Optimal Asset Location and Allocation with Taxable and Tax-Deferred Investing",
+   "venue": "Journal of Finance 59(3), 999–1037",
+   "url": "https://doi.org/10.1111/j.1540-6261.2004.00655.x",
+   "checked": "2026-12-12"
+  },
+  {
+   "authors": "William P. Bengen",
+   "year": "1994",
+   "title": "Determining Withdrawal Rates Using Historical Data",
+   "venue": "Journal of Financial Planning 7(4), 171–180",
+   "url": "",
+   "checked": "2026-12-12"
+  }
+ ]
 }

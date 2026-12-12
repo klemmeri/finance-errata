@@ -219,11 +219,15 @@ body = f"""<h1>Site updates</h1>
      for i, u in enumerate(UP)]))
 print(len(UP), "site updates")
 
-# ---------------------------------------------------------------- What we checked (a running count only)
+# ---------------------------------------------------------------- What we checked (running count, cleared papers, software)
 n_named = sum(1 for x in entries if x["status"] != "withdrawn")
 since = f" since {e(CK['since'])}" if CK.get("since") else ""
+def _cl(c):
+    t = f'<a href="{e(c["url"])}">{e(c["title"])}</a>' if c.get("url") else e(c["title"])
+    return f'<li>{e(c["authors"])} ({e(c["year"])}). {t}. <i>{e(c["venue"])}</i>. <span class="meta">Checked {e(c["checked"])}. No substantive error found.</span></li>'
+cleared_html = ('<ul class="cleared">' + "".join(_cl(c) for c in CK.get("cleared", [])) + '</ul>') if CK.get("cleared") else '<p class="meta">None yet.</p>'
 body = f"""<h1>What we checked</h1>
-<p class="lede">A running count of the papers we have screened{since}. Only papers with a tested finding rated Medium or High are named, and only on the <a href="/">register</a>, after the authors have replied or three weeks have passed. Everything else is counted here and not listed.</p>
+<p class="lede">A running count of the papers we have screened{since}. Papers with a tested finding rated Medium or High are named only on the <a href="/">register</a>, after the authors have replied or three weeks have passed. Papers where our checks found no substantive error are listed below.</p>
 <div class="counter">
 <div class="stat"><b>{CK['screened']}</b><span>papers screened</span></div>
 <div class="stat"><b>{CK['with_authors']}</b><span>findings with the authors, inside the three-week window</span></div>
@@ -232,8 +236,10 @@ body = f"""<h1>What we checked</h1>
 <p class="meta" style="display:block">Last updated {e(CK['updated'])}.</p>
 <h2>What the count means</h2>
 <p>We work down a fixed, ranked list of retirement and income papers, built from the open OpenAlex index before any paper is read (see <a href="/about.html#screen">How the screen works</a>). A paper counts as screened once we have read it in full and either found nothing to test, tested a concern and dropped it, or taken a finding forward.</p>
-<p>Most papers pass. A paper with no finding, or with a finding that scores below Medium (3 of 6), is not named anywhere on this site and its authors are not contacted. We don't list them because a list of papers we found nothing wrong with would read as an endorsement, and we don't give endorsements.</p>
+<p>Most papers pass. When nothing we test in a paper scores Medium (3 of 6) or higher, we list it below as &ldquo;No substantive error found&rdquo; and don&rsquo;t contact its authors. That means only that the things we tested held up. It is not an endorsement of the paper or its conclusions, and it doesn&rsquo;t rule out errors we didn&rsquo;t test for. A paper with a Medium or High finding is named only through its register entry; if we don&rsquo;t take such a finding forward, the paper is counted here but not named.</p>
 <p>The numbers are small at first, so the share of papers with findings says little until the count grows. The list is weighted toward widely cited work, which is where an error matters most; it is not a random sample of the literature.</p>
+<h2 id="cleared">No substantive error found</h2>
+{cleared_html}
 <h2 id="software">Software we checked</h2>
 <p>Many papers and tools compute Sharpe ratios with shared open-source libraries, so we check those too. In December 2026 we tested the ordinary annualized Sharpe ratio in QuantStats 0.0.86, empyrical-reloaded 0.7.3, pyfolio-reloaded 0.10.3, ffn 1.4.1 and the R package PerformanceAnalytics 2.1.0, using monthly Cboe BXM and PUT index returns. All five matched a hand calculation to four decimal places. We also tested whether month-to-month serial correlation inflates these Sharpe ratios. On this data it does not. This was a check of one calculation, not a review of the libraries.</p>
 <p>One problem turned up. In QuantStats 0.0.38 (October 2021) through 0.0.86, the &ldquo;Smart Sharpe&rdquo; and &ldquo;Smart Sortino&rdquo; figures apply the first column&rsquo;s autocorrelation penalty to every column. In a QuantStats report with a benchmark, the benchmark is shown with the strategy&rsquo;s penalty. GitHub user machines-6657 had already reported this, with a fix, in <a href="https://github.com/ranaroussi/quantstats/pull/569">QuantStats pull request #569</a>. We reproduced it independently. No paper on our screening list could have used this feature. (The test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p>"""
@@ -261,7 +267,7 @@ for k, name in TOP["topics"]:
     body = (f'<p class="meta"><a href="/topics/">← All topics</a></p><h1>{e(name)}</h1>'
             f'<p class="lede">{e(desc)}</p>'
             f'<p>{ne} register entr{"y" if ne == 1 else "ies"} on this topic, most significant first. '
-            f'Papers we screened without a Medium or High finding are counted on <a href="/checked.html">What we checked</a>, not listed.</p>'
+            f'Papers where our checks found no substantive error are listed on <a href="/checked.html">What we checked</a>.</p>'
             + ("".join(entry_card(x) for x in its) or '<p class="meta">No entries yet.</p>'))
     (ROOT / "topics" / f"{k}.html").write_text(page(f"{name} — {NAME}", f"Finance Errata register entries on {name}.", body))
 idx = ('<h1>Topics</h1><p class="lede">The register by subject. An entry can appear under up to two topics.</p>'

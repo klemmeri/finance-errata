@@ -11,17 +11,19 @@
 
 <main><div class="wrap">
 <h1>What we checked</h1>
-<p class="lede">A running count of the papers we have screened. Only papers with a tested finding rated Medium or High are named, and only on the <a href="/">register</a>, after the authors have replied or three weeks have passed. Everything else is counted here and not listed.</p>
+<p class="lede">A running count of the papers we have screened since 12 December 2026. Papers with a tested finding rated Medium or High are named only on the <a href="/">register</a>, after the authors have replied or three weeks have passed. Papers where our checks found no substantive error are listed below.</p>
 <div class="counter">
-<div class="stat"><b>0</b><span>papers screened</span></div>
+<div class="stat"><b>5</b><span>papers screened</span></div>
 <div class="stat"><b>0</b><span>findings with the authors, inside the three-week window</span></div>
 <div class="stat"><b>0</b><span>entries on the register</span></div>
 </div>
 <p class="meta" style="display:block">Last updated 2026-12-12.</p>
 <h2>What the count means</h2>
 <p>We work down a fixed, ranked list of retirement and income papers, built from the open OpenAlex index before any paper is read (see <a href="/about.html#screen">How the screen works</a>). A paper counts as screened once we have read it in full and either found nothing to test, tested a concern and dropped it, or taken a finding forward.</p>
-<p>Most papers pass. A paper with no finding, or with a finding that scores below Medium (3 of 6), is not named anywhere on this site and its authors are not contacted. We don't list them because a list of papers we found nothing wrong with would read as an endorsement, and we don't give endorsements.</p>
+<p>Most papers pass. When nothing we test in a paper scores Medium (3 of 6) or higher, we list it below as &ldquo;No substantive error found&rdquo; and don&rsquo;t contact its authors. That means only that the things we tested held up. It is not an endorsement of the paper or its conclusions, and it doesn&rsquo;t rule out errors we didn&rsquo;t test for. A paper with a Medium or High finding is named only through its register entry; if we don&rsquo;t take such a finding forward, the paper is counted here but not named.</p>
 <p>The numbers are small at first, so the share of papers with findings says little until the count grows. The list is weighted toward widely cited work, which is where an error matters most; it is not a random sample of the literature.</p>
+<h2 id="cleared">No substantive error found</h2>
+<ul class="cleared"><li>Robert M. Dammon, Chester S. Spatt and Harold H. Zhang (2004). <a href="https://doi.org/10.1111/j.1540-6261.2004.00655.x">Optimal Asset Location and Allocation with Taxable and Tax-Deferred Investing</a>. <i>Journal of Finance 59(3), 999–1037</i>. <span class="meta">Checked 2026-12-12. No substantive error found.</span></li><li>William P. Bengen (1994). Determining Withdrawal Rates Using Historical Data. <i>Journal of Financial Planning 7(4), 171–180</i>. <span class="meta">Checked 2026-12-12. No substantive error found.</span></li></ul>
 <h2 id="software">Software we checked</h2>
 <p>Many papers and tools compute Sharpe ratios with shared open-source libraries, so we check those too. In December 2026 we tested the ordinary annualized Sharpe ratio in QuantStats 0.0.86, empyrical-reloaded 0.7.3, pyfolio-reloaded 0.10.3, ffn 1.4.1 and the R package PerformanceAnalytics 2.1.0, using monthly Cboe BXM and PUT index returns. All five matched a hand calculation to four decimal places. We also tested whether month-to-month serial correlation inflates these Sharpe ratios. On this data it does not. This was a check of one calculation, not a review of the libraries.</p>
 <p>One problem turned up. In QuantStats 0.0.38 (October 2021) through 0.0.86, the &ldquo;Smart Sharpe&rdquo; and &ldquo;Smart Sortino&rdquo; figures apply the first column&rsquo;s autocorrelation penalty to every column. In a QuantStats report with a benchmark, the benchmark is shown with the strategy&rsquo;s penalty. GitHub user machines-6657 had already reported this, with a fix, in <a href="https://github.com/ranaroussi/quantstats/pull/569">QuantStats pull request #569</a>. We reproduced it independently. No paper on our screening list could have used this feature. (The test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p>
