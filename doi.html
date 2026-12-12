@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><link rel="canonical" href="https://financeerrata.org/doi.html">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discuss a paper — Finance Errata</title>
+<meta name="description" content="A discussion page for any paper, by DOI.">
+<link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<header class="site"><div class="banner"><div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M7 30 L7 23 M13 30 L13 19 M19 30 L19 21" stroke="#8fd3b5" stroke-width="3.2" stroke-linecap="round"/><path d="M7 31 L34 31" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><circle cx="25" cy="15" r="5.2" fill="none" stroke="#f4c26b" stroke-width="2.4"/><path d="M28.8 18.8 L32.5 22.5" stroke="#f4c26b" stroke-width="2.6" stroke-linecap="round"/></svg><span class="bt"><span class="bn">Finance Errata</span><span class="tag">Independent, tested checks of published research on retirement income and investing for retirees</span><span class="sub">Every finding is tested, sent to the authors first, and recorded openly with code and public data to check it<span class="by"> · Maintained by Mark L. Morrissey, Ph.D.</span></span></span></a></div></div>
+<nav class="site"><div class="wrap"><a href="/">Register</a><a href="/topics/">Topics</a><a href="/checked.html">What we checked</a><a href="/backtests.html">Why backtests mislead</a><a href="/search.html">Search</a><a href="/doi.html">Discuss a DOI</a><a href="/report.html">Write to us</a><a href="/about.html">How it works</a><a href="/policies.html">Policies</a><a href="/updates.html">Updates</a><a href="/subscribe.html">Subscribe</a></div></nav>
+<div class="nia"><div class="wrap"><b>Not investment advice.</b> Finance Errata checks whether published research results hold up. It does not tell anyone what to buy, sell or hold. <a href="/policies.html#advice">More</a></div></div></header>
+
+<main><div class="wrap">
+<h1>Discuss a paper</h1>
+<p class="lede">Enter the DOI of any paper. You get its discussion page: questions, notes from other readers, and any register entry that mentions it. Every DOI has one shared thread, so everyone asking about the same paper finds each other. SSRN working papers have DOIs too (10.2139/ssrn.…).</p>
+<form class="searchbar" id="f">
+  <input id="doi" type="text" placeholder="10.2469/faj.v…  or  https://doi.org/…" aria-label="DOI" autocomplete="off" spellcheck="false">
+  <button type="submit">Open</button>
+</form>
+<div id="out" aria-live="polite"></div>
+<section class="comments hidden" id="thread"><h2>Discussion</h2>
+<p class="meta" style="display:block">Ask other readers, the authors or the maintainer. Comments use GitHub Discussions (sign in with GitHub). No GitHub account? <a href="/report.html" id="mailalt">Write to us</a>.</p>
+<div class="policy"><b>Found a new error?</b> Please tell the authors first, or <a href="/report.html" id="reportalt">report it to us privately</a>. New error claims posted here may be hidden until the authors have been contacted. <a href="/about.html#posting">Posting policy</a></div>
+<div id="giscus"></div>
+</section>
+
+
+</div></main>
+<footer class="site"><div class="wrap"><b>Not investment advice.</b> Nothing on this site is a recommendation to buy, sell or hold any security, fund or strategy. The maintainer is not a licensed financial adviser. · Maintained by Mark L. Morrissey, Ph.D. Content CC BY 4.0; code MIT. Corrections to our own entries are made openly and dated. · <a href="/policies.html">Policies and privacy</a> · <a href="/policies.html#conflicts">Conflicts of interest</a> · <a href="/updates.html">Site updates</a> · <a href="/report.html">Write to us</a> · <a href="/subscribe.html">Monthly email update</a></div></footer>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function norm(s){
+  s=decodeURIComponent(String(s||'').trim()).replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'').trim();
+  const m=s.match(/10\.\d{4,9}\/\S+/);return m?m[0].replace(/[.,;]+$/,'').toLowerCase():'';
+}
+async function meta(doi){
+  const enc=encodeURIComponent(doi);
+  try{const r=await fetch('https://api.crossref.org/works/'+enc);if(r.ok){const m=(await r.json()).message;
+    return {src:'Crossref',title:(m.title||[])[0],authors:(m.author||[]).map(a=>a.family||a.name).filter(Boolean),
+      venue:(m['container-title']||[])[0]||m.publisher,year:((m.issued||{})['date-parts']||[[]])[0][0],kind:m.type,
+      update:(m['updated-by']||[]).map(u=>u.type+' '+(u.DOI||'')).join('; ')};}}catch(e){}
+  try{const r=await fetch('https://api.datacite.org/dois/'+enc);if(r.ok){const a=(await r.json()).data.attributes;
+    return {src:'DataCite',title:(a.titles||[])[0]?.title,authors:(a.creators||[]).map(c=>c.familyName||c.name).filter(Boolean),
+      venue:a.publisher&&(a.publisher.name||a.publisher),year:a.publicationYear,kind:(a.types||{}).resourceTypeGeneral||(a.types||{}).resourceType,
+      version:a.version};}}catch(e){}
+  return null;
+}
+function authorText(a){if(!a||!a.length)return'';return a.length>3?a[0]+' et al.':a.join(', ');}
+function loadGiscus(doi){
+  const box=document.getElementById('giscus');box.innerHTML='';
+  const s=document.createElement('script');s.src='https://giscus.app/client.js';
+  const at={'data-repo':'klemmeri/finance-errata','data-repo-id':'TODO','data-category':'Announcements','data-category-id':'TODO',
+    'data-mapping':'specific','data-term':'doi:'+doi,'data-strict':'1','data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'top',
+    'data-theme':'preferred_color_scheme','data-lang':'en','crossorigin':'anonymous'};
+  for(const k in at)s.setAttribute(k,at[k]);s.async=true;box.appendChild(s);
+  document.getElementById('thread').classList.remove('hidden');
+  const q='?doi='+encodeURIComponent(doi);
+  document.getElementById('mailalt').href='/report.html'+q;document.getElementById('reportalt').href='/report.html'+q+'&kind=report';
+}
+async function open_(raw,push){
+  const doi=norm(raw),out=document.getElementById('out');
+  if(!doi){out.innerHTML='<p class="empty">That does not look like a DOI. DOIs start with 10. followed by a slash, e.g. 10.2139/ssrn.1234567.</p>';return;}
+  document.getElementById('doi').value=doi;
+  if(push)history.replaceState(null,'','/doi.html?doi='+encodeURIComponent(doi));
+  out.innerHTML='<p class="meta">Looking up doi:'+esc(doi)+' …</p>';
+  const [m,entries]=await Promise.all([meta(doi),fetch('/entries.json').then(r=>r.json()).catch(()=>[])]);
+  const hits=entries.filter(e=>(e.dois||[]).includes(doi)||e.target_doi===doi);
+  let h='<div class="card">';
+  if(m&&m.title){
+    document.title=m.title+' — Finance Errata';
+    h+=`<h3>${esc(m.title)}</h3><div class="meta"><span>${esc(authorText(m.authors))}</span>${m.year?`<span>${esc(m.year)}</span>`:''}${m.venue?`<span>${esc(m.venue)}</span>`:''}${m.kind?`<span class="pill type">${esc(String(m.kind).replace(/-/g,' '))}</span>`:''}${m.version?`<span>version ${esc(m.version)}</span>`:''}</div>`;
+    if(m.update)h+=`<p class="note" style="margin-top:10px">The publisher records an update to this work: ${esc(m.update)}. Check it before commenting.</p>`;
+  }else{
+    h+=`<h3>doi:${esc(doi)}</h3><p class="meta">No record found at Crossref or DataCite. Check the DOI; the thread below still works.</p>`;
+  }
+  h+=`<p class="meta" style="margin-top:8px"><a href="https://doi.org/${esc(doi)}">https://doi.org/${esc(doi)}</a> · <a href="/search.html?q=${encodeURIComponent(doi)}">search the site for it</a></p></div>`;
+  if(hits.length){h+='<h2>In the register</h2>'+hits.map(e=>`<article class="entry"><h3><a href="/entries/${esc(e.id)}.html">${esc(e.title)}</a></h3><div class="meta"><span class="pill status st-${esc(e.status)}">${esc(e.status_text||e.status_label)}</span><span class="pill type">${esc(e.paper_type||e.type)}</span><a class="pill sig" href="/about.html#significance" title="How significance is scored">Significance: ${esc(e.significance)}</a></div><p style="margin:8px 0 0">${esc(e.summary)}</p></article>`).join('');}
+  else h+='<p class="meta">No register entry mentions this DOI yet.</p>';
+  out.innerHTML=h;loadGiscus(doi);
+}
+document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();open_(document.getElementById('doi').value,true);});
+const p=new URLSearchParams(location.search).get('doi');if(p)open_(p,false);
+</script>
+</body></html>

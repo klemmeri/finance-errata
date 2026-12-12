@@ -1,0 +1,47 @@
+<!-- title: Search | desc: Search the Finance Errata register and discussions. -->
+<h1>Search</h1>
+<p class="lede">Search the register and the community discussions by keyword (author, strategy, data source) or by DOI.</p>
+<form class="searchbar" id="f">
+  <input id="q" type="search" placeholder="e.g. withdrawal rate, covered call, annuity, 10.2469/…" aria-label="Search" autocomplete="off">
+  <button type="submit">Search</button>
+</form>
+<div id="doihint"></div>
+<div id="res" aria-live="polite"></div>
+<p class="meta" id="stamp" style="margin-top:24px"></p>
+<!--SCRIPT-->
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fold=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—‐-]/g,'-');
+function normDoi(s){s=String(s||'').trim().replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'');const m=s.match(/10\.\d{4,9}\/\S+/);return m?m[0].replace(/[.,;]+$/,'').toLowerCase():'';}
+function terms(q){return fold(q).split(/\s+/).filter(Boolean);}
+function score(text,ts,titleText){const t=fold(text),ti=fold(titleText);let s=0;for(const w of ts){if(!t.includes(w))return 0;s+=1+(ti.includes(w)?3:0);}return s;}
+function mark(text,ts,max){let s=String(text??'');if(max&&s.length>max){const low=fold(s);let i=Math.min(...ts.map(w=>{const k=low.indexOf(w);return k<0?1e9:k;}));if(i===1e9)i=0;const st=Math.max(0,i-80);s=(st?'… ':'')+s.slice(st,st+max)+(st+max<s.length?' …':'');}
+  let h=esc(s);for(const w of ts){if(w.length<2)continue;const re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');h=h.replace(re,'<mark>$1</mark>');}return h;}
+let E=[],D=[],S=[],stamp='';
+function discPage(d){if(d.page)return d.page;return d.url;}
+function run(q,push){
+  const ts=terms(q),res=document.getElementById('res'),hint=document.getElementById('doihint');
+  if(push)history.replaceState(null,'',q?'/search.html?q='+encodeURIComponent(q):'/search.html');
+  const doi=normDoi(q);
+  hint.innerHTML=doi?`<div class="card"><b>DOI detected.</b> <a class="btn" style="margin-left:8px" href="/doi.html?doi=${encodeURIComponent(doi)}">Open the discussion page for doi:${esc(doi)}</a></div>`:'';
+  if(!ts.length){res.innerHTML='';return;}
+  const qs=doi?[doi]:ts;
+  const eh=E.map(e=>{const txt=[e.title,e.target,e.summary,e.status_label,e.type,(e.dois||[]).join(' ')].join(' ');return [score(txt,qs,e.title),e];}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
+  const dh=D.map(d=>{const txt=[d.title,d.doi,d.body,(d.comments||[]).map(c=>c.body).join(' ')].join(' ');return [score(txt,qs,d.title+' '+(d.doi||'')),d];}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
+  let h='';
+  h+=`<h2>Register entries <span class="meta" style="display:inline">(${eh.length})</span></h2>`;
+  h+=eh.length?eh.map(([,e])=>`<article class="entry hit"><h3><a href="/entries/${esc(e.id)}.html">${mark(e.title,qs)}</a></h3><div class="meta"><span class="pill status st-${esc(e.status)}">${esc(e.status_text||e.status_label)}</span><span class="pill type">${esc(e.paper_type||e.type)}</span><a class="pill sig" href="/about.html#significance" title="How significance is scored">Significance: ${esc(e.significance)}</a><span>Reported ${esc(e.reported)}</span></div><p style="margin:8px 0 0">${mark(e.summary,qs)}</p></article>`).join(''):'<p class="empty">No register entries match.</p>';
+  h+=`<h2>Discussions <span class="meta" style="display:inline">(${dh.length})</span></h2>`;
+  h+=dh.length?dh.map(([,d])=>{const n=(d.comments||[]).length;const first=[d.body,...(d.comments||[]).map(c=>c.body)].find(t=>qs.every(w=>fold(t).includes(w)))||d.body||'';
+    return `<article class="entry hit"><h3><a href="${esc(discPage(d))}">${mark(d.label||d.title,qs)}</a></h3><div class="meta"><span>${n} comment${n===1?'':'s'}</span><span>updated ${esc((d.updated||'').slice(0,10))}</span><a href="${esc(d.url)}">on GitHub</a></div><p style="margin:8px 0 0">${mark(first,qs,260)}</p></article>`;}).join(''):'<p class="empty">No discussions match.'+(doi?' Be the first: open the DOI page above.':'')+'</p>';
+  res.innerHTML=h;
+}
+Promise.all([fetch('/entries.json').then(r=>r.json()).catch(()=>[]),fetch('/discussions.json').then(r=>r.json()).catch(()=>({discussions:[]}))]).then(([e,d])=>{
+  E=e;D=d.discussions||[];stamp=d.generated||'';
+  document.getElementById('stamp').textContent=`${E.length} register entries · ${D.length} discussion threads`+(stamp?` · discussion index updated ${stamp.slice(0,16).replace('T',' ')} UTC`:'');
+  const q=new URLSearchParams(location.search).get('q')||'';document.getElementById('q').value=q;run(q,false);
+});
+document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();run(document.getElementById('q').value,true);});
+let t;document.getElementById('q').addEventListener('input',ev=>{clearTimeout(t);t=setTimeout(()=>run(ev.target.value,true),250);});
+</script>
+<!--/SCRIPT-->

@@ -1,0 +1,14 @@
+<!-- title: Monthly email update | desc: Sign up for the monthly Finance Errata update. -->
+<h1>Monthly email update</h1>
+<p class="lede">One short email a month: new entries on the register, corrections published by authors, and changes to how we work. Nothing else, and never more than once a month.</p>
+<form class="report" name="updates" method="POST" action="/subscribe-thanks.html" data-netlify="true" netlify-honeypot="bot-field" style="max-width:520px">
+  <input type="hidden" name="form-name" value="updates">
+  <p style="display:none"><label>Leave this empty: <input name="bot-field"></label></p>
+  <label for="email">Email address</label>
+  <input id="email" name="email" type="email" required autocomplete="email">
+  <label for="name">Name (optional)</label>
+  <input id="name" name="name" type="text" autocomplete="name">
+  <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>Yes, send me the monthly Finance Errata update. I can unsubscribe at any time by replying to any update.</span></label>
+  <p style="margin-top:18px"><button type="submit">Subscribe</button></p>
+</form>
+<p class="meta" style="display:block">Your address is used only for this update. It is never published, shared or sold, and it is deleted when you unsubscribe. See <a href="/policies.html#privacy">Policies and privacy</a>. Prefer a feed? <a href="/feed.xml">RSS for the register</a> · <a href="/site-updates.xml">RSS for site updates</a>.</p>

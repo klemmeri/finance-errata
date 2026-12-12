@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><link rel="canonical" href="https://financeerrata.org/report.html">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write to us — Finance Errata</title>
+<meta name="description" content="Questions, comments, private error reports and author responses for Finance Errata.">
+<link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<header class="site"><div class="banner"><div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M7 30 L7 23 M13 30 L13 19 M19 30 L19 21" stroke="#8fd3b5" stroke-width="3.2" stroke-linecap="round"/><path d="M7 31 L34 31" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><circle cx="25" cy="15" r="5.2" fill="none" stroke="#f4c26b" stroke-width="2.4"/><path d="M28.8 18.8 L32.5 22.5" stroke="#f4c26b" stroke-width="2.6" stroke-linecap="round"/></svg><span class="bt"><span class="bn">Finance Errata</span><span class="tag">Independent, tested checks of published research on retirement income and investing for retirees</span><span class="sub">Every finding is tested, sent to the authors first, and recorded openly with code and public data to check it<span class="by"> · Maintained by Mark L. Morrissey, Ph.D.</span></span></span></a></div></div>
+<nav class="site"><div class="wrap"><a href="/">Register</a><a href="/topics/">Topics</a><a href="/checked.html">What we checked</a><a href="/backtests.html">Why backtests mislead</a><a href="/search.html">Search</a><a href="/doi.html">Discuss a DOI</a><a href="/report.html">Write to us</a><a href="/about.html">How it works</a><a href="/policies.html">Policies</a><a href="/updates.html">Updates</a><a href="/subscribe.html">Subscribe</a></div></nav>
+<div class="nia"><div class="wrap"><b>Not investment advice.</b> Finance Errata checks whether published research results hold up. It does not tell anyone what to buy, sell or hold. <a href="/policies.html#advice">More</a></div></div></header>
+
+<main><div class="wrap">
+<h1>Write to us</h1>
+<p class="lede">Ask a question, send a comment without a GitHub account, or report a suspected error in a published paper privately. Messages go to the maintainer only. Nothing you send is posted without your permission. We cannot answer questions about your own investments.</p>
+<div class="note"><b>Reporting a suspected error?</b> We check it ourselves first. If it holds up, the authors are contacted privately and given at least three weeks before anything is posted (see the <a href="/about.html#posting">posting policy</a>). You will be credited on the entry only if you ask to be.</div>
+<form class="report" name="contact" method="POST" action="/report-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact">
+  <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+  <label for="kind">What is this?</label>
+  <select id="kind" name="kind">
+    <option value="question">A question (may be posted publicly with the answer, without your name, if you agree below)</option>
+    <option value="report">A suspected error in a published paper (private)</option>
+    <option value="comment">A comment or correction for the maintainer</option>
+    <option value="response">I am an author responding to an entry</option>
+    <option value="legal">A takedown or legal request</option>
+  </select>
+  <label for="name">Your name</label>
+  <input id="name" name="name" autocomplete="name" required>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="email" required>
+  <label for="affil">Affiliation <span class="hint">(optional)</span></label>
+  <input id="affil" name="affiliation" autocomplete="organization">
+  <label for="target">Paper concerned</label>
+  <input id="target" name="target" placeholder="e.g. Smith and Jones 2024, Journal of Financial Planning">
+  <label for="doi">DOI <span class="hint">(if it has one)</span></label>
+  <input id="doi" name="doi" placeholder="10.xxxx/…" spellcheck="false">
+  <label for="msg">Message</label>
+  <textarea id="msg" name="message" required placeholder="For a suspected error: what you found, how you found it (data, period, costs assumed), and how someone else could reproduce it."></textarea>
+  <div id="contactedbox">
+  <label for="contacted">Have you contacted the authors?</label>
+  <select id="contacted" name="contacted">
+    <option value="">Choose…</option>
+    <option>Yes, and they replied</option>
+    <option>Yes, no reply yet</option>
+    <option>No</option>
+    <option>Not applicable</option>
+  </select>
+  </div>
+  <label class="check"><input type="checkbox" name="may_post" value="yes"> You may post my question or comment publicly, without my name or email, if it would help others.</label>
+  <label class="check"><input type="checkbox" name="credit" value="yes"> If this leads to a register entry, credit me by name.</label>
+  <p style="margin-top:18px"><button type="submit">Send</button></p>
+  <p class="hint meta">Your email is used only to reply to you. It is never published or shared. See the <a href="/policies.html#privacy">privacy policy</a>.</p>
+</form>
+
+
+</div></main>
+<footer class="site"><div class="wrap"><b>Not investment advice.</b> Nothing on this site is a recommendation to buy, sell or hold any security, fund or strategy. The maintainer is not a licensed financial adviser. · Maintained by Mark L. Morrissey, Ph.D. Content CC BY 4.0; code MIT. Corrections to our own entries are made openly and dated. · <a href="/policies.html">Policies and privacy</a> · <a href="/policies.html#conflicts">Conflicts of interest</a> · <a href="/updates.html">Site updates</a> · <a href="/report.html">Write to us</a> · <a href="/subscribe.html">Monthly email update</a></div></footer>
+<script>
+const p=new URLSearchParams(location.search);
+if(p.get('doi'))document.getElementById('doi').value=p.get('doi');
+if(p.get('entry'))document.getElementById('target').value=p.get('entry');
+const k=p.get('kind');if(k)document.getElementById('kind').value=k;
+</script>
+</body></html>

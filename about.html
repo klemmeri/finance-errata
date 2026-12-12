@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><link rel="canonical" href="https://financeerrata.org/about.html">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works — Finance Errata</title>
+<meta name="description" content="How Finance Errata chooses papers, tests them, contacts authors and scores findings.">
+<link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<header class="site"><div class="banner"><div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M7 30 L7 23 M13 30 L13 19 M19 30 L19 21" stroke="#8fd3b5" stroke-width="3.2" stroke-linecap="round"/><path d="M7 31 L34 31" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><circle cx="25" cy="15" r="5.2" fill="none" stroke="#f4c26b" stroke-width="2.4"/><path d="M28.8 18.8 L32.5 22.5" stroke="#f4c26b" stroke-width="2.6" stroke-linecap="round"/></svg><span class="bt"><span class="bn">Finance Errata</span><span class="tag">Independent, tested checks of published research on retirement income and investing for retirees</span><span class="sub">Every finding is tested, sent to the authors first, and recorded openly with code and public data to check it<span class="by"> · Maintained by Mark L. Morrissey, Ph.D.</span></span></span></a></div></div>
+<nav class="site"><div class="wrap"><a href="/">Register</a><a href="/topics/">Topics</a><a href="/checked.html">What we checked</a><a href="/backtests.html">Why backtests mislead</a><a href="/search.html">Search</a><a href="/doi.html">Discuss a DOI</a><a href="/report.html">Write to us</a><a href="/about.html">How it works</a><a href="/policies.html">Policies</a><a href="/updates.html">Updates</a><a href="/subscribe.html">Subscribe</a></div></nav>
+<div class="nia"><div class="wrap"><b>Not investment advice.</b> Finance Errata checks whether published research results hold up. It does not tell anyone what to buy, sell or hold. <a href="/policies.html#advice">More</a></div></div></header>
+
+<main><div class="wrap">
+<h1>How Finance Errata works</h1>
+<p class="lede">Finance Errata is an independent register of tested errors in published research on retirement income and investing for retirees. It follows the process of its sister site, <a href="https://climateerrata.org">Climate Errata</a>, with changes where finance differs.</p>
+
+<h2 id="scope">What we check</h2>
+<p>Published research whose main result can be rerun or tested. At launch that means:</p>
+<ul>
+<li>Safe withdrawal rates, spending rules and sequence-of-returns risk</li>
+<li>Annuities, longevity risk and Social Security claiming</li>
+<li>Option income strategies: covered calls, cash-secured puts, the wheel, buffered and collar strategies</li>
+<li>Retiree portfolio backtests: glide paths, bucket strategies, bond ladders, dividend and income portfolios</li>
+<li>Required minimum distributions, Roth conversions and tax-aware withdrawal order, where the paper makes a quantitative claim</li>
+<li>Public datasets and open-source tools used in this research</li>
+</ul>
+<p><b>Out of scope:</b> factor investing and asset pricing in general, corporate finance, banking, individual stock picks, fund and adviser marketing, product prospectuses, newsletters, blogs, social media and news. A paper written by a fund company is in scope only as research. We review published work, never people or products.</p>
+<p>One problem comes up so often in this field that it has its own page: <a href="/backtests.html">Why backtests mislead</a>.</p>
+
+<h2 id="selection">Where the papers come from</h2>
+<p>Peer-reviewed journal papers and widely cited SSRN working papers are both in scope. Working papers are labelled as such on each entry and held to the same testing standard.</p>
+<p><b>Journals:</b> <em>Financial Analysts Journal</em>, <em>Journal of Portfolio Management</em>, <em>Journal of Financial Planning</em>, <em>Journal of Retirement</em>, <em>Financial Services Review</em>, <em>Journal of Personal Finance</em>, <em>Journal of Pension Economics and Finance</em>, and retirement papers in the major finance journals.</p>
+<p><b>Working papers</b> qualify once they have a real citation record in OpenAlex, or are widely quoted by financial planners. The citation threshold will be published here once it is set.</p>
+<p>A paper is taken up only if it has something we can test: data, a method or a result we can reproduce. Opinion pieces and reviews with nothing to rerun are skipped. Suggestions are welcome through <a href="/report.html">Write to us</a> and are taken up under the same rules.</p>
+
+<h2 id="screen">How the screen works</h2>
+<p>We work through a fixed list rather than picking papers one at a time. The list is built from the open OpenAlex index, ranked by citations and frozen before any paper is read, so papers are not chosen for who wrote them or what they conclude. Papers that challenge common planning advice are tested by the same standard as papers that support it.</p>
+<p>Each paper goes through the same steps:</p>
+<ol>
+<li><b>Read.</b> The full paper and any appendix are read, and the data, code and formulas behind each main result are listed. Most papers stop here.</li>
+<li><b>Test.</b> Where a result looks open to a specific problem, we rerun it with public data, or test the method on data where the right answer is known. Many concerns fail this test and are dropped.</li>
+<li><b>Check again.</b> A finding that survives is rerun from scratch in a separate session. A High finding also goes to a fresh reviewer whose job is to argue against it.</li>
+<li><b>Decide and contact.</b> The maintainer reviews the finding and decides whether to send it. If he does, the authors hear from us first (below).</li>
+</ol>
+
+<h2 id="data">Data and code</h2>
+<p>Every check reruns a paper's central result with public data, or tests its method on data where the right answer is known. Many papers in this field use paid data (CRSP, Compustat, OptionMetrics, Morningstar). When they do, the entry names the public stand-in we used and says how close our rebuild came to the paper's own numbers.</p>
+<table class="facts">
+<tr><th>Need</th><th>Public source</th></tr>
+<tr><td>US stock, bond and inflation history from 1871</td><td>Robert Shiller's data</td></tr>
+<tr><td>Factor and portfolio returns</td><td>Ken French data library</td></tr>
+<tr><td>Interest rates, inflation, Treasury yields</td><td>FRED (Federal Reserve Bank of St. Louis)</td></tr>
+<tr><td>Option income benchmarks</td><td>Cboe BXM, BXMD, PUT and related indices</td></tr>
+<tr><td>Mortality and life tables</td><td>Social Security Administration period life tables; Society of Actuaries tables</td></tr>
+<tr><td>Returns outside the US</td><td>Jordà–Schularick–Taylor Macrohistory Database</td></tr>
+</table>
+<p>Every entry links to open code and public data that the authors, or anyone else, can rerun. The maintainer's own strategy simulator may be used to find leads or as a cross-check, but no finding rests on it.</p>
+
+<h2 id="contact">Contact first</h2>
+<p>A tested finding rated Medium or High is sent privately to the corresponding author, with the evidence and the code, before anything is posted. The first message says the analysis was AI-assisted and checked by the maintainer, that the finding may appear here after three weeks, and that any reply will be published only with permission.</p>
+<p>An entry appears only after the author replies, the issue is already public (an erratum or a published comment), or three weeks pass without a reply. Junior researchers get extra time. See <a href="/policies.html#contact">Policies</a>.</p>
+
+<h2 id="statuses">Statuses</h2>
+<ul>
+<li><b>Sent to the authors</b>: the finding has been sent and is not resolved.</li>
+<li><b>Acknowledged</b>: the authors agree there is a problem.</li>
+<li><b>Disputed</b>: the authors disagree; both views are shown side by side.</li>
+<li><b>Corrected</b>: the authors have published an erratum, a corrected version or a reply that fixes the result.</li>
+<li><b>Withdrawn</b>: we found our own finding was wrong. The entry stays up with the explanation.</li>
+</ul>
+
+<h2 id="significance">Significance</h2>
+<p>Each finding is scored 0 to 2 on three criteria. The total sets the class: <b>High</b> 5–6, <b>Medium</b> 3–4. A finding that scores below 3 is not sent, published or recorded; the paper is simply counted as screened.</p>
+<table class="rubric">
+<tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr>
+<tr><th>S · Severity</th><td>Headline unchanged</td><td>Headline weakened: for example, a safe withdrawal rate moves by 0.25 to 0.5 percentage points, or an excess return shrinks by half</td><td>Headline reversed or gone: for example, the excess return disappears after costs, or a withdrawal rate moves by more than 0.5 points</td></tr>
+<tr><th>R · Reach</th><td>Few citations, little practical use</td><td>Cited in research or by planners</td><td>Widely cited, or built into planning software, textbooks or industry guidance</td></tr>
+<tr><th>C · Confidence</th><td>Plausible, not reproduced</td><td>Reproduced with a public stand-in</td><td>Reproduced on the paper's own data or code, or shown with an exact counterexample</td></tr>
+</table>
+<p class="meta" style="display:block">The severity thresholds are starting points and will be reviewed after the first batch of checks. Any change will be dated on the <a href="/updates.html">Site updates</a> page.</p>
+
+<h2 id="ai">How the work is done</h2>
+<p>The analyses are carried out with an AI system (Claude, by Anthropic) under the maintainer's direction. A second AI system helps hunt for candidate problems. The maintainer checks the methods and results, decides what is sent, and is responsible for every entry.</p>
+
+<h2 id="posting">Discussion and posting policy</h2>
+<ul>
+<li>Questions and discussion are welcome on any entry, and on any paper through <a href="/doi.html">Discuss a DOI</a>. Threads use GitHub Discussions, so commenting needs a free GitHub account. Without one, use <a href="/report.html">Write to us</a>.</li>
+<li>New error claims go to the authors first. If you think you have found an error that has not been reported, tell the authors or send it to us privately. We test it, contact them and give them at least three weeks, the same rule we follow ourselves. Comments that make a new, unreported error claim may be hidden until the authors have been contacted.</li>
+<li>Discuss methods and data, never people or motives.</li>
+<li>No investment tips, product promotion or requests for personal advice. Those comments are removed.</li>
+</ul>
+
+<h2 id="rules">Rules</h2>
+<ul>
+<li>We discuss methods and data, never people or motives.</li>
+<li>Every claim is backed by open code and public data that can be rerun.</li>
+<li>If we get something wrong, we correct the entry openly and date the change.</li>
+<li>Nothing here is investment advice.</li>
+</ul>
+<p>The full policies, including legal care, conflicts of interest and privacy, are on the <a href="/policies.html">Policies</a> page.</p>
+
+<h2 id="reuse">Reuse</h2>
+<p>Entries are licensed CC BY 4.0 and the register is available as <a href="/entries.json">entries.json</a>. Code is MIT-licensed.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><b>Not investment advice.</b> Nothing on this site is a recommendation to buy, sell or hold any security, fund or strategy. The maintainer is not a licensed financial adviser. · Maintained by Mark L. Morrissey, Ph.D. Content CC BY 4.0; code MIT. Corrections to our own entries are made openly and dated. · <a href="/policies.html">Policies and privacy</a> · <a href="/policies.html#conflicts">Conflicts of interest</a> · <a href="/updates.html">Site updates</a> · <a href="/report.html">Write to us</a> · <a href="/subscribe.html">Monthly email update</a></div></footer>
+</body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><link rel="canonical" href="https://financeerrata.org/backtests.html">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why backtests mislead — Finance Errata</title>
+<meta name="description" content="The common ways a retirement or income backtest can give the wrong answer: overlapping windows, survivorship, costs left out and one-country history.">
+<link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<header class="site"><div class="banner"><div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M7 30 L7 23 M13 30 L13 19 M19 30 L19 21" stroke="#8fd3b5" stroke-width="3.2" stroke-linecap="round"/><path d="M7 31 L34 31" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><circle cx="25" cy="15" r="5.2" fill="none" stroke="#f4c26b" stroke-width="2.4"/><path d="M28.8 18.8 L32.5 22.5" stroke="#f4c26b" stroke-width="2.6" stroke-linecap="round"/></svg><span class="bt"><span class="bn">Finance Errata</span><span class="tag">Independent, tested checks of published research on retirement income and investing for retirees</span><span class="sub">Every finding is tested, sent to the authors first, and recorded openly with code and public data to check it<span class="by"> · Maintained by Mark L. Morrissey, Ph.D.</span></span></span></a></div></div>
+<nav class="site"><div class="wrap"><a href="/">Register</a><a href="/topics/">Topics</a><a href="/checked.html">What we checked</a><a href="/backtests.html">Why backtests mislead</a><a href="/search.html">Search</a><a href="/doi.html">Discuss a DOI</a><a href="/report.html">Write to us</a><a href="/about.html">How it works</a><a href="/policies.html">Policies</a><a href="/updates.html">Updates</a><a href="/subscribe.html">Subscribe</a></div></nav>
+<div class="nia"><div class="wrap"><b>Not investment advice.</b> Finance Errata checks whether published research results hold up. It does not tell anyone what to buy, sell or hold. <a href="/policies.html#advice">More</a></div></div></header>
+
+<main><div class="wrap">
+<h1>Why backtests mislead</h1>
+<p class="lede">Most retirement research answers its question by replaying the past: how would this withdrawal rule, glide path or option strategy have done from 1926, or 1871, to now? That is a reasonable thing to do, and it goes wrong in the same few ways again and again. This page explains them once, so entries can link here instead of repeating it.</p>
+
+<h2 id="windows">Overlapping windows</h2>
+<p>US stock and bond data that go back to 1871 cover about 155 years. That sounds like a lot, until you ask how many separate 30-year retirements it contains. The answer is five.</p>
+<p>Many studies get round this by using rolling windows: a retirement starting in 1871, another in 1872, and so on, giving about 125 thirty-year periods. But two neighbouring windows share 29 of their 30 years. They are not 125 independent tests. A bad decade such as the 1970s sits inside more than twenty of those windows and touches nearly forty.</p>
+<p>The result is that a "success rate" such as "this rule survived 96% of historical periods" sounds far more precise than the data allow. A handful of bad stretches decide the answer, and the tests used to say whether one rule beats another are often far too confident, because they treat the windows as if they were independent. When we check a paper, we ask how many independent periods its result really rests on, and whether its significance tests allow for the overlap.</p>
+
+<h2 id="survivorship">Survivorship</h2>
+<p>A database of funds or stocks that exist today leaves out the ones that closed, merged or went bankrupt along the way. Those tend to be the ones that did badly. A backtest built on the survivors alone starts with the losers already removed, so average returns come out too high and risk comes out too low.</p>
+<p>This matters most for studies of fund categories, dividend strategies and stock-picking rules, and less for broad index data. We check where a paper's universe of funds or stocks came from, and whether firms and funds that disappeared are still in it.</p>
+
+<h2 id="costs">Costs left out</h2>
+<p>A strategy that trades often can look excellent before costs and ordinary after them. Option income strategies are the clearest case. Writing a call or a put means crossing a bid-ask spread on every trade, and on many options that spread is a large share of the premium collected. Commissions, fund fees and taxes on short-term gains come on top.</p>
+<p>Benchmark indices such as Cboe's BXM, which writes a covered call on the S&amp;P 500 each month, are calculated before trading costs and taxes. A paper that compares a strategy with such an index, or reports its own backtest without costs, may be showing a return no investor could have earned. When a paper leaves costs out, we rerun it with realistic ones and report how much of the result is left.</p>
+
+<h2 id="country">One country's history</h2>
+<p>The US stock market had one of the best records of any major market in the twentieth century. Studies of long-run returns across many countries, such as the work of Elroy Dimson, Paul Marsh and Mike Staunton, show that investors in several other countries had a much harder time, and some markets were wiped out entirely.</p>
+<p>A withdrawal rate that would have been safe for a US retiree is therefore a fact about US history, not a law of retirement. When a paper presents US-only results as a general rule, we test them on other countries using the public Jordà–Schularick–Taylor Macrohistory Database and report whether the result travels.</p>
+
+<h2 id="other">Other problems we check for</h2>
+<ul>
+<li><b>Look-ahead bias:</b> the rule uses information that was not available at the time, such as a valuation measure revised years later or an index membership list from today.</li>
+<li><b>Data mining:</b> many rules or settings are tried and the best one is reported, with no allowance for the number tried. With enough tries, one will look good by luck.</li>
+<li><b>Risk measures that hide tail risk:</b> selling options earns small, steady gains with occasional large losses. A Sharpe ratio can make that pattern look safer than it is.</li>
+<li><b>Nominal and real returns mixed up</b>, or the wrong inflation series used.</li>
+<li><b>Monte Carlo models that assume independent, normally distributed returns</b> when the result depends on fat tails or on bad years clustering together.</li>
+<li><b>Plain arithmetic and code errors</b> in published tables and spreadsheets.</li>
+</ul>
+
+<h2 id="meaning">What this does and does not mean</h2>
+<p>A backtest with one of these problems is not worthless, and its conclusion may still be right. The question we ask is narrower: does the published number hold up once the problem is fixed, and by how much does it move? That is what an entry reports.</p>
+<p>None of this tells anyone what to do with their own money. A backtest that holds up still describes the past, and the future will not repeat it exactly.</p>
+
+</div></main>
+<footer class="site"><div class="wrap"><b>Not investment advice.</b> Nothing on this site is a recommendation to buy, sell or hold any security, fund or strategy. The maintainer is not a licensed financial adviser. · Maintained by Mark L. Morrissey, Ph.D. Content CC BY 4.0; code MIT. Corrections to our own entries are made openly and dated. · <a href="/policies.html">Policies and privacy</a> · <a href="/policies.html#conflicts">Conflicts of interest</a> · <a href="/updates.html">Site updates</a> · <a href="/report.html">Write to us</a> · <a href="/subscribe.html">Monthly email update</a></div></footer>
+</body></html>
