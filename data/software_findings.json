@@ -952,6 +952,54 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0042",
+   "slug": "actuarialmath-certain-annuity-benefit",
+   "package": "actuarialmath",
+   "lang": "Python",
+   "where": "Annuity.certain_life_annuity",
+   "what": "The guaranteed (certain) years of a life annuity are always valued at a benefit of 1, while only the contingent years are multiplied by the benefit. With a benefit of 5,000 and a 7-year guarantee the function returns about half of the correct present value, and a longer guarantee can lower the reported value.",
+   "versions": "1.1.0 and current main",
+   "link": "https://github.com/terence-lim/actuarialmath/issues/13",
+   "link_text": "Issue #13",
+   "topics": [
+    "metrics",
+    "withdrawal",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0043",
+   "slug": "cvxportfolio-duplicate-cost-classes",
+   "package": "Cvxportfolio",
+   "lang": "Python",
+   "where": "MarketSimulator realized costs",
+   "what": "When two cost objects of the same class are passed (for example two TransactionCost objects), the simulator keeps only the last one, so the earlier cost is neither charged nor reported and the result depends on list order. In a test, costs of 10 and 5 basis points were charged as 5 or 10 basis points instead of 15.",
+   "versions": "1.5.1 and current master",
+   "link": "https://github.com/cvxgrp/cvxportfolio/issues/211",
+   "link_text": "Issue #211",
+   "topics": [
+    "backtests",
+    "portfolio",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }

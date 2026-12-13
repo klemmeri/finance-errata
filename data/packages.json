@@ -215,6 +215,26 @@
    "versions": "0.5.1",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "actuarialmath",
+   "name": "actuarialmath",
+   "lang": "Python",
+   "repo": "https://github.com/terence-lim/actuarialmath",
+   "does": "Actuarial mathematics for life contingencies: life tables, insurances, annuities and reserves (Society of Actuaries exam topics).",
+   "versions": "1.1.0",
+   "last_checked": "2026-12-13",
+   "passed": []
+  },
+  {
+   "id": "cvxportfolio",
+   "name": "Cvxportfolio",
+   "lang": "Python",
+   "repo": "https://github.com/cvxgrp/cvxportfolio",
+   "does": "Multi-period portfolio optimization and backtesting with trading costs, from Stanford's convex optimization group.",
+   "versions": "1.5.1",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }
