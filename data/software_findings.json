@@ -719,6 +719,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0032",
+   "slug": "pyxirr-pme-last-distribution",
+   "package": "pyxirr",
+   "lang": "Python (Rust)",
+   "where": "pe.ln_pme, pe.pme_plus, pe.m_pme and their _2 variants",
+   "what": "Replaces the last cash flow with the NAV instead of adding the NAV to it, so a distribution paid on the valuation date is dropped. One fund's PME+ return comes out at +4.3% if its final 20 is held and -0.6% if the same 20 is paid out.",
+   "versions": "0.10.8 and current master",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/Anexen/pyxirr/issues/86",
+   "link_text": "Issue #86",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }

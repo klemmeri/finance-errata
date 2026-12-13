@@ -155,6 +155,16 @@
    "versions": "0.6.6",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "pyxirr",
+   "name": "pyxirr",
+   "lang": "Python (Rust)",
+   "repo": "https://github.com/Anexen/pyxirr",
+   "does": "Fast XIRR, IRR and private-equity performance functions (PME, PME+, mPME, direct alpha).",
+   "versions": "0.10.8",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }
