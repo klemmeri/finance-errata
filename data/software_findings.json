@@ -74,6 +74,21 @@
    "state": "Open."
   },
   {
+   "package": "QuantStats",
+   "lang": "Python",
+   "where": "reports.metrics with several strategies and match_dates=False",
+   "what": "Fills the missing early rows of a strategy that starts later with zero returns before computing its statistics, while showing its real start date. A strategy that gained 10.3% over its one year of data is shown with a 3.3% CAGR.",
+   "versions": "0.0.86",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "previously",
+   "previously_note": "A fix was proposed by GitHub user JohnDReynolds in pull request #561 (closed without merging, October 2026). Issue #546 removed the same zero-fill elsewhere. We opened an issue so the remaining case is tracked.",
+   "link": "https://github.com/ranaroussi/quantstats/issues/605",
+   "link_text": "Issue #605",
+   "reported": "2026-12-12",
+   "state": "Open."
+  },
+  {
    "package": "PyPortfolioOpt",
    "lang": "Python",
    "where": "EfficientFrontier.max_sharpe with add_constraint",
