@@ -1,6 +1,6 @@
 {
  "_about": "Public list of software defects shown on checked.html#software-findings (tools/build.py). Only defects we verified ourselves (Medium 3/6 or higher) and that are on record upstream on GitHub. 'upstream' is one of: new (not previously reported, as far as our search of the project's issues and pull requests found), previously (already reported by someone else; we added an independent reproduction), rediscovered (a symptom was reported before, without the cause or a reproduction), fixed. 'state' is the plain-language state of the upstream issue; update it when maintainers respond. No claims about papers or research here.",
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "findings": [
   {
    "package": "QuantStats",
@@ -224,26 +224,26 @@
    "versions": "1.4.1",
    "rating": "Medium",
    "score": "4",
-   "upstream": "new",
+   "upstream": "fixed",
    "previously_note": "The underlying gap in monthly returns was raised in issue #64 (2018) and closed without a fix; the wrong YTD figure had not been reported.",
    "link": "https://github.com/pmorissette/ffn/issues/505",
    "link_text": "Issue #505",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Fixed by the maintainers on 13 Dec 2026 (PR #507, merged); not yet in a PyPI release (latest 1.4.1). We confirmed the fix on the development branch."
   },
   {
    "package": "pyfolio-reloaded",
    "lang": "Python",
    "where": "timeseries.rolling_beta / rolling_regression (and plot_rolling_beta)",
    "what": "Each rolling window holds one more return than asked for, and the first value lands one row late. Usually the difference is tiny, but on some windows it is large.",
-   "versions": "0.10.3 and current main",
+   "versions": "0.10.3",
    "rating": "Medium",
    "score": "4",
-   "upstream": "new",
+   "upstream": "fixed",
    "link": "https://github.com/stefan-jansen/pyfolio-reloaded/issues/121",
    "link_text": "Issue #121",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Fixed by the maintainers on 13 Dec 2026 (PR #125, merged); not yet in a PyPI release (latest 0.10.3). We confirmed the fix on the development branch."
   },
   {
    "package": "pyfolio-reloaded",
@@ -362,14 +362,14 @@
    "lang": "Python",
    "where": "round-trip analysis (add_closing_transactions)",
    "what": "The synthetic closing trade is stamped one second after midnight on the last day, before that day's real fills, so positions opened on the last day are reported as the opposite direction. A long bought at 50 and worth 52 at the close is reported as a short with a 3.85% return.",
-   "versions": "0.10.3 and current main",
+   "versions": "0.10.3",
    "rating": "Medium",
    "score": "4",
-   "upstream": "new",
+   "upstream": "fixed",
    "link": "https://github.com/stefan-jansen/pyfolio-reloaded/issues/123",
    "link_text": "Issue #123",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Fixed by the maintainers on 13 Dec 2026 (PR #126, merged); not yet in a PyPI release (latest 0.10.3). We confirmed the fix on the development branch."
   },
   {
    "package": "arch",
