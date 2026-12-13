@@ -226,8 +226,28 @@ def _cl(c):
     t = f'<a href="{e(c["url"])}">{e(c["title"])}</a>' if c.get("url") else e(c["title"])
     return f'<li>{e(c["authors"])} ({e(c["year"])}). {t}. <i>{e(c["venue"])}</i>. <span class="meta">Checked {e(c["checked"])}. No substantive error found.</span></li>'
 cleared_html = ('<ul class="cleared">' + "".join(_cl(c) for c in CK.get("cleared", [])) + '</ul>') if CK.get("cleared") else '<p class="meta">None yet.</p>'
+
+SW = json.load(open(ROOT / "data/software_findings.json"))
+_UP = {"new": ("Newly found", "st-reported"), "previously": ("Previously reported", "st-known"),
+       "rediscovered": ("Rediscovered", "st-acknowledged"), "fixed": ("Fixed", "st-fixed")}
+def _sw(f):
+    lab, cls = _UP[f["upstream"]]
+    prev = f'<p class="meta" style="display:block;margin:6px 0 0">{e(f["previously_note"])}</p>' if f.get("previously_note") else ""
+    return (f'<article class="entry"><h3>{e(f["package"])} <span class="meta">({e(f["lang"])})</span>: {e(f["where"])}</h3>'
+            f'<div class="meta"><span class="pill status {cls}">{lab}</span>'
+            f'<span class="pill sig">Rating: {e(f["rating"])} ({e(f["score"])}/6)</span>'
+            f'<span>Reported {e(f["reported"])}</span><span>Versions: {e(f["versions"])}</span></div>'
+            f'<p style="margin:6px 0 0">{e(f["what"])}</p>{prev}'
+            f'<p style="margin:6px 0 0"><a href="{e(f["link"])}">{e(f["link_text"])}</a> · Upstream: {e(f["state"])}</p></article>')
+n_sw = len(SW["findings"]); n_pk = len({f["package"] for f in SW["findings"]})
+sw_html = f"""<h2 id="software-findings">Software defects we found</h2>
+<p>Since then we have worked through more of the open-source libraries used for portfolio analysis and optimization. Below are the {n_sw} defects in {n_pk} packages that we have confirmed by rerunning the code ourselves, rated Medium or High on our <a href="/about.html#significance">six-point scale</a>, and reported to the maintainers on GitHub. Each entry links to the public issue, which has a runnable example.</p>
+<div class="note"><p style="margin:0"><b>The maintainers have been told.</b> Every defect here was reported on the project&rsquo;s public GitHub page before it was listed, and the maintainers have time to look at it and fix it. We will update each entry when it is fixed or if the maintainers disagree. A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole, and these are volunteer projects that many people rely on. &ldquo;Newly found&rdquo; means we found no earlier report in the project&rsquo;s issues and pull requests.</p></div>
+<p>We make no claim here about any paper, report or result that may have used these functions. (Some test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p>
+{"".join(_sw(f) for f in SW["findings"])}
+<p class="meta" style="display:block">List last updated {e(SW["updated"])}. Found something wrong here? <a href="/report.html?kind=comment">Write to us</a>.</p>"""
 body = f"""<h1>What we checked</h1>
-<p class="lede">A running count of the papers we have screened{since}. Papers with a tested finding rated Medium or High are named only on the <a href="/">register</a>, after the authors have replied or three weeks have passed. Papers where our checks found no substantive error are listed below.</p>
+<p class="lede">A running count of the papers we have screened{since}. Papers with a tested finding rated Medium or High are named only on the <a href="/">register</a>, after the authors have replied or three weeks have passed. Papers where our checks found no substantive error are listed below, followed by the <a href="#software-findings">software defects we have found and reported</a>.</p>
 <div class="counter">
 <div class="stat"><b>{CK['screened']}</b><span>papers screened</span></div>
 <div class="stat"><b>{CK['with_authors']}</b><span>findings with the authors, inside the three-week window</span></div>
@@ -242,9 +262,8 @@ body = f"""<h1>What we checked</h1>
 {cleared_html}
 <h2 id="software">Software we checked</h2>
 <p>Many papers and tools compute Sharpe ratios with shared open-source libraries, so we check those too. In December 2026 we tested the ordinary annualized Sharpe ratio in QuantStats 0.0.86, empyrical-reloaded 0.7.3, pyfolio-reloaded 0.10.3, ffn 1.4.1 and the R package PerformanceAnalytics 2.1.0, using monthly Cboe BXM and PUT index returns. All five matched a hand calculation to four decimal places. We also tested whether month-to-month serial correlation inflates these Sharpe ratios. On this data it does not. This was a check of one calculation, not a review of the libraries.</p>
-<p>One problem turned up. In QuantStats 0.0.38 (October 2021) through 0.0.86, the &ldquo;Smart Sharpe&rdquo; and &ldquo;Smart Sortino&rdquo; figures apply the first column&rsquo;s autocorrelation penalty to every column. In a QuantStats report with a benchmark, the benchmark is shown with the strategy&rsquo;s penalty. GitHub user machines-6657 had already reported this, with a fix, in <a href="https://github.com/ranaroussi/quantstats/pull/569">QuantStats pull request #569</a>. We reproduced it independently. No paper on our screening list could have used this feature. (The test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p>
-<p>A second QuantStats problem turned up in a separate check of its Treynor ratio, which measures return above the risk-free rate per unit of market beta. From version 0.0.52 (April 2022) through 0.0.86, QuantStats subtracts one year&rsquo;s risk-free rate from the return over the whole period and divides by beta, without converting that return to an annual figure. The result is right only when the data cover exactly one year. On Cboe BXM monthly returns from 2010 to 2024, with a 5% risk-free rate, QuantStats reports 282%. The annual figure is about 3%, and the R package PerformanceAnalytics gives 3.1%. We reported it to the QuantStats maintainers in <a href="https://github.com/ranaroussi/quantstats/issues/600">issue #600</a>. No paper on our screening list could have used this function.</p>"""
-(ROOT / "checked.html").write_text(page(f"What we checked — {NAME}", "A running count of the retirement and income papers Finance Errata has screened.", body))
+{sw_html}"""
+(ROOT / "checked.html").write_text(page(f"What we checked — {NAME}", "A running count of the retirement and income papers Finance Errata has screened, and the software defects we have found and reported.", body))
 
 # ---------------------------------------------------------------- Topics pages
 def entry_card(ent):
