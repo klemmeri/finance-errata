@@ -1,22 +1,23 @@
-<!-- title: Finance Errata | desc: An independent register of tested errors in published research on retirement income and investing for retirees. -->
+<!-- title: Finance Errata | desc: An independent register of tested errors in published research on retirement income and investing, and in the open-source software used to compute it, with reproducible evidence and the response of the authors or maintainers. -->
 <h1>The register</h1>
-<p class="lede">Each entry describes an error we found and tested in a published paper on retirement income or investing for retirees, with the evidence and code to reproduce it, and the authors' response. Nothing appears here until the authors have replied or three weeks have passed.</p>
+<p class="lede">Each entry describes an error we found and tested in a published paper on retirement income or investing, or in the open-source software used to compute such results, with the evidence to reproduce it and the response of the authors or maintainers. Nothing appears here until they have replied or three weeks have passed.</p>
 <div class="howpick"><h2>How we choose what to check</h2>
 <p>We don't pick papers by author or by conclusion. We work down a fixed list of the most-cited retirement and income papers, from journals such as the <em>Financial Analysts Journal</em>, the <em>Journal of Financial Planning</em> and the <em>Journal of Retirement</em>, plus widely cited SSRN working papers. The list is ranked with the open OpenAlex index and frozen before any paper is read.</p>
-<p>Each paper is read in full. Where a result looks open to a specific problem, such as overlapping test windows, survivorship bias or costs left out, we rerun it with public data and open code. Most papers pass, and many concerns fall apart when tested. A finding that survives is checked again from scratch before the authors hear from us privately. <a href="/about.html#screen">The full method</a>.</p></div>
+<p>Each paper is read in full. Where a result looks open to a specific problem, such as overlapping test windows, survivorship bias or costs left out, we rerun it with public data and open code. Most papers pass, and many concerns fall apart when tested. A finding that survives is checked again from scratch before the authors hear from us privately. We also test the open-source libraries that many studies use to compute returns, ratios, drawdowns and optimal portfolios, and report what we find to their maintainers on GitHub (<a href="/software/">software directory</a>). <a href="/about.html#screen">The full method</a>.</p></div>
 <p style="margin:14px 0 18px"><a class="btn" href="/subscribe.html">Subscribe to the monthly update</a> <span style="margin-left:8px;color:var(--muted);font-size:14px">New entries and author corrections, once a month. Or follow the <a href="/feed.xml">RSS feed</a>.</span></p>
 <div class="disclose">The analyses behind these entries are carried out with an AI system (Claude, Anthropic) under the maintainer's direction. The maintainer checks the methods and results and is responsible for the content. The maintainer writes books on some of the strategies covered here; see <a href="/policies.html#conflicts">Conflicts of interest</a>.</div>
-<p class="note activity">Papers screened so far: <b>%SCREENED%</b> (<a href="/checked.html">what we checked</a>). Entries on the register: <b>%ENTRIES%</b>.</p>
+<p class="note activity">Since December 2026 we have screened <b>%SCREENED%</b> papers (<a href="/checked.html">what we checked</a>) and tested <b>%SW_PACKAGES%</b> software packages, reporting <b>%SW_DEFECTS%</b> defects to their maintainers, <b>%SW_FIXED%</b> of them since fixed (<a href="/software/">software directory</a>). <b>%ENTRIES%</b> entries are on the register; %SW_PENDING% more software defects join it when the maintainers reply or three weeks pass.</p>
+<p class="note" style="margin:12px 0 0"><b>Using a paper or package and have a question?</b> <a href="/doi.html">Open a paper's discussion page by DOI</a>, <a href="/search.html">search the register</a>, or <a href="/report.html">write to us</a>.</p>
 <div class="stats" id="stats"></div>
 <div class="controls">
   <input id="q" type="search" placeholder="Search entries" aria-label="Search entries">
-  <select id="type" aria-label="Paper type"><option value="">All paper types</option><option value="journal">Journal papers</option><option value="working">Working papers</option></select>
-  <select id="status" aria-label="Status"><option value="">All statuses</option><option value="reported">Sent to authors</option><option value="acknowledged">Acknowledged</option><option value="disputed">Disputed</option><option value="fixed">Corrected</option><option value="withdrawn">Withdrawn</option></select>
+  <select id="type" aria-label="Type"><option value="">Papers and software</option><option value="journal">Journal papers</option><option value="working">Working papers</option><option value="software">Software</option></select>
+  <select id="status" aria-label="Status"><option value="">All statuses</option><option value="reported">Reported, open</option><option value="acknowledged">Acknowledged</option><option value="disputed">Disputed</option><option value="fixed">Fixed or corrected</option><option value="withdrawn">Withdrawn</option></select>
   <select id="sig" aria-label="Significance"><option value="">All significance</option><option>High</option><option>Medium</option></select>
   <select id="topic" aria-label="Topic"><option value="">All topics</option>%TOPIC_OPTIONS%</select>
   <select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="sig">Most significant first</option></select>
 </div>
-<p class="signote">Significance (High or Medium) is scored on how much the paper's headline result changes, how widely the paper is used, and how sure we are of the finding. Findings below Medium are not recorded. <a href="/about.html#significance">How we score it</a>.</p>
+<p class="signote">Significance (High or Medium) is scored on how much the result changes, how widely the paper or package is used, and how sure we are of the finding. Findings below Medium are not recorded. <a href="/about.html#significance">How we score it</a>.</p>
 <div id="list" aria-live="polite"></div>
 <p class="meta" style="margin-top:20px">Data: <a href="/entries.json">entries.json</a> (free to reuse under CC BY 4.0).</p>
 <!--SCRIPT-->
@@ -26,18 +27,18 @@ let all=[];
 function render(){
   const tp=document.getElementById('topic').value, q=document.getElementById('q').value.toLowerCase(), t=document.getElementById('type').value, s=document.getElementById('status').value, g=document.getElementById('sig').value, so=document.getElementById('sort').value;
   const ord={High:2,Medium:1};
-  const rows=all.filter(e=>(!tp||(e.topics||[]).some(x=>x.split('/')[0]===tp))&&(!t||e.type===t)&&(!s||e.status===s)&&(!g||e.significance===g)&&(!q||(e.title+' '+e.target+' '+e.summary+' '+(e.about||'')).toLowerCase().includes(q)))
+  const rows=all.filter(e=>(!tp||(e.topics||[]).some(x=>x.split('/')[0]===tp))&&(!t||e.type===t)&&(!s||e.status===s)&&(!g||e.significance===g)&&(!q||(e.title+' '+e.target+' '+e.summary+' '+(e.about||'')+' '+(e.fe_id||'')).toLowerCase().includes(q)))
     .sort((a,b)=>so==='sig'?(ord[b.significance]-ord[a.significance])||b.reported.localeCompare(a.reported):b.reported.localeCompare(a.reported)||(ord[b.significance]-ord[a.significance]));
-  if(!all.length){document.getElementById('list').innerHTML='<p class="empty">No entries yet. The first checks are under way; an entry appears only after the authors have replied or three weeks have passed.</p>';return;}
+  if(!all.length){document.getElementById('list').innerHTML='<p class="empty">No entries yet. An entry appears only after the authors or maintainers have replied or three weeks have passed.</p>';return;}
   document.getElementById('list').innerHTML=rows.length?rows.map(e=>`<article class="entry">
     <h3><a href="/entries/${esc(e.id)}.html">${esc(e.title)}</a></h3>
-    <div class="meta"><span class="pill status st-${esc(e.status)}">${esc(e.status_text||e.status_label)}</span><span class="pill type">${esc(e.paper_type||'')}</span><a class="pill sig" href="/about.html#significance" title="How significance is scored">Significance: ${esc(e.significance)}</a>${e.conflict?'<a class="pill type" href="/policies.html#conflicts">Conflict disclosed</a>':''}<span>Reported ${esc(e.reported)}</span>${e.fixed?`<span>Corrected ${esc(e.fixed)}</span>`:''}</div>
-    ${e.about?`<p class="about"><strong>What the paper claims:</strong> ${esc(e.about)}</p>`:''}
+    <div class="meta"><span class="pill status st-${esc(e.status)}">${esc(e.status_text||e.status_label)}</span><span class="pill type">${esc(e.paper_type||'')}</span><a class="pill sig" href="/about.html#significance" title="How significance is scored">Significance: ${esc(e.significance)}</a>${e.conflict?'<a class="pill type" href="/policies.html#conflicts">Conflict disclosed</a>':''}<span>Reported ${esc(e.reported)}</span>${e.fe_id?`<span>${esc(e.fe_id)}</span>`:''}${e.fixed?`<span>${e.type==='software'?'Fixed':'Corrected'} ${esc(e.fixed)}</span>`:''}</div>
+    ${e.about?`<p class="about"><strong>${e.type==='software'?'What it is':'What the paper claims'}:</strong> ${esc(e.about)}</p>`:''}
     ${e.verdict?`<p style="margin:6px 0 0"><strong>Verdict:</strong> ${esc(e.verdict)}</p>`:''}
     <p style="margin:6px 0 0"><strong>What we found:</strong> ${esc(e.summary)}</p>${e.dispute?`<p class="dispute"><strong>What the authors dispute:</strong> ${esc(e.dispute)}</p>`:''}</article>`).join(''):'<p class="meta">No entries match.</p>';
 }
 function stats(){const c=f=>all.filter(f).length;
-  const items=[[all.length,'entries'],[c(e=>e.status==='fixed'),'corrected by the authors'],[c(e=>e.status==='acknowledged'),'acknowledged'],[c(e=>e.status==='disputed'),'disputed'],[c(e=>e.significance==='High'),'High significance'],[c(e=>e.significance==='Medium'),'Medium']];
+  const items=[[all.length,'entries'],[c(e=>e.type!=='software'),'papers'],[c(e=>e.type==='software'),'software'],[c(e=>e.status==='fixed'),'fixed or corrected'],[c(e=>e.status==='acknowledged'),'acknowledged'],[c(e=>e.status==='disputed'),'disputed'],[c(e=>e.significance==='High'),'High significance'],[c(e=>e.significance==='Medium'),'Medium']];
   document.getElementById('stats').innerHTML=all.length?items.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join(''):'';}
 fetch('/entries.json').then(r=>r.json()).then(d=>{all=d;stats();render();});
 const _h=new URLSearchParams(location.search).get('topic');if(_h)document.getElementById('topic').value=_h;

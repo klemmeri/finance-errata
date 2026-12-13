@@ -1,18 +1,48 @@
 {
- "_about": "Topic tags for the Topics pages (tools/build.py). Keys: row:<register row> or custom:<id>. Values: up to two tags. Each topic also has a short description shown on its page.",
+ "_about": "Topic tags for the Topics pages (tools/build.py). Keys: row:<register row> or custom:<id>. Software entries take their tags from 'topics' in software_findings.json. Values: up to two tags. Each topic also has a short description shown on its page.",
  "topics": [
-  ["withdrawal", "Withdrawal rates & spending rules"],
-  ["annuities", "Annuities, longevity & Social Security"],
-  ["options", "Option income strategies"],
-  ["backtests", "Portfolio backtests"],
-  ["taxes", "Taxes, RMDs & Roth conversions"]
+  [
+   "withdrawal",
+   "Withdrawal rates & spending rules"
+  ],
+  [
+   "portfolio",
+   "Portfolio construction & optimization"
+  ],
+  [
+   "metrics",
+   "Risk & performance metrics"
+  ],
+  [
+   "options",
+   "Option income strategies"
+  ],
+  [
+   "software",
+   "Financial software"
+  ],
+  [
+   "backtests",
+   "Portfolio backtests"
+  ],
+  [
+   "annuities",
+   "Annuities, longevity & Social Security"
+  ],
+  [
+   "taxes",
+   "Taxes, RMDs & Roth conversions"
+  ]
  ],
  "descriptions": {
-  "withdrawal": "Safe withdrawal rates, the 4% rule and its successors, guardrail and variable spending rules, and sequence-of-returns risk.",
+  "withdrawal": "Safe withdrawal rates, the 4% rule and its successors, guardrail and variable spending rules, and sequence-of-returns risk. Includes withdrawal and financial-planning simulators.",
   "annuities": "Income annuities, longevity risk, mortality assumptions and Social Security claiming age.",
   "options": "Covered calls, cash-secured puts, the wheel, buffered and collar strategies, and the Cboe benchmark indices used to study them.",
   "backtests": "Glide paths, bucket strategies, bond ladders, dividend and income portfolios: any result that rests on replaying past returns.",
-  "taxes": "Required minimum distributions, Roth conversions and the order of withdrawals across account types, where the paper makes a quantitative claim."
+  "taxes": "Required minimum distributions, Roth conversions and the order of withdrawals across account types, where the paper makes a quantitative claim.",
+  "portfolio": "Mean-variance, risk-parity and hierarchical portfolio construction, and the optimizers used to compute them.",
+  "metrics": "Sharpe, Sortino, Treynor and similar ratios, drawdowns, CAGR and volatility: how they are defined and how software computes them.",
+  "software": "Open-source libraries used to measure, optimize and simulate portfolios. Every software entry is also listed in the software directory."
  },
  "subtopics": {},
  "tags": {}

@@ -1,6 +1,11 @@
 {
  "updates": [
   {
+   "date": "2026-12-13",
+   "title": "Software entries, a software directory and Does it still hold?",
+   "text": "The register now holds software defects as well as papers, each with its own page and a permanent ID (FE-S-0001 onward). A defect gets its entry once the maintainers reply or three weeks pass; until then it is listed in the new software directory, which has one page per package with the versions and functions we tested, what passed, and where each fix stands. New page: Does it still hold?, which re-runs Bengen's 4% rule and Whaley's BXM buy-write study on the years after they were published. New topics for portfolio construction, risk and performance metrics, and financial software. How it works now explains how software is tested and scored."
+  },
+  {
    "date": "2026-12-12",
    "title": "Software defects we found",
    "text": "What we checked now lists the defects we have confirmed in open-source portfolio software (QuantStats, PyPortfolioOpt, Riskfolio-Lib, PerformanceAnalytics, ffn, pyfolio-reloaded, okama), each with its rating, upstream status and a link to the public GitHub report. The maintainers were told first and have time to fix them."

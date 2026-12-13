@@ -122,3 +122,6 @@ a.pill.sig,.pill.sig{font-size:14.5px;padding:3px 11px;border-color:var(--line)}
 .coi{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:6px;margin:14px 0}
 .st-withdrawn{color:var(--muted);background:var(--line)}
 .tile span{display:block}.tile span+span{margin-top:6px;font-weight:600}
+.tablewrap{overflow-x:auto}
+.tablewrap table.data{min-width:640px}
+table.data td .pill{white-space:normal}

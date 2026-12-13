@@ -183,6 +183,107 @@ for c in CUSTOM:
 for ent, r in zip(entries, rows):
     ent["topics"] = TOP["tags"].get(f"row:{r['row']}", [])
 entries += CUSTOM
+
+# ---------------------------------------------------------------- software entries (data/software_findings.json)
+# A filed defect gets a register entry once the maintainers have replied or 21 days have passed since it was
+# reported (the same three-week rule as for papers). Until then it is listed in the software directory only.
+SW = json.load(open(ROOT / "data/software_findings.json"))
+PK = json.load(open(ROOT / "data/packages.json"))
+PKG = {p["name"]: p for p in PK["packages"]}
+TODAY = _date.today()
+WAIT_DAYS = 21
+_UP = {"new": "Newly found (no earlier report found in the project's issues and pull requests)",
+       "previously": "Previously reported by someone else; we added an independent reproduction",
+       "rediscovered": "A symptom was reported before, without the cause or a reproduction",
+       "fixed": "Reported by us on GitHub"}
+_UPSHORT = {"new": "Newly found", "previously": "Previously reported", "rediscovered": "Rediscovered", "fixed": "Fixed"}
+
+
+def sw_rating(f):
+    s = str(f["score"])
+    lo = int(s.replace("–", "-").split("-")[0])
+    if lo < 3:
+        raise SystemExit(f"{f['id']} scores {s}/6. Findings below Medium (3) are not recorded.")
+    return ("High" if lo >= 5 else "Medium"), s
+
+
+def sw_status(f):
+    """(filter code, short label, plain text) for a software defect."""
+    stg = f.get("fix_stage", "none")
+    if stg == "released":
+        rel = f.get("fix_release") or "a release"
+        return "fixed", "Fixed – released", f"Fixed by the maintainers and released ({rel})"
+    if stg == "merged":
+        return "fixed", "Fixed – not yet released", "Fixed by the maintainers, not yet in a release"
+    if f.get("maintainer_reply"):
+        return "acknowledged", "Acknowledged", "Acknowledged by the maintainers"
+    return "reported", "Reported (open)", "Reported to the maintainers, still open"
+
+
+def sw_on_register(f):
+    if f.get("maintainer_reply"):
+        return True
+    return (TODAY - _date.fromisoformat(f["reported"])).days >= WAIT_DAYS
+
+
+def sw_eligible_date(f):
+    from datetime import timedelta
+    return (_date.fromisoformat(f["reported"]) + timedelta(days=WAIT_DAYS)).isoformat()
+
+
+FIX_STAGE = {"none": "No fix yet", "proposed": "A fix has been proposed (not yet merged)",
+             "merged": "Fix merged into the code, not yet in a release", "released": "Fix released"}
+sw_entries = []
+for f in SW["findings"]:
+    cls, score = sw_rating(f)
+    st, label, stext = sw_status(f)
+    f["_status"] = (st, label, stext)
+    f["_on_register"] = sw_on_register(f)
+    if not f["_on_register"]:
+        continue
+    pk = PKG.get(f["package"], {})
+    title = f"{f['package']}: {f['where']}"
+    sid = f["slug"]
+    ent = dict(id=sid, fe_id=f["id"], title=title, target=f["package"], type="software", paper_type="Software",
+               data_used="", conflict=False, status=st, status_label=label, status_text=stext, significance=cls,
+               reported=f["reported"], updated=f.get("maintainer_reply") or f["reported"], summary=f["what"],
+               verdict="Software defect, confirmed by rerunning the code", about=pk.get("does", ""), dispute="",
+               fixed=f.get("maintainer_reply", "") if st == "fixed" else "", target_doi="", dois=[],
+               topics=f.get("topics", []), package=f["package"], package_id=pk.get("id", ""))
+    sw_entries.append(ent)
+    prev = f'<p>{e(f["previously_note"])}</p>' if f.get("previously_note") else ""
+    pklink = f'<a href="/software/{e(pk["id"])}.html">{e(f["package"])} in our software directory</a>' if pk else e(f["package"])
+    body = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
+<h1>{e(title)}</h1>
+<div class="meta"><span class="pill status st-{st}">{e(stext)}</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#significance" title="How significance is scored">Significance: {cls}</a><span>{e(f["id"])}</span></div>
+<h2>What it is</h2>
+<p>{e(f['package'])} ({e(f['lang'])}){(': ' + e(pk['does'])) if pk.get('does') else ''} The defect is in <code>{e(f['where'])}</code>.</p>
+<h2>Finding</h2>
+<p>{e(f['what'])}</p>
+{prev}
+<table class="facts">
+<tr><th>Entry</th><td>{e(f['id'])}</td></tr>
+<tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
+<tr><th>Significance</th><td><strong>{cls}</strong> ({e(score)} of 6)<div class="meta" style="margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
+<tr><th>Status</th><td>{e(stext)}</td></tr>
+<tr><th>Fix</th><td>{e(FIX_STAGE.get(f.get('fix_stage', 'none'), ''))}{(' (' + e(f['fix_release']) + ')') if f.get('fix_release') else ''}</td></tr>
+<tr><th>Upstream</th><td>{e(_UP[f['upstream']])}. {e(f['state'])}</td></tr>
+<tr><th>Versions affected</th><td>{e(f['versions'])}</td></tr>
+<tr><th>Where reported</th><td>GitHub, with a runnable example: <a href="{e(f['link'])}">{e(f['link_text'])}</a></td></tr>
+<tr><th>Effect on published research</th><td>Not assessed. We make no claim about any paper, report or result that may have used this function.</td></tr>
+<tr><th>Package</th><td>{pklink}</td></tr>
+<tr><th>Date reported</th><td>{e(f['reported'])}</td></tr>
+</table>
+<p class="meta">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole, and most of these are volunteer projects that many people rely on.</p>
+<p class="note"><b>Not investment advice.</b> This entry says whether a calculation in a software package is correct. It is not a recommendation about any strategy, product or security.</p>
+<section class="respond" id="respond"><h2>Maintainers: respond or object</h2>
+<p>If you maintain this package and think we have misread something, reply on the GitHub issue or <a href="/report.html?kind=response&amp;entry={_q(title, safe='')}">send us your response</a>. If it shows our finding is wrong, we correct or withdraw the entry openly (see <a href="/policies.html#corrections">Corrections</a>).</p></section>
+{GISCUS}"""
+    _d = f"{stext}. {f['what']}"
+    if len(_d) > 155:
+        _d = _d[:154].rsplit(" ", 1)[0].rstrip(",;:–— ") + "…"
+    (ROOT / "entries" / f"{sid}.html").write_text(page(f"{title} — {NAME}", _d, body))
+entries += sw_entries
 json.dump(entries, open(ROOT / "entries.json", "w"), indent=1, ensure_ascii=False)
 print(len(entries), "entries")
 
@@ -227,31 +328,29 @@ def _cl(c):
     return f'<li>{e(c["authors"])} ({e(c["year"])}). {t}. <i>{e(c["venue"])}</i>. <span class="meta">Checked {e(c["checked"])}. No substantive error found.</span></li>'
 cleared_html = ('<ul class="cleared">' + "".join(_cl(c) for c in CK.get("cleared", [])) + '</ul>') if CK.get("cleared") else '<p class="meta">None yet.</p>'
 
-SW = json.load(open(ROOT / "data/software_findings.json"))
-_UP = {"new": ("Newly found", "st-reported"), "previously": ("Previously reported", "st-known"),
-       "rediscovered": ("Rediscovered", "st-acknowledged"), "fixed": ("Fixed", "st-fixed")}
-def _sw(f):
-    lab, cls = _UP[f["upstream"]]
-    prev = f'<p class="meta" style="display:block;margin:6px 0 0">{e(f["previously_note"])}</p>' if f.get("previously_note") else ""
-    return (f'<article class="entry"><h3>{e(f["package"])} <span class="meta">({e(f["lang"])})</span>: {e(f["where"])}</h3>'
-            f'<div class="meta"><span class="pill status {cls}">{lab}</span>'
-            f'<span class="pill sig">Rating: {e(f["rating"])} ({e(f["score"])}/6)</span>'
-            f'<span>Reported {e(f["reported"])}</span><span>Versions: {e(f["versions"])}</span></div>'
-            f'<p style="margin:6px 0 0">{e(f["what"])}</p>{prev}'
-            f'<p style="margin:6px 0 0"><a href="{e(f["link"])}">{e(f["link_text"])}</a> · Upstream: {e(f["state"])}</p></article>')
+def _swrow(f):
+    st, label, stext = f["_status"]
+    pk = PKG.get(f["package"], {})
+    name = f'<a href="/software/{e(pk["id"])}.html">{e(f["package"])}</a>' if pk else e(f["package"])
+    what = (f'<a href="/entries/{e(f["slug"])}.html">{e(f["where"])}</a>' if f["_on_register"] else e(f["where"]))
+    return (f'<tr><td>{name}</td><td>{what}</td><td>{e(sw_rating(f)[0])} ({e(str(f["score"]))}/6)</td>'
+            f'<td>{e(_UPSHORT[f["upstream"]])}</td><td><span class="pill status st-{st}">{e(stext)}</span></td>'
+            f'<td><a href="{e(f["link"])}">{e(f["link_text"])}</a></td></tr>')
 n_sw = len(SW["findings"]); n_pk = len({f["package"] for f in SW["findings"]})
 sw_html = f"""<h2 id="software-findings">Software defects we found</h2>
-<p>Since then we have worked through more of the open-source libraries used for portfolio analysis and optimization. Below are the {n_sw} defects in {n_pk} packages that we have confirmed by rerunning the code ourselves, rated Medium or High on our <a href="/about.html#significance">six-point scale</a>, and reported to the maintainers on GitHub. Each entry links to the public issue, which has a runnable example.</p>
-<div class="note"><p style="margin:0"><b>The maintainers have been told.</b> Every defect here was reported on the project&rsquo;s public GitHub page before it was listed, and the maintainers have time to look at it and fix it. We will update each entry when it is fixed or if the maintainers disagree. A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole, and these are volunteer projects that many people rely on. &ldquo;Newly found&rdquo; means we found no earlier report in the project&rsquo;s issues and pull requests.</p></div>
-<p>We make no claim here about any paper, report or result that may have used these functions. (Some test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p>
-{"".join(_sw(f) for f in SW["findings"])}
+<p>{n_sw} defects in {n_pk} open-source packages, each confirmed by rerunning the code ourselves, rated Medium or High on our <a href="/about.html#significance">six-point scale</a>, and reported to the maintainers on GitHub with a runnable example. Each package has a page in the <a href="/software/">software directory</a>, with what we tested and what passed. A defect gets its own register entry once the maintainers reply or three weeks pass; the linked rows below already have one.</p>
+<div class="note"><p style="margin:0"><b>The maintainers have been told.</b> Every defect here was reported on the project&rsquo;s public GitHub page before it was listed. A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole. We make no claim here about any paper, report or result that may have used these functions. (Some test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p></div>
+<div class="tablewrap"><table class="data"><tr><th>Package</th><th>Function</th><th>Rating</th><th>Upstream</th><th>Status</th><th>Report</th></tr>
+{"".join(_swrow(f) for f in SW["findings"])}</table></div>
 <p class="meta" style="display:block">List last updated {e(SW["updated"])}. Found something wrong here? <a href="/report.html?kind=comment">Write to us</a>.</p>"""
 body = f"""<h1>What we checked</h1>
-<p class="lede">A running count of the papers we have screened{since}. Papers with a tested finding rated Medium or High are named only on the <a href="/">register</a>, after the authors have replied or three weeks have passed. Papers where our checks found no substantive error are listed below, followed by the <a href="#software-findings">software defects we have found and reported</a>.</p>
+<p class="lede">A running count of the papers we have screened{since}, and the software we have tested. Papers with a tested finding rated Medium or High are named only on the <a href="/">register</a>, after the authors have replied or three weeks have passed. Papers where our checks found no substantive error are listed below, followed by the <a href="#software-findings">software defects we have found and reported</a>.</p>
 <div class="counter">
 <div class="stat"><b>{CK['screened']}</b><span>papers screened</span></div>
 <div class="stat"><b>{CK['with_authors']}</b><span>findings with the authors, inside the three-week window</span></div>
 <div class="stat"><b>{n_named}</b><span>entries on the register</span></div>
+<div class="stat"><b>{n_sw}</b><span>software defects reported</span></div>
+<div class="stat"><b>{n_pk}</b><span>software packages checked</span></div>
 </div>
 <p class="meta" style="display:block">Last updated {e(CK['updated'])}.</p>
 <h2>What the count means</h2>
@@ -295,6 +394,72 @@ idx = ('<h1>Topics</h1><p class="lede">The register by subject. An entry can app
 (ROOT / "topics" / "index.html").write_text(page(f"Topics — {NAME}", "Finance Errata entries by topic.", idx))
 print(len(TOP["topics"]), "topic pages")
 
+# ---------------------------------------------------------------- software directory (data/packages.json)
+os.makedirs(ROOT / "software", exist_ok=True)
+def _pkdefect(f):
+    st, label, stext = f["_status"]
+    cls, score = sw_rating(f)
+    if f["_on_register"]:
+        head = f'<a href="/entries/{e(f["slug"])}.html">{e(f["where"])}</a>'
+        when = ""
+    else:
+        head = e(f["where"])
+        when = (f'<p class="meta" style="display:block;margin:6px 0 0">Maintainers notified on {e(f["reported"])}. '
+                f'A full register entry follows when they reply, or on {sw_eligible_date(f)}.</p>')
+    return (f'<article class="entry"><h3>{head}</h3>'
+            f'<div class="meta"><span class="pill status st-{st}">{e(stext)}</span><span class="pill sig">Significance: {cls} ({e(str(score))}/6)</span>'
+            f'<span>{e(f["id"])}</span><span>Reported {e(f["reported"])}</span><span>Versions: {e(f["versions"])}</span></div>'
+            f'<p style="margin:6px 0 0">{e(f["what"])}</p>'
+            f'<p style="margin:6px 0 0"><a href="{e(f["link"])}">{e(f["link_text"])}</a> · {e(_UPSHORT[f["upstream"]])} · Fix: {e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}. Upstream: {e(f["state"])}</p>{when}</article>')
+cards = []
+n_fixed_sw = sum(1 for f in SW["findings"] if f.get("fix_stage") in ("merged", "released"))
+for pk in PK["packages"]:
+    ds = [f for f in SW["findings"] if f["package"] == pk["name"]]
+    nf = sum(1 for f in ds if f.get("fix_stage") in ("merged", "released"))
+    passed = ("<ul>" + "".join(f"<li>{e(x)}</li>" for x in pk.get("passed", [])) + "</ul>") if pk.get("passed") else \
+             '<p class="meta" style="display:block">No separate pass test recorded for this package yet; our checks so far targeted the functions listed below.</p>'
+    down = ("<ul>" + "".join(f"<li>{e(x)}</li>" for x in pk.get("downstream", [])) + "</ul>") if pk.get("downstream") else \
+           '<p class="meta" style="display:block">Not yet compiled. We list known users only from public information.</p>'
+    body = f"""<p class="meta"><a href="/software/">← Software directory</a></p>
+<h1>{e(pk['name'])}</h1>
+<p class="lede">{e(pk['does'])}</p>
+<table class="facts">
+<tr><th>Language</th><td>{e(pk['lang'])}</td></tr>
+<tr><th>Source</th><td><a href="{e(pk['repo'])}">{e(pk['repo'])}</a></td></tr>
+<tr><th>Versions we tested</th><td>{e(pk['versions'])}</td></tr>
+<tr><th>Last checked</th><td>{e(pk['last_checked'])}</td></tr>
+<tr><th>Defects we reported</th><td>{len(ds)}{f" ({nf} fixed by the maintainers)" if nf else ""}</td></tr>
+</table>
+<h2 id="passed">What passed</h2>
+<p>Calculations we tested that matched an independent hand calculation. A clean result is a result too.</p>
+{passed}
+<h2 id="defects">Defects we found and reported</h2>
+{"".join(_pkdefect(f) for f in ds) or '<p class="meta">None found in what we tested.</p>'}
+<h2 id="downstream">Known users</h2>
+{down}
+<p class="meta" style="display:block">We test only the functions named here, on realistic data with stated conventions (<a href="/about.html#software-scoring">how we test and score software</a>). This page is not a review of the package as a whole, and we make no claim about any research that used it.</p>
+<p class="note"><b>Not investment advice.</b> This page says whether calculations in a software package are correct. It is not a recommendation about any strategy, product or security.</p>
+{GISCUS}"""
+    (ROOT / "software" / f"{pk['id']}.html").write_text(page(f"{pk['name']} — Software — {NAME}",
+        f"What Finance Errata tested in {pk['name']}, what passed, and the defects we reported to its maintainers.", body))
+    cards.append(f'<article class="entry"><h3><a href="/software/{e(pk["id"])}.html">{e(pk["name"])}</a></h3>'
+                 f'<div class="meta"><span class="pill type">{e(pk["lang"])}</span><span>Versions tested: {e(pk["versions"])}</span><span>Last checked {e(pk["last_checked"])}</span></div>'
+                 f'<p style="margin:6px 0 0">{e(pk["does"])}</p>'
+                 f'<div class="meta" style="margin-top:6px"><span>{len(ds)} defect{"s" if len(ds) != 1 else ""} reported</span>'
+                 f'{f"<span>{nf} fixed</span>" if nf else ""}<span>{len(pk.get("passed", []))} calculation{"s" if len(pk.get("passed", [])) != 1 else ""} passed</span></div></article>')
+idx = f"""<h1>Software</h1>
+<p class="lede">One page per open-source package we have checked: which versions and functions we tested, what passed, the defects we reported to the maintainers, and where each fix stands.</p>
+<div class="counter">
+<div class="stat"><b>{len(PK['packages'])}</b><span>packages checked</span></div>
+<div class="stat"><b>{n_sw}</b><span>defects reported on GitHub</span></div>
+<div class="stat"><b>{n_fixed_sw}</b><span>fixed by the maintainers</span></div>
+</div>
+<p>Many retirement and portfolio studies compute their results with shared libraries, so an error in one function can travel. We test the functions a paper would print as a result (returns, volatility, Sharpe-type ratios, drawdowns, betas, optimizers and withdrawal simulators) against hand calculations on public data. Every defect is reported on the project&rsquo;s public GitHub page with a runnable example before it is listed here. Fix status is kept in three steps: proposed, merged into the code, and in a released version.</p>
+<p class="meta" style="display:block">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on any package, and most of these are volunteer projects that many people rely on. Missing a package you use? <a href="/report.html?kind=comment">Suggest it</a>. Directory last updated {e(PK['updated'])}.</p>
+{"".join(cards)}"""
+(ROOT / "software" / "index.html").write_text(page(f"Software — {NAME}", "Open-source finance packages Finance Errata has tested: versions, what passed, defects reported and fix status.", idx))
+print(len(PK["packages"]), "software package pages")
+
 # ---------------------------------------------------------------- hand-written pages in pages/
 # Each file starts with:  <!-- title: Page title | desc: One-line description -->
 # %SCREENED% and %ENTRIES% are replaced with the current counts.
@@ -307,7 +472,14 @@ for src in sorted((ROOT / "pages").rglob("*.html")):
     if not m:
         raise SystemExit(f"{src} has no title/desc header")
     title, desc = m.group(1), m.group(2)
-    body = t[m.end():].replace("%SCREENED%", str(CK["screened"])).replace("%ENTRIES%", str(n_named)).replace("%TOPIC_OPTIONS%", tops_opts)
+    n_paper_entries = sum(1 for x in entries if x.get("type") != "software" and x["status"] != "withdrawn")
+    n_sw_entries = sum(1 for x in entries if x.get("type") == "software")
+    body = (t[m.end():].replace("%SW_DEFECTS%", str(n_sw)).replace("%SW_PACKAGES%", str(len(PK["packages"])))
+            .replace("%SW_FIXED%", str(n_fixed_sw)).replace("%SW_ENTRIES%", str(n_sw_entries)).replace("%PAPER_ENTRIES%", str(n_paper_entries))
+            .replace("%SW_PENDING%", str(n_sw - n_sw_entries)))
+    if n_sw == n_sw_entries:
+        body = re.sub(r"; 0 more software defects join it[^.]*\.", ".", body)
+    body = body.replace("%SCREENED%", str(CK["screened"])).replace("%ENTRIES%", str(n_named)).replace("%TOPIC_OPTIONS%", tops_opts)
     full_title = NAME if title == NAME else f"{title} — {NAME}"
     out = page(full_title, desc, body)
     # page scripts go after the footer so they run once the page exists

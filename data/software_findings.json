@@ -1,8 +1,10 @@
 {
- "_about": "Public list of software defects shown on checked.html#software-findings (tools/build.py). Only defects we verified ourselves (Medium 3/6 or higher) and that are on record upstream on GitHub. 'upstream' is one of: new (not previously reported, as far as our search of the project's issues and pull requests found), previously (already reported by someone else; we added an independent reproduction), rediscovered (a symptom was reported before, without the cause or a reproduction), fixed. 'state' is the plain-language state of the upstream issue; update it when maintainers respond. No claims about papers or research here.",
+ "_about": "Public list of software defects shown on checked.html#software-findings (tools/build.py). Only defects we verified ourselves (Medium 3/6 or higher) and that are on record upstream on GitHub. 'upstream' is one of: new (not previously reported, as far as our search of the project's issues and pull requests found), previously (already reported by someone else; we added an independent reproduction), rediscovered (a symptom was reported before, without the cause or a reproduction), fixed. 'state' is the plain-language state of the upstream issue; update it when maintainers respond. No claims about papers or research here. Fields added 13 Dec 2026 for the register: 'id' (permanent, FE-S-NNNN, never reused), 'slug' (entry page name, never changed), 'topics' (up to two topic keys from topics.json), 'maintainer_reply' (date the maintainers first replied, '' if not yet), 'fix_stage' (none, proposed, merged, released) and 'fix_release' (the release that ships the fix, once released). A defect gets a register entry page once maintainer_reply is set or 21 days have passed since 'reported' (rebuild the site to promote it).",
  "updated": "2026-12-13",
  "findings": [
   {
+   "id": "FE-S-0001",
+   "slug": "quantstats-treynor-ratio",
    "package": "QuantStats",
    "lang": "Python",
    "where": "treynor_ratio and the Treynor row of reports",
@@ -14,9 +16,18 @@
    "link": "https://github.com/ranaroussi/quantstats/issues/600",
    "link_text": "Issue #600",
    "reported": "2026-12-12",
-   "state": "Open. An outside contributor has proposed a fix (pull request #601)."
+   "state": "Open. An outside contributor has proposed a fix (pull request #601).",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "proposed",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0002",
+   "slug": "quantstats-ulcer-performance-index",
    "package": "QuantStats",
    "lang": "Python",
    "where": "ulcer_performance_index (UPI row of full reports)",
@@ -28,9 +39,18 @@
    "link": "https://github.com/ranaroussi/quantstats/issues/600#issuecomment-7663999832",
    "link_text": "Comment on issue #600",
    "reported": "2026-12-12",
-   "state": "Open. The proposed fix in #601 covers the Treynor ratio only."
+   "state": "Open. The proposed fix in #601 covers the Treynor ratio only.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0003",
+   "slug": "quantstats-3m-6m-1y-windows",
    "package": "QuantStats",
    "lang": "Python",
    "where": "3M, 6M and 1Y rows of reports.metrics",
@@ -42,9 +62,18 @@
    "link": "https://github.com/ranaroussi/quantstats/issues/603",
    "link_text": "Issue #603",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0004",
+   "slug": "quantstats-smart-sharpe-benchmark",
    "package": "QuantStats",
    "lang": "Python",
    "where": "smart_sharpe, smart_sortino (and benchmark columns in reports)",
@@ -57,9 +86,18 @@
    "link": "https://github.com/ranaroussi/quantstats/pull/569#issuecomment-7661844094",
    "link_text": "Our comment on pull request #569",
    "reported": "2026-12-12",
-   "state": "Fix proposed in #569, not yet merged."
+   "state": "Fix proposed in #569, not yet merged.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "proposed",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0005",
+   "slug": "quantstats-recovery-factor",
    "package": "QuantStats",
    "lang": "Python",
    "where": "stats.recovery_factor (also reports.metrics 'Recovery Factor')",
@@ -71,9 +109,18 @@
    "link": "https://github.com/ranaroussi/quantstats/issues/604",
    "link_text": "Issue #604",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0006",
+   "slug": "quantstats-multi-strategy-zero-fill",
    "package": "QuantStats",
    "lang": "Python",
    "where": "reports.metrics with several strategies and match_dates=False",
@@ -86,9 +133,18 @@
    "link": "https://github.com/ranaroussi/quantstats/issues/605",
    "link_text": "Issue #605",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0007",
+   "slug": "pypfopt-max-sharpe-constraint-constants",
    "package": "PyPortfolioOpt",
    "lang": "Python",
    "where": "EfficientFrontier.max_sharpe with add_constraint",
@@ -100,9 +156,18 @@
    "link": "https://github.com/PyPortfolio/PyPortfolioOpt/issues/789",
    "link_text": "Issue #789",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "portfolio",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0008",
+   "slug": "pypfopt-cvar-cdar-reported-risk",
    "package": "PyPortfolioOpt",
    "lang": "Python",
    "where": "EfficientCVaR / EfficientCDaR portfolio_performance() after efficient_risk()",
@@ -115,9 +180,18 @@
    "link": "https://github.com/PyPortfolio/PyPortfolioOpt/issues/512#issuecomment-7663669447",
    "link_text": "Our comment on issue #512",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "portfolio",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0009",
+   "slug": "pypfopt-efficient-risk-cash-check",
    "package": "PyPortfolioOpt",
    "lang": "Python",
    "where": "EfficientFrontier.efficient_risk (the minimum-volatility check run before optimizing)",
@@ -129,9 +203,18 @@
    "link": "https://github.com/PyPortfolio/PyPortfolioOpt/issues/790",
    "link_text": "Issue #790",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "portfolio",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0010",
+   "slug": "pypfopt-market-neutral-return-check",
    "package": "PyPortfolioOpt",
    "lang": "Python",
    "where": "EfficientFrontier.efficient_return with market_neutral=True",
@@ -143,9 +226,18 @@
    "link": "https://github.com/PyPortfolio/PyPortfolioOpt/issues/791",
    "link_text": "Issue #791",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "portfolio",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0011",
+   "slug": "riskfolio-excel-report-drawdowns",
    "package": "Riskfolio-Lib",
    "lang": "Python",
    "where": "excel_report drawdown sheet and drawdown statistics",
@@ -157,9 +249,18 @@
    "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/288",
    "link_text": "Issue #288",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0012",
+   "slug": "riskfolio-hrp-herc-nco-bounds",
    "package": "Riskfolio-Lib",
    "lang": "Python",
    "where": "HCPortfolio (HRP, HERC, NCO) with weight bounds",
@@ -172,9 +273,18 @@
    "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/289",
    "link_text": "Issue #289",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "portfolio",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0013",
+   "slug": "riskfolio-return-minus-mar-ratio",
    "package": "Riskfolio-Lib",
    "lang": "Python",
    "where": "plot_table and jupyter_report (Return − MAR)/Risk column",
@@ -186,9 +296,18 @@
    "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/290",
    "link_text": "Issue #290",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0014",
+   "slug": "riskfolio-cagr-row",
    "package": "Riskfolio-Lib",
    "lang": "Python",
    "where": "plot_table, excel_report, jupyter_report (CAGR row)",
@@ -200,9 +319,18 @@
    "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/291",
    "link_text": "Issue #291",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0015",
+   "slug": "performanceanalytics-annualized-excess-return",
    "package": "PerformanceAnalytics",
    "lang": "R",
    "where": "Return.annualized.excess",
@@ -214,9 +342,18 @@
    "link": "https://github.com/braverock/PerformanceAnalytics/issues/200",
    "link_text": "Issue #200",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0016",
+   "slug": "ffn-return-table-ytd",
    "package": "ffn",
    "lang": "Python",
    "where": "PerformanceStats.return_table / display_monthly_returns",
@@ -229,9 +366,18 @@
    "link": "https://github.com/pmorissette/ffn/issues/505",
    "link_text": "Issue #505",
    "reported": "2026-12-12",
-   "state": "Fixed by the maintainers on 13 Dec 2026 (PR #507, merged); not yet in a PyPI release (latest 1.4.1). We confirmed the fix on the development branch."
+   "state": "Fixed by the maintainers on 13 Dec 2026 (PR #507, merged); not yet in a PyPI release (latest 1.4.1). We confirmed the fix on the development branch.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "2026-12-13",
+   "fix_stage": "merged",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0017",
+   "slug": "pyfolio-rolling-beta-window",
    "package": "pyfolio-reloaded",
    "lang": "Python",
    "where": "timeseries.rolling_beta / rolling_regression (and plot_rolling_beta)",
@@ -243,9 +389,18 @@
    "link": "https://github.com/stefan-jansen/pyfolio-reloaded/issues/121",
    "link_text": "Issue #121",
    "reported": "2026-12-12",
-   "state": "Fixed by the maintainers on 13 Dec 2026 (PR #125, merged); not yet in a PyPI release (latest 0.10.3). We confirmed the fix on the development branch."
+   "state": "Fixed by the maintainers on 13 Dec 2026 (PR #125, merged); not yet in a PyPI release (latest 0.10.3). We confirmed the fix on the development branch.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "2026-12-13",
+   "fix_stage": "merged",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0018",
+   "slug": "pyfolio-bootstrap-alignment",
    "package": "pyfolio-reloaded",
    "lang": "Python",
    "where": "timeseries.calc_bootstrap, perf_stats_bootstrap; show_perf_stats and tear sheets with bootstrap=True",
@@ -257,9 +412,18 @@
    "link": "https://github.com/stefan-jansen/pyfolio-reloaded/issues/122",
    "link_text": "Issue #122",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0019",
+   "slug": "empyrical-gpd-risk-estimates",
    "package": "empyrical-reloaded",
    "lang": "Python",
    "where": "gpd_risk_estimates (extreme-value VaR and expected shortfall)",
@@ -271,9 +435,18 @@
    "link": "https://github.com/stefan-jansen/empyrical-reloaded/issues/142",
    "link_text": "Issue #142",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0020",
+   "slug": "okama-drawdowns-opening-peak",
    "package": "okama",
    "lang": "Python",
    "where": "drawdowns from returns, max drawdown in describe(), and the CutWithdrawalsIfDrawdown withdrawal rule",
@@ -285,9 +458,18 @@
    "link": "https://github.com/mbk-dev/okama/issues/171",
    "link_text": "Issue #171",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "withdrawal",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0021",
+   "slug": "okama-survival-threshold",
    "package": "okama",
    "lang": "Python",
    "where": "PortfolioDCF survival_date_hist, survival_period_hist, monte_carlo_survival_period (threshold above 0)",
@@ -299,9 +481,18 @@
    "link": "https://github.com/mbk-dev/okama/issues/172",
    "link_text": "Issue #172",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "withdrawal",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0022",
+   "slug": "riskfolio-excel-cvar-cdar-ties",
    "package": "Riskfolio-Lib",
    "lang": "Python",
    "where": "excel_report, Resume sheet CVaR and CDaR formulas",
@@ -313,9 +504,18 @@
    "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/292",
    "link_text": "Issue #292",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0023",
+   "slug": "performanceanalytics-probsharperatio-na",
    "package": "PerformanceAnalytics",
    "lang": "R",
    "where": "ProbSharpeRatio",
@@ -327,9 +527,18 @@
    "link": "https://github.com/braverock/PerformanceAnalytics/issues/201",
    "link_text": "Issue #201",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0024",
+   "slug": "okama-irr-floored-wealth",
    "package": "okama",
    "lang": "Python",
    "where": "PortfolioDCF.irr and FinPlan.monte_carlo_irr",
@@ -341,9 +550,18 @@
    "link": "https://github.com/mbk-dev/okama/issues/173",
    "link_text": "Issue #173",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "withdrawal",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0025",
+   "slug": "vectorbt-shared-required-return",
    "package": "vectorbt",
    "lang": "Python",
    "where": "stats() with a shared required_return (omega_ratio, sortino_ratio)",
@@ -355,9 +573,18 @@
    "link": "https://github.com/polakowo/vectorbt/issues/947",
    "link_text": "Issue #947",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0026",
+   "slug": "pyfolio-round-trip-closing-time",
    "package": "pyfolio-reloaded",
    "lang": "Python",
    "where": "round-trip analysis (add_closing_transactions)",
@@ -369,9 +596,18 @@
    "link": "https://github.com/stefan-jansen/pyfolio-reloaded/issues/123",
    "link_text": "Issue #123",
    "reported": "2026-12-12",
-   "state": "Fixed by the maintainers on 13 Dec 2026 (PR #126, merged); not yet in a PyPI release (latest 0.10.3). We confirmed the fix on the development branch."
+   "state": "Fixed by the maintainers on 13 Dec 2026 (PR #126, merged); not yet in a PyPI release (latest 0.10.3). We confirmed the fix on the development branch.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "2026-12-13",
+   "fix_stage": "merged",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0027",
+   "slug": "arch-ewma-simulate-first-value",
    "package": "arch",
    "lang": "Python",
    "where": "EWMAVariance.simulate and RiskMetrics2006.simulate",
@@ -383,9 +619,18 @@
    "link": "https://github.com/bashtage/arch/issues/1065",
    "link_text": "Issue #1065",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0028",
+   "slug": "option-price-american-calls",
    "package": "option-price",
    "lang": "Python",
    "where": "Option.getPrice for American calls (BSM and MC methods)",
@@ -397,9 +642,18 @@
    "link": "https://github.com/QSCTech-Sange/option-price/issues/5",
    "link_text": "Issue #5",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   },
   {
+   "id": "FE-S-0029",
+   "slug": "pyfinance-sortino-threshold",
    "package": "pyfinance",
    "lang": "Python",
    "where": "TSeries.sortino_ratio with a non-zero threshold",
@@ -411,7 +665,14 @@
    "link": "https://github.com/bsolomon1124/pyfinance/issues/46",
    "link_text": "Issue #46",
    "reported": "2026-12-12",
-   "state": "Open."
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }

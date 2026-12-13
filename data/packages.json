@@ -1,0 +1,24 @@
+{
+ "_about": "Software directory (tools/build.py builds software/index.html and software/<id>.html). One object per package we have checked, whether or not we found anything. 'versions' = versions we ran. 'passed' = calculations we tested that matched an independent hand calculation (public, no defect claims). Defects are drawn from software_findings.json by package name. 'downstream' = known users of the package, only from public information (empty until checked). Facts checked by hand; update 'last_checked' when a package is re-tested.",
+ "updated": "2026-12-13",
+ "packages": [
+  {"id": "quantstats", "name": "QuantStats", "lang": "Python", "repo": "https://github.com/ranaroussi/quantstats", "does": "Portfolio performance statistics and HTML tear-sheet reports.", "versions": "0.0.86", "last_checked": "2026-12-12",
+   "passed": ["stats.sharpe: annualized Sharpe ratio on monthly Cboe BXM and PUT returns, including the annual risk-free conversion", "stats.smart_sharpe on a single return series: matches the documented penalty formula"]},
+  {"id": "pyportfolioopt", "name": "PyPortfolioOpt", "lang": "Python", "repo": "https://github.com/PyPortfolio/PyPortfolioOpt", "does": "Mean-variance and related portfolio optimization.", "versions": "1.6.0", "last_checked": "2026-12-12",
+   "passed": ["EfficientCVaR.min_cvar and EfficientCDaR.min_cdar: reported risk matches the exact value computed from the weights"]},
+  {"id": "riskfolio-lib", "name": "Riskfolio-Lib", "lang": "Python", "repo": "https://github.com/dcajasn/Riskfolio-Lib", "does": "Portfolio optimization, hierarchical allocation and risk reports.", "versions": "7.4.1", "last_checked": "2026-12-12", "passed": []},
+  {"id": "performanceanalytics", "name": "PerformanceAnalytics", "lang": "R", "repo": "https://github.com/braverock/PerformanceAnalytics", "does": "Performance and risk analysis of returns, widely used in R.", "versions": "2.1.0", "last_checked": "2026-12-12",
+   "passed": ["SharpeRatio.annualized (geometric = FALSE) on monthly Cboe BXM and PUT returns", "TreynorRatio on BXM and PUT against a hand calculation"]},
+  {"id": "ffn", "name": "ffn", "lang": "Python", "repo": "https://github.com/pmorissette/ffn", "does": "Financial functions for performance measurement.", "versions": "1.4.1", "last_checked": "2026-12-12",
+   "passed": ["calc_sharpe: annualized Sharpe ratio on monthly BXM and PUT returns"]},
+  {"id": "pyfolio-reloaded", "name": "pyfolio-reloaded", "lang": "Python", "repo": "https://github.com/stefan-jansen/pyfolio-reloaded", "does": "Portfolio and risk tear sheets (maintained fork of Quantopian's pyfolio).", "versions": "0.10.3", "last_checked": "2026-12-12",
+   "passed": ["Annualized Sharpe ratio in performance statistics on monthly BXM and PUT returns"]},
+  {"id": "empyrical-reloaded", "name": "empyrical-reloaded", "lang": "Python", "repo": "https://github.com/stefan-jansen/empyrical-reloaded", "does": "Common financial risk and performance metrics (maintained fork of Quantopian's empyrical).", "versions": "0.7.3", "last_checked": "2026-12-12",
+   "passed": ["sharpe_ratio on monthly BXM and PUT returns (expects a per-period risk-free rate, as documented)"]},
+  {"id": "okama", "name": "okama", "lang": "Python", "repo": "https://github.com/mbk-dev/okama", "does": "Investment portfolio analysis, including withdrawal and financial-planning simulations.", "versions": "4.0.2", "last_checked": "2026-12-12", "passed": []},
+  {"id": "vectorbt", "name": "vectorbt", "lang": "Python", "repo": "https://github.com/polakowo/vectorbt", "does": "Fast backtesting and portfolio statistics.", "versions": "1.2.2", "last_checked": "2026-12-12", "passed": []},
+  {"id": "arch", "name": "arch", "lang": "Python", "repo": "https://github.com/bashtage/arch", "does": "Volatility models (ARCH, GARCH, EWMA) and related tools.", "versions": "9.0.0", "last_checked": "2026-12-12", "passed": []},
+  {"id": "option-price", "name": "option-price", "lang": "Python", "repo": "https://github.com/QSCTech-Sange/option-price", "does": "Option pricing by Black-Scholes, binomial trees and Monte Carlo.", "versions": "0.2.0", "last_checked": "2026-12-12", "passed": []},
+  {"id": "pyfinance", "name": "pyfinance", "lang": "Python", "repo": "https://github.com/bsolomon1124/pyfinance", "does": "Investment management and security return analysis.", "versions": "2.0.2", "last_checked": "2026-12-12", "passed": []}
+ ]
+}
