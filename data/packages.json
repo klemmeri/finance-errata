@@ -195,6 +195,16 @@
    "versions": "1.1.6",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "quantlib",
+   "name": "QuantLib",
+   "lang": "C++ (Python bindings)",
+   "repo": "https://github.com/lballabio/QuantLib",
+   "does": "Open-source library for pricing derivatives, yield curves and risk, widely used in banks and research.",
+   "versions": "1.44",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }

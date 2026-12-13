@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><link rel="canonical" href="https://financeerrata.org/software/quantlib.html">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuantLib — Software — Finance Errata</title>
+<meta name="description" content="What Finance Errata tested in QuantLib, what passed, and the defects we reported to its maintainers.">
+<link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<header class="site"><div class="banner"><div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M7 30 L7 23 M13 30 L13 19 M19 30 L19 21" stroke="#8fd3b5" stroke-width="3.2" stroke-linecap="round"/><path d="M7 31 L34 31" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><circle cx="25" cy="15" r="5.2" fill="none" stroke="#f4c26b" stroke-width="2.4"/><path d="M28.8 18.8 L32.5 22.5" stroke="#f4c26b" stroke-width="2.6" stroke-linecap="round"/></svg><span class="bt"><span class="bn">Finance Errata</span><span class="tag">Independent, reproducible checks of financial research, investment software and the data behind them</span><span class="sub">Every finding is tested, sent to the authors or maintainers first, and recorded openly with code to check it<span class="by"> · Maintained by Mark L. Morrissey, Ph.D.</span></span></span></a></div></div>
+<nav class="site"><div class="wrap"><a href="/">Register</a><a href="/topics/">Topics</a><a href="/checked.html">What we checked</a><a href="/software/">Software</a><a href="/classics.html">Does it still hold?</a><a href="/backtests.html">Why backtests mislead</a><a href="/search.html">Search</a><a href="/doi.html">Discuss a DOI</a><a href="/report.html">Write to us</a><a href="/about.html">How it works</a><a href="/policies.html">Policies</a><a href="/updates.html">Updates</a><a href="/subscribe.html">Subscribe</a></div></nav>
+<div class="nia"><div class="wrap"><b>Not investment advice.</b> Finance Errata checks whether published research results hold up. It does not tell anyone what to buy, sell or hold. <a href="/policies.html#advice">More</a></div></div></header>
+
+<main><div class="wrap">
+<p class="meta"><a href="/software/">← Software directory</a></p>
+<h1>QuantLib</h1>
+<p class="lede">Open-source library for pricing derivatives, yield curves and risk, widely used in banks and research.</p>
+<table class="facts">
+<tr><th>Language</th><td>C++ (Python bindings)</td></tr>
+<tr><th>Source</th><td><a href="https://github.com/lballabio/QuantLib">https://github.com/lballabio/QuantLib</a></td></tr>
+<tr><th>Versions we tested</th><td>1.44</td></tr>
+<tr><th>Last checked</th><td>2026-12-13</td></tr>
+<tr><th>Defects we reported</th><td>1</td></tr>
+</table>
+<h2 id="passed">What passed</h2>
+<p>Calculations we tested that matched an independent hand calculation. A clean result is a result too.</p>
+<p class="meta" style="display:block">No separate pass test recorded for this package yet; our checks so far targeted the functions listed below.</p>
+<h2 id="defects">Defects we found and reported</h2>
+<article class="entry"><h3>SuoWangDoubleBarrierEngine (experimental)</h3><div class="meta"><span class="pill status st-reported">Reported to the maintainers, still open</span><span class="pill sig">Significance: Medium (4/6)</span><span>FE-S-0037</span><span>Reported 2026-12-13</span><span>Versions: 1.44 and current master</span></div><p style="margin:6px 0 0">The price does not change when a rebate is set on a double-barrier option: the engine works out part of the rebate but never adds it to the value. With a 5 rebate on both the knock-in and knock-out call, their combined price should rise by 5 but stays at 9.95. The related PR #3028 fixed rebates in the analytic double-barrier engine only.</p><p style="margin:6px 0 0"><a href="https://github.com/lballabio/QuantLib/issues/3194">Issue #3194</a> · Newly found · Fix: No fix yet. Upstream: Open.</p><p class="meta" style="display:block;margin:6px 0 0">Maintainers notified on 2026-12-13. A full register entry follows when they reply, or on 2027-01-03.</p></article>
+<h2 id="downstream">Known users</h2>
+<p class="meta" style="display:block">Not yet compiled. We list known users only from public information.</p>
+<p class="meta" style="display:block">We test only the functions named here, on realistic data with stated conventions (<a href="/about.html#software-scoring">how we test and score software</a>). This page is not a review of the package as a whole, and we make no claim about any research that used it.</p>
+<p class="note"><b>Not investment advice.</b> This page says whether calculations in a software package are correct. It is not a recommendation about any strategy, product or security.</p>
+<section class="comments"><h2>Discussion</h2><p class="meta" style="display:block">Questions and discussion are welcome: ask other readers, the authors or the maintainer. Authors are especially welcome to reply. Comments use GitHub Discussions (sign in with GitHub). No GitHub account? <a href="/report.html">Write to us</a>.</p>
+<div class="policy"><b>Found a new error?</b> Please tell the authors first, or <a href="/report.html">report it to us privately</a>. New error claims posted here may be hidden until the authors have been contacted. <a href="/about.html#posting">Posting policy</a></div>
+<!-- GISCUS: fill in data-repo-id and data-category-id once klemmeri/finance-errata exists and Discussions are on (https://giscus.app). -->
+<script src="https://giscus.app/client.js" data-repo="klemmeri/finance-errata" data-repo-id="TODO" data-category="Announcements" data-category-id="TODO" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section>
+
+</div></main>
+<footer class="site"><div class="wrap"><b>Not investment advice.</b> Nothing on this site is a recommendation to buy, sell or hold any security, fund or strategy. The maintainer is not a licensed financial adviser. · Maintained by Mark L. Morrissey, Ph.D. Content CC BY 4.0; code MIT. Corrections to our own entries are made openly and dated. · <a href="/policies.html">Policies and privacy</a> · <a href="/policies.html#conflicts">Conflicts of interest</a> · <a href="/updates.html">Site updates</a> · <a href="/report.html">Write to us</a> · <a href="/subscribe.html">Monthly email update</a></div></footer>
+</body></html>

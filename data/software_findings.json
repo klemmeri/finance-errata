@@ -834,6 +834,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0037",
+   "slug": "quantlib-suowang-double-barrier-rebate",
+   "package": "QuantLib",
+   "lang": "C++ (Python bindings)",
+   "where": "SuoWangDoubleBarrierEngine (experimental)",
+   "what": "The price does not change when a rebate is set on a double-barrier option: the engine works out part of the rebate but never adds it to the value. With a 5 rebate on both the knock-in and knock-out call, their combined price should rise by 5 but stays at 9.95. The related PR #3028 fixed rebates in the analytic double-barrier engine only.",
+   "versions": "1.44 and current master",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/lballabio/QuantLib/issues/3194",
+   "link_text": "Issue #3194",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
