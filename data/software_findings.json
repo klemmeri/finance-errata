@@ -217,6 +217,20 @@
    "state": "Open."
   },
   {
+   "package": "pyfolio-reloaded",
+   "lang": "Python",
+   "where": "timeseries.calc_bootstrap, perf_stats_bootstrap; show_perf_stats and tear sheets with bootstrap=True",
+   "what": "Resamples returns and benchmark by position rather than by date, so out-of-sample bootstrap alpha and beta compare different days. A strategy with an out-of-sample beta of 0.54 shows a bootstrap median of about 0.03.",
+   "versions": "0.10.3",
+   "rating": "High",
+   "score": "5",
+   "upstream": "new",
+   "link": "https://github.com/stefan-jansen/pyfolio-reloaded/issues/122",
+   "link_text": "Issue #122",
+   "reported": "2026-12-12",
+   "state": "Open."
+  },
+  {
    "package": "okama",
    "lang": "Python",
    "where": "drawdowns from returns, max drawdown in describe(), and the CutWithdrawalsIfDrawdown withdrawal rule",
