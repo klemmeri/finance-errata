@@ -857,6 +857,30 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0038",
+   "slug": "backtestingpy-compute-stats-subset-equity",
+   "package": "Backtesting.py",
+   "lang": "Python",
+   "where": "lib.compute_stats with the trades argument",
+   "what": "When a trade list is passed in (the documented way to get long-only or short-only statistics), the equity curve is rebuilt by booking each trade's final profit on its entry bar, so losses while a trade is open disappear. Even with the unchanged trade list, max drawdown fell from 17.6% to 9.5% in our test, and a one-trade case with a 32% drawdown shows 0%.",
+   "versions": "0.6.6 and current master",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/kernc/backtesting.py/issues/1463",
+   "link_text": "Issue #1463",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "topics": [
+    "backtests",
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
