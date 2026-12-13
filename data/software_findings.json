@@ -229,6 +229,20 @@
    "link_text": "Issue #171",
    "reported": "2026-12-12",
    "state": "Open."
+  },
+  {
+   "package": "okama",
+   "lang": "Python",
+   "where": "PortfolioDCF survival_date_hist, survival_period_hist, monte_carlo_survival_period (threshold above 0)",
+   "what": "Grows the survival threshold at discount_rate/12 a month while present values use the annual effective rate, so the survival date comes too early. At a 5% rate and a 30% threshold it reports month 353 though discounted wealth never falls below the threshold.",
+   "versions": "4.0.2",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/mbk-dev/okama/issues/172",
+   "link_text": "Issue #172",
+   "reported": "2026-12-12",
+   "state": "Open."
   }
  ]
 }
