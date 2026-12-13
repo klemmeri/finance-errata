@@ -673,6 +673,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0030",
+   "slug": "backtrader-calmar-lifetime-drawdown",
+   "package": "backtrader",
+   "lang": "Python",
+   "where": "analyzers.Calmar (default settings)",
+   "what": "The rolling 36-month Calmar ratio divides by the worst drawdown since the start of the data, not the worst drawdown in the window. Two histories identical for their last 43 months get values five times apart.",
+   "versions": "1.9.78.123 and current master",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/mementum/backtrader/pull/532",
+   "link_text": "PR #532 (issues are disabled)",
+   "reported": "2026-12-13",
+   "state": "Open. We proposed a fix with a test.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "proposed",
+   "fix_release": ""
   }
  ]
 }
