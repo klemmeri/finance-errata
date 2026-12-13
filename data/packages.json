@@ -185,6 +185,16 @@
    "versions": "0.0.11",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "quantstats-lumi",
+   "name": "quantstats-lumi",
+   "lang": "Python",
+   "repo": "https://github.com/Lumiwealth/quantstats_lumi",
+   "does": "Lumiwealth's fork of QuantStats, used by the LumiBot trading framework for performance reports.",
+   "versions": "1.1.6",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }

@@ -811,6 +811,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0036",
+   "slug": "quantstats-lumi-rolling-alpha-lookahead",
+   "package": "quantstats-lumi",
+   "lang": "Python",
+   "where": "stats.rolling_greeks and the rolling alpha in reports.metrics_json",
+   "what": "Beta is computed over a rolling window, but alpha subtracts the means of the whole series, so the alpha reported for a past date changes when later returns change. In a test, changing only returns 100 days after a window ended moved that window's alpha from 0.0002 to 0.0014 a day. The parent QuantStats project has already fixed this (PR #554).",
+   "versions": "1.1.6 and current master",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/Lumiwealth/quantstats_lumi/issues/93",
+   "link_text": "Issue #93",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
