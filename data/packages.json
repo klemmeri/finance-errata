@@ -285,6 +285,36 @@
    "versions": "0.1.5",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "bond-pricing",
+   "name": "bond-pricing",
+   "lang": "Python",
+   "repo": "https://github.com/jrvarma/bond_pricing",
+   "does": "Bond, annuity and present-value functions, including zero-curve pricing and loan schedules.",
+   "versions": "1.0.1",
+   "last_checked": "2026-12-13",
+   "passed": []
+  },
+  {
+   "id": "pyfeng",
+   "name": "PyFENG",
+   "lang": "Python",
+   "repo": "https://github.com/quants-net/PyFENG",
+   "does": "Financial engineering: Black-Scholes and displaced diffusion, barrier options, stochastic-volatility models.",
+   "versions": "0.5.0",
+   "last_checked": "2026-12-13",
+   "passed": []
+  },
+  {
+   "id": "derivmkts",
+   "name": "derivmkts",
+   "lang": "R",
+   "repo": "https://github.com/rmcd1024/derivmkts",
+   "does": "R companion to McDonald, Derivatives Markets: option pricing, jump models, Greeks.",
+   "versions": "0.2.5.1",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }

@@ -1115,6 +1115,121 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0049",
+   "slug": "bond-pricing-curve-knots-wrong-maturities",
+   "package": "bond-pricing",
+   "lang": "Python",
+   "where": "make_zero_price_fun (par_at_knots, zero_at_knots)",
+   "what": "For semiannual or quarterly curves the knot curve is read at 1, 2, 3 years instead of 1/f, 2/f, 3/f, so each coupon date gets the rate of a maturity f times too long. A 5-year 4% semiannual par bond prices at 91.21 instead of 100; a quarterly one at 75.20.",
+   "versions": "1.0.1",
+   "link": "https://github.com/jrvarma/bond_pricing/issues/12",
+   "link_text": "Issue #12",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0050",
+   "slug": "bond-pricing-balloon-schedule",
+   "package": "bond-pricing",
+   "lang": "Python",
+   "where": "annuity_instalment_breakup",
+   "what": "The loan schedule ignores the terminal (balloon) payment. For 100,000 at 6% over five years with a 50,000 balloon, the instalment shows 23,739.64 instead of 14,869.82 and the first closing balance 82,260 instead of 91,130.",
+   "versions": "1.0.1",
+   "link": "https://github.com/jrvarma/bond_pricing/issues/13",
+   "link_text": "Issue #13",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0051",
+   "slug": "pyfeng-knock-in-put-overpriced",
+   "package": "PyFENG",
+   "lang": "Python",
+   "where": "Bsm.price_barrier",
+   "what": "A knock-in put with spot below the barrier and the barrier below the strike is priced at 3.47, above the 1.88 that would be paid even if the whole strike were received on any touch. An independent integral gives 0.297. The mirror down-in call is also wrong.",
+   "versions": "0.5.0",
+   "link": "https://github.com/quants-net/PyFENG/issues/236",
+   "link_text": "Issue #236",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0052",
+   "slug": "pyfeng-bsmdisp-theta",
+   "package": "PyFENG",
+   "lang": "Python",
+   "where": "BsmDisp.theta",
+   "what": "Displaced-diffusion theta ignores the moving displaced strike, so for beta below 1 it has the wrong sign and size (+1.26 where the price decays at -1.20 a year).",
+   "versions": "0.5.0",
+   "link": "https://github.com/quants-net/PyFENG/issues/237",
+   "link_text": "Issue #237",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0053",
+   "slug": "derivmkts-jump-batch-maturities",
+   "package": "derivmkts",
+   "lang": "R",
+   "where": "mertonjump, cashjump, assetjump (.jumpprice)",
+   "what": "With several maturities in one call, the Poisson sum stops once the shortest has converged, so longer maturities are truncated: a 5-year call is 6.62 next to a one-month maturity but 33.62 alone, below the no-arbitrage lower bound.",
+   "versions": "0.2.5.1",
+   "link": "https://github.com/rmcd1024/derivmkts/issues/14",
+   "link_text": "Issue #14",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
