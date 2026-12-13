@@ -265,6 +265,26 @@
    "versions": "7.0.0",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "pysabr",
+   "name": "pySABR",
+   "lang": "Python",
+   "repo": "https://github.com/ynouri/pysabr",
+   "does": "SABR stochastic-volatility model: lognormal and normal volatility and option prices.",
+   "versions": "0.4.1",
+   "last_checked": "2026-12-13",
+   "passed": []
+  },
+  {
+   "id": "finoptions",
+   "name": "finoptions",
+   "lang": "Python",
+   "repo": "https://github.com/bbcho/finoptions-dev",
+   "does": "Python port of R fOptions: Black-Scholes family, American approximations, binomial trees, Greeks.",
+   "versions": "0.1.5",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }

@@ -1069,6 +1069,52 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0047",
+   "slug": "pysabr-normal-sabr-call-price",
+   "package": "pySABR",
+   "lang": "Python",
+   "where": "BaseNormalSABR.call (pysabr/models/base_sabr.py)",
+   "what": "The normal-SABR call price is computed with the lognormal (Black) volatility instead of the normal volatility. With the default parameters an at-the-money call is priced at 0.0399 instead of 0.000399, 100 times too high; other tested cases were 25 to 413 times too high.",
+   "versions": "0.4.1",
+   "link": "https://github.com/ynouri/pysabr/issues/12",
+   "link_text": "Issue #12",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0048",
+   "slug": "finoptions-american-put-gamma-vega",
+   "package": "finoptions",
+   "lang": "Python",
+   "where": "BAWAmericanApproxOption and BSAmericanApproxOption greeks(call=False)",
+   "what": "The American-option classes return the call's gamma and vega when the put's Greeks are requested. For an in-the-money put (spot 85, strike 100, one year, 20% vol) gamma is 0.0216 instead of 0.0476 and vega 31.1 instead of 10.6.",
+   "versions": "0.1.5",
+   "link": "https://github.com/bbcho/finoptions-dev/issues/8",
+   "link_text": "Issue #8",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
