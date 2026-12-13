@@ -22,7 +22,7 @@
    "repo": "https://github.com/PyPortfolio/PyPortfolioOpt",
    "does": "Mean-variance and related portfolio optimization.",
    "versions": "1.6.0",
-   "last_checked": "2026-12-12",
+   "last_checked": "2026-12-13",
    "passed": [
     "EfficientCVaR.min_cvar and EfficientCDaR.min_cdar: reported risk matches the exact value computed from the weights"
    ]
@@ -34,7 +34,7 @@
    "repo": "https://github.com/dcajasn/Riskfolio-Lib",
    "does": "Portfolio optimization, hierarchical allocation and risk reports.",
    "versions": "7.4.1",
-   "last_checked": "2026-12-12",
+   "last_checked": "2026-12-13",
    "passed": []
   },
   {
@@ -203,6 +203,16 @@
    "repo": "https://github.com/lballabio/QuantLib",
    "does": "Open-source library for pricing derivatives, yield curves and risk, widely used in banks and research.",
    "versions": "1.44",
+   "last_checked": "2026-12-13",
+   "passed": []
+  },
+  {
+   "id": "alphalens-reloaded",
+   "name": "alphalens-reloaded",
+   "lang": "Python",
+   "repo": "https://github.com/stefan-jansen/alphalens-reloaded",
+   "does": "Performance analysis of predictive (alpha) factors: returns, information coefficients and turnover tearsheets.",
+   "versions": "0.5.1",
    "last_checked": "2026-12-13",
    "passed": []
   }

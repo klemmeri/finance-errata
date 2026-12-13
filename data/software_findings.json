@@ -881,6 +881,77 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0039",
+   "slug": "riskfolio-frontier-clears-risk-limit",
+   "package": "Riskfolio-Lib",
+   "lang": "Python",
+   "where": "Portfolio.efficient_frontier",
+   "what": "Running the frontier sets the user's risk limit (for example upperdev) back to None instead of restoring it. The next optimization on the same object then ignores the cap: in our test a 1% limit became a 3.2% risk portfolio until the limit was set again.",
+   "versions": "7.4.1 and current master",
+   "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/293",
+   "link_text": "Issue #293",
+   "topics": [
+    "portfolio",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0040",
+   "slug": "pyportfolioopt-semivariance-market-neutral-benchmark",
+   "package": "PyPortfolioOpt",
+   "lang": "Python",
+   "where": "EfficientSemivariance.efficient_risk (market_neutral=True)",
+   "what": "With zero-net weights the benchmark drops out of the semideviation constraint, although the reported semideviation does include it. The optimizer returns weights whose own reported downside risk exceeds the requested target: 4.22% against a 3% cap in one example, and 15.3% to 17.0% against 15% in a random-return test.",
+   "versions": "1.6.0 and current main",
+   "link": "https://github.com/PyPortfolio/PyPortfolioOpt/issues/795",
+   "link_text": "Issue #795",
+   "topics": [
+    "portfolio",
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0041",
+   "slug": "alphalens-equal-weight-tied-scores-not-neutral",
+   "package": "alphalens-reloaded",
+   "lang": "Python",
+   "where": "performance.factor_weights with equal_weight=True",
+   "what": "When more than half of a day's scores tie, centering on the median leaves only one side, which then receives the whole budget. The documented dollar-neutral portfolio becomes fully long or short, so on a day when every stock rose 1% the reported factor return is +1% or -1% instead of zero.",
+   "versions": "0.5.1 and current main",
+   "link": "https://github.com/stefan-jansen/alphalens-reloaded/issues/77",
+   "link_text": "Issue #77",
+   "topics": [
+    "backtests",
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
