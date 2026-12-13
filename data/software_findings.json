@@ -1276,6 +1276,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0056",
+   "slug": "backtrader-vwr-moving-base",
+   "package": "backtrader",
+   "lang": "Python",
+   "where": "analyzers.VWR",
+   "what": "The variability-weighted return measures each period against the previous period's value but the growth curve from the start, so perfectly steady growth is penalised more the longer the test runs: 1% a month for 5 years (12.68% a year) scores 5.33, and a bumpier path with the same end value scores higher.",
+   "versions": "1.9.78.123 and current master",
+   "link": "https://github.com/mementum/backtrader/pull/533",
+   "link_text": "Pull request #533 (issues are disabled)",
+   "topics": [
+    "backtests",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "proposed",
+   "fix_release": ""
   }
  ]
 }
