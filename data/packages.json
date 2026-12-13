@@ -255,6 +255,16 @@
    "versions": "0.1.0",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "finmath-lib",
+   "name": "finmath-lib",
+   "lang": "Java",
+   "repo": "https://github.com/finmath/finmath-lib",
+   "does": "Java library for mathematical finance: interest rate and equity models, Monte Carlo simulation, analytic option formulas.",
+   "versions": "7.0.0",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }

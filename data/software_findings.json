@@ -1046,6 +1046,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0046",
+   "slug": "finmath-noncentral-chi-squared-cdf",
+   "package": "finmath-lib",
+   "lang": "Java",
+   "where": "NonCentralChiSquaredDistribution.cumulativeDistribution; AnalyticFormulas CEV option value",
+   "what": "For a noncentrality below 1 (including 0) the first term of the series is dropped, so the CDF is far too small (df 2, x 2, noncentrality 0.5: 0.053 instead of 0.546). The constant-elasticity-of-variance call price uses this CDF: in a 10-year test a call spread of width 1 was priced at 21.9 when it cannot exceed 0.61.",
+   "versions": "7.0.0 and current main",
+   "link": "https://github.com/finmath/finmath-lib/issues/118",
+   "link_text": "Issue #118",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
