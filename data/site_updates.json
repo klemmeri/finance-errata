@@ -3,7 +3,7 @@
   {
    "date": "2026-12-12",
    "title": "Software defects we found",
-   "text": "What we checked now lists the defects we have confirmed in open-source portfolio software (QuantStats, PyPortfolioOpt, Riskfolio-Lib, PerformanceAnalytics, ffn, pyfolio-reloaded), each with its rating, upstream status and a link to the public GitHub report. The maintainers were told first and have time to fix them."
+   "text": "What we checked now lists the defects we have confirmed in open-source portfolio software (QuantStats, PyPortfolioOpt, Riskfolio-Lib, PerformanceAnalytics, ffn, pyfolio-reloaded, okama), each with its rating, upstream status and a link to the public GitHub report. The maintainers were told first and have time to fix them."
   },
   {
    "date": "2026-12-12",
