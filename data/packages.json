@@ -315,6 +315,26 @@
    "versions": "0.2.5.1",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "mibian",
+   "name": "Mibian",
+   "lang": "Python",
+   "repo": "https://github.com/yassinemaaroufi/MibianLib",
+   "does": "Option pricing and Greeks: Black-Scholes, Garman-Kohlhagen, Merton, Me.",
+   "versions": "0.1.3",
+   "last_checked": "2026-12-13",
+   "passed": []
+  },
+  {
+   "id": "technicalindicators",
+   "name": "technicalindicators",
+   "lang": "JavaScript",
+   "repo": "https://github.com/anandanand84/technicalindicators",
+   "does": "Technical analysis indicators for JavaScript: moving averages, RSI, MFI, and others.",
+   "versions": "3.1.0",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }

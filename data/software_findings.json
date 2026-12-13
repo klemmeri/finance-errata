@@ -1230,6 +1230,52 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0054",
+   "slug": "mibian-gk-theta-strike-discount",
+   "package": "Mibian",
+   "lang": "Python",
+   "where": "GK callTheta / putTheta",
+   "what": "The currency-option theta discounts the strike at the foreign rate instead of the domestic rate, so it is wrong whenever the two differ. A 5-year put (domestic 5%, foreign 1%) reports +0.249 a year while its own price falls by 0.155 a year.",
+   "versions": "0.1.3",
+   "link": "https://github.com/yassinemaaroufi/MibianLib/issues/18",
+   "link_text": "Issue #18",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0055",
+   "slug": "technicalindicators-mfi-unchanged-bar",
+   "package": "technicalindicators",
+   "lang": "JavaScript",
+   "where": "MFI (src/volume/MFI.ts)",
+   "what": "A bar whose typical price is unchanged is counted as negative money flow, where the standard definition counts it on neither side. In a test window the index reads 50.2 to 18.5 depending on that bar's volume, instead of 54.1.",
+   "versions": "3.1.0",
+   "link": "https://github.com/anandanand84/technicalindicators/issues/273",
+   "link_text": "Issue #273",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
