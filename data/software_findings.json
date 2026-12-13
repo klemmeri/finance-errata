@@ -160,6 +160,20 @@
    "state": "Open."
   },
   {
+   "package": "Riskfolio-Lib",
+   "lang": "Python",
+   "where": "plot_table, excel_report, jupyter_report (CAGR row)",
+   "what": "Divides a span counted in calendar days into a default 252-day year, so CAGR is understated. One year of daily data that gained 10% is shown as 6.86%; the docstring's own setting for monthly data gives 6.83%.",
+   "versions": "7.4.1",
+   "rating": "High",
+   "score": "6",
+   "upstream": "new",
+   "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/291",
+   "link_text": "Issue #291",
+   "reported": "2026-12-12",
+   "state": "Open."
+  },
+  {
    "package": "PerformanceAnalytics",
    "lang": "R",
    "where": "Return.annualized.excess",
