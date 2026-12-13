@@ -133,7 +133,7 @@
    "repo": "https://github.com/bsolomon1124/pyfinance",
    "does": "Investment management and security return analysis.",
    "versions": "2.0.2",
-   "last_checked": "2026-12-12",
+   "last_checked": "2026-12-13",
    "passed": []
   },
   {
@@ -163,6 +163,26 @@
    "repo": "https://github.com/Anexen/pyxirr",
    "does": "Fast XIRR, IRR and private-equity performance functions (PME, PME+, mPME, direct alpha).",
    "versions": "0.10.8",
+   "last_checked": "2026-12-13",
+   "passed": []
+  },
+  {
+   "id": "financejs",
+   "name": "finance.js",
+   "lang": "JavaScript",
+   "repo": "https://github.com/ebradyjobory/finance.js",
+   "does": "Common financial calculations (NPV, IRR, XIRR, amortization, CAGR and more) for JavaScript.",
+   "versions": "4.1.0",
+   "last_checked": "2026-12-13",
+   "passed": []
+  },
+  {
+   "id": "portfolio-allocation",
+   "name": "portfolio-allocation",
+   "lang": "JavaScript",
+   "repo": "https://github.com/lequant40/portfolio_allocation_js",
+   "does": "Portfolio allocation and optimization algorithms (mean-variance, risk parity, maximum Sharpe and others) for JavaScript.",
+   "versions": "0.0.11",
    "last_checked": "2026-12-13",
    "passed": []
   }

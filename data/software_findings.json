@@ -742,6 +742,75 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0033",
+   "slug": "financejs-xirr-loss-returns-zero",
+   "package": "finance.js",
+   "lang": "JavaScript",
+   "where": "XIRR",
+   "what": "For cash flows that lose money the Newton solver leaves its valid range and the function returns 0, a wrong rate, or Infinity. Paying 100 and getting 20 back two years later returns 0 instead of about -55% a year.",
+   "versions": "4.1.0 (npm) and current master",
+   "link": "https://github.com/ebradyjobory/finance.js/issues/59",
+   "link_text": "Issue #59",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0034",
+   "slug": "portfolio-allocation-max-sharpe-decimal-returns",
+   "package": "portfolio-allocation",
+   "lang": "JavaScript",
+   "where": "maximumSharpeRatioWeights",
+   "what": "A stopping test inside the critical-line search treats a small positive value as the end of the search, so with returns entered as decimals (for example daily returns) it can stop at the minimum-variance portfolio instead of the maximum-Sharpe one. The same data entered in percent gives a different, higher-Sharpe answer.",
+   "versions": "0.0.11 (npm) and current master",
+   "link": "https://github.com/lequant40/portfolio_allocation_js/issues/16",
+   "link_text": "Issue #16",
+   "topics": [
+    "portfolio",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0035",
+   "slug": "pyfinance-shortputladder-wrong-spread",
+   "package": "pyfinance",
+   "lang": "Python",
+   "where": "options.ShortPutLadder",
+   "what": "ShortPutLadder is built on BearSpread, so it holds a bear put spread instead of the documented bull put spread. With the documented strikes its payoff comes out the wrong way round (profit 23, 3, 3, -7, -7 across prices instead of 13, -7, -7, 3, 3).",
+   "versions": "2.0.2 and current master",
+   "link": "https://github.com/bsolomon1124/pyfinance/issues/47",
+   "link_text": "Issue #47",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
