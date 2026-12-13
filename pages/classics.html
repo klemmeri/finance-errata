@@ -1,0 +1,57 @@
+<!-- title: Does it still hold? | desc: Well-known retirement and option-income findings re-run on the data that came after they were published: Bengen's 4% rule and the original BXM buy-write study. -->
+<h1>Does it still hold?</h1>
+<p class="lede">Well-known findings in retirement and investment research, re-run on the years that came after they were published. <strong>This page is for interest. A result that no longer holds is not an error</strong>: it may have been right for the data of its time. Nothing here is listed on the <a href="/">register</a>, and nothing here is advice about what anyone should do.</p>
+
+<h2 id="rules">How we check</h2>
+<ul>
+<li>We state the original finding and the years it covered. Where we could not read the original text ourselves, we say so and cite where the numbers come from.</li>
+<li>We first rebuild the result over the original years with public data, to show that our method reproduces it. Then we freeze the rule exactly as published and run it only on later years.</li>
+<li>Verdicts: <b>still holds</b>, <b>partly</b>, <b>no longer holds</b>. Each section has a <b>Basis</b> line naming the data and the comparison, and links to a script that reproduces every number.</li>
+<li>Past results say nothing certain about the future. A rule that held over later years can still fail; one that failed can still be reasonable.</li>
+</ul>
+
+<h2 id="scorecard">Summary</h2>
+<div class="tablewrap"><table class="data">
+<tr><th>Finding</th><th>Original years</th><th>Re-run on</th><th>Verdict</th></tr>
+<tr><td><a href="#bengen">Bengen 1994: a 4% first-year withdrawal, raised with inflation, lasts at least 30 years</a></td><td>Retirements starting 1926&ndash;1976</td><td>Retirements starting 1977&ndash;1996 (30 full years to 2025)</td><td>Still holds</td></tr>
+<tr><td><a href="#whaley">Whaley 2002: the BXM buy-write index earned close to the S&amp;P 500&rsquo;s return with about two-thirds of its volatility</a></td><td>June 1988&ndash;December 2001</td><td>January 2002&ndash;November 2026</td><td>Partly (lower volatility held; the return did not)</td></tr>
+</table></div>
+
+<h2 id="bengen">Bengen 1994: the 4% rule</h2>
+<p><b>Source.</b> William P. Bengen (1994), &ldquo;Determining Withdrawal Rates Using Historical Data&rdquo;, <i>Journal of Financial Planning</i> 7(4), 171&ndash;180. We screened this paper in December 2026 and found no substantive error (<a href="/checked.html#cleared">What we checked</a>).</p>
+<p><b>Finding.</b> Using US stock, intermediate government bond and inflation data from 1926 to 1992, Bengen simulated retirees who withdraw a fixed share of their starting portfolio in the first year and then raise the dollar amount with inflation each year. With 50% to 75% in stocks, a first-year withdrawal of 4% lasted at least 30 years for every retirement start from 1926 to 1976. The worst case was a retiree starting in 1966, whose money lasted 33 years at 4% with half in stocks.</p>
+<p><b>Reproducing it.</b> Bengen used the proprietary Ibbotson series, so we rebuilt them from public data (see Basis). For the same starting years our version gives the same answer: at 4% with 50% in stocks the shortest life is 33 years, for the 1966 start, as in the paper (35 years with 75% in stocks). The highest first-year rate that lasted 30 years for every 1926&ndash;1976 start is 4.13% with 50% stocks and 4.15% with 75%.</p>
+<p><b>After publication.</b> We froze the rule as published (4% of the starting balance, raised each year by inflation, rebalanced yearly) and ran it on the 20 retirements that started from 1977 to 1996, the ones with 30 full years of data to the end of 2025.</p>
+<div class="tablewrap"><table class="data">
+<tr><th></th><th>50% stocks</th><th>75% stocks</th></tr>
+<tr><td>Retirements (1977&ndash;1996 starts) that ran out within 30 years</td><td>0 of 20</td><td>0 of 20</td></tr>
+<tr><td>Lowest balance after 30 years, after inflation, as a multiple of the starting balance</td><td>1.73 (1996 start)</td><td>3.01 (1993 start)</td></tr>
+<tr><td>Median balance after 30 years, after inflation</td><td>2.92</td><td>4.23</td></tr>
+<tr><td>Highest first-year rate that lasted 30 years for every 1977&ndash;1996 start</td><td>6.67% (worst start 1977)</td><td>7.30% (worst start 1977)</td></tr>
+</table></div>
+<p>Retirements that started from 1997 to 2000 have 26 to 29 years of data so far. None has run out. The hardest of them, the 2000 start with half in stocks, still held enough at the end of 2025 to pay about 16 more years of withdrawals at the current level, against the 4 it needs to reach 30.</p>
+<p><b>Verdict: still holds.</b> No retirement that began after Bengen&rsquo;s data ended has failed the 4% test, and the later starts did far better than the 1966 worst case, which remains the hardest test in the US record. This says the rule passed the years since 1992. It does not say that 4% is safe for anyone retiring now.</p>
+<p class="meta" style="display:block"><b>Basis.</b> Stocks: Shiller S&amp;P Composite, monthly average price plus one-twelfth of annual dividends, compounded December to December. Inflation: Shiller CPI (BLS CPI-U), December to December. Bonds: a 5-year par Treasury bond rebuilt each year from Shiller&rsquo;s long-term rate (10-year Treasury from 1953; before that, long government yields, which overstate 1930s&ndash;40s bond income). Withdrawals at the end of each year; a retirement fails when the balance cannot cover the next payment. Script and output: <a href="/data/classics/bengen_still_holds.py">bengen_still_holds.py</a>, <a href="/data/classics/output_bengen.txt">output</a>.</p>
+
+<h2 id="whaley">Whaley 2002: the BXM buy-write index</h2>
+<p><b>Source.</b> Robert E. Whaley (2002), &ldquo;Return and Risk of CBOE Buy Write Monthly Index&rdquo;, <i>Journal of Derivatives</i> 10(2), 35&ndash;42. The paper introduced the Cboe S&amp;P 500 BuyWrite Index (BXM), which holds the S&amp;P 500 and sells a one-month at-the-money call against it each month.</p>
+<p><b>Finding.</b> Over June 1988 to December 2001, the BXM earned a little less than the S&amp;P 500 each month on average, with about two-thirds of the volatility, so its return per unit of risk was higher. Whaley&rsquo;s figures, as quoted in later work (<a href="https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2007-Austria/papers/0224.pdf">for example here</a>; we could not access the original article): mean monthly return 1.106% for the BXM and 1.187% for the S&amp;P 500, with monthly standard deviations of 2.663% and 4.103%.</p>
+<div class="coi">Conflict of interest: the maintainer writes books on covered calls and option income. This section was checked by the same process as every other. See <a href="/policies.html#conflicts">Conflicts of interest</a>.</div>
+<p><b>Reproducing it.</b> With Cboe&rsquo;s own index history and the S&amp;P 500 with dividends added back, we get, for June 1988 to December 2001: mean monthly return 1.111% for the BXM and 1.192% for the S&amp;P 500, and standard deviations of 2.670% and 4.102%. That matches the quoted figures to within 0.01 percentage point. Compounded, the BXM returned 13.7% a year and the S&amp;P 500 14.1%, with volatility of 9.3% and 14.2% a year (a ratio of 0.65).</p>
+<p><b>After publication.</b></p>
+<div class="tablewrap"><table class="data">
+<tr><th></th><th colspan="2">Jun 1988&ndash;Dec 2001 (original)</th><th colspan="2">Jan 2002&ndash;Nov 2026 (later)</th></tr>
+<tr><th></th><th>BXM</th><th>S&amp;P 500</th><th>BXM</th><th>S&amp;P 500</th></tr>
+<tr><td>Compound return per year</td><td>13.70%</td><td>14.14%</td><td>6.03%</td><td>9.70%</td></tr>
+<tr><td>Volatility per year</td><td>9.25%</td><td>14.21%</td><td>10.61%</td><td>14.81%</td></tr>
+<tr><td>BXM volatility as a share of the S&amp;P 500&rsquo;s</td><td colspan="2">0.65</td><td colspan="2">0.72</td></tr>
+<tr><td>Return per unit of volatility</td><td>1.48</td><td>1.00</td><td>0.57</td><td>0.66</td></tr>
+<tr><td>Largest fall from a peak (month-end)</td><td>&minus;20.2%</td><td>&minus;30.5%</td><td>&minus;35.8%</td><td>&minus;51.0%</td></tr>
+<tr><td>Growth of $1</td><td>$5.72</td><td>$6.03</td><td>$4.30</td><td>$10.05</td></tr>
+</table></div>
+<p>In the complete years 2002&ndash;2025 the BXM beat the S&amp;P 500 in 6 of 24 calendar years: 2002, 2007, 2008, 2011, 2015 and 2022.</p>
+<p><b>Verdict: partly.</b> The lower risk held: the BXM&rsquo;s volatility stayed well below the index&rsquo;s (about 0.72 of it) and its worst fall was smaller. The return did not: after 2001 the BXM trailed the S&amp;P 500 by about 3.7 percentage points a year, so a dollar grew to $4.30 against $10.05, and its return per unit of volatility fell below the index&rsquo;s.</p>
+<p class="meta" style="display:block"><b>Basis.</b> BXM: Cboe month-end closes, from Cboe&rsquo;s former archive file (as saved by the Internet Archive, 31 Dec 2016) through March 2002 and Cboe&rsquo;s current history file after that (Cboe later restated May 2002 to February 2003). S&amp;P 500: Cboe SPX month-end closes plus one-twelfth of Shiller&rsquo;s annual dividend each month; dividends after September 2026 carried forward. Total returns, before taxes and costs, with no risk-free rate subtracted; &ldquo;return per unit of volatility&rdquo; is compound return divided by volatility, not a Sharpe ratio. Script, data and output: <a href="/data/classics/bxm_still_holds.py">bxm_still_holds.py</a>, <a href="/data/classics/README.md">data sources</a>, <a href="/data/classics/output_bxm.txt">output</a>.</p>
+
+<p class="note"><b>Not investment advice.</b> This page reports how published findings fared on later data. It is not a recommendation to use, or avoid, any withdrawal rate, strategy, fund or security.</p>
+<p class="meta" style="display:block">Suggest a classic finding to re-run through <a href="/report.html?kind=comment">Write to us</a>. Page added 13 December 2026.</p>

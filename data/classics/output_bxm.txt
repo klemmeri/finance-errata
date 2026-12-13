@@ -1,0 +1,30 @@
+Mar 2002 BXM archive vs current: 585.55 585.55
+SPX archive last month 2002-02 current first month 2002-03
+Shiller dividends last observed: 2026-09 (carried forward after that)
+
+Original window (Whaley 2002), returns Jun 1988-Dec 2001: 1988-06 to 2001-12
+  S&P 500 TR  n=163  mean/month 1.192%  sd/month 4.102%  compound/yr 14.14%  vol/yr 14.21%  max drawdown -30.5%
+  BXM         n=163  mean/month 1.111%  sd/month 2.670%  compound/yr 13.70%  vol/yr 9.25%  max drawdown -20.2%
+  BXM minus S&P compound/yr -0.45 pts; BXM vol / S&P vol 0.65; return/vol BXM 1.48 vs S&P 1.00
+  growth of $1: BXM 5.72, S&P TR 6.03
+
+Original window, returns Jul 1988-Dec 2001: 1988-07 to 2001-12
+  S&P 500 TR  n=162  mean/month 1.171%  sd/month 4.106%  compound/yr 13.85%  vol/yr 14.22%  max drawdown -30.5%
+  BXM         n=162  mean/month 1.091%  sd/month 2.665%  compound/yr 13.42%  vol/yr 9.23%  max drawdown -20.2%
+  BXM minus S&P compound/yr -0.43 pts; BXM vol / S&P vol 0.65; return/vol BXM 1.45 vs S&P 0.97
+  growth of $1: BXM 5.47, S&P TR 5.76
+
+After publication, Jan 2002-Nov 2026: 2002-01 to 2026-11
+  S&P 500 TR  n=299  mean/month 0.867%  sd/month 4.275%  compound/yr 9.70%  vol/yr 14.81%  max drawdown -51.0%
+  BXM         n=299  mean/month 0.537%  sd/month 3.064%  compound/yr 6.03%  vol/yr 10.61%  max drawdown -35.8%
+  BXM minus S&P compound/yr -3.67 pts; BXM vol / S&P vol 0.72; return/vol BXM 0.57 vs S&P 0.66
+  growth of $1: BXM 4.30, S&P TR 10.05
+
+After publication, complete years 2002-2025: 2002-01 to 2025-12
+  S&P 500 TR  n=288  mean/month 0.869%  sd/month 4.285%  compound/yr 9.72%  vol/yr 14.84%  max drawdown -51.0%
+  BXM         n=288  mean/month 0.536%  sd/month 3.093%  compound/yr 6.01%  vol/yr 10.72%  max drawdown -35.8%
+  BXM minus S&P compound/yr -3.72 pts; BXM vol / S&P vol 0.72; return/vol BXM 0.56 vs S&P 0.66
+  growth of $1: BXM 4.05, S&P TR 9.27
+
+Calendar years BXM beat S&P TR, 2002-2025:
+   6 of 24 : [2002, 2007, 2008, 2011, 2015, 2022]
