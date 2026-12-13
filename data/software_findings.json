@@ -300,6 +300,34 @@
    "link_text": "Issue #172",
    "reported": "2026-12-12",
    "state": "Open."
+  },
+  {
+   "package": "Riskfolio-Lib",
+   "lang": "Python",
+   "where": "excel_report, Resume sheet CVaR and CDaR formulas",
+   "what": "The spreadsheet formulas add up every loss at or beyond the cutoff, ties included, but subtract the cutoff only the expected number of times, so ties at the cutoff inflate the result. With twenty returns alternating +8% and -4% at alpha 5%, the report shows CVaR 0.40 where the correct value (and Riskfolio's own CVaR_Hist) is 0.04.",
+   "versions": "7.4.1",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/292",
+   "link_text": "Issue #292",
+   "reported": "2026-12-12",
+   "state": "Open."
+  },
+  {
+   "package": "PerformanceAnalytics",
+   "lang": "R",
+   "where": "ProbSharpeRatio",
+   "what": "Uses nrow(x) as the sample size while the Sharpe ratio is computed from non-missing values, so NA rows shrink the standard error. HAM1 with 60 missing months reports a probability of 0.976 against a 0.3 reference Sharpe ratio, versus 0.928 on the same data with the NA rows removed, and a narrower confidence interval.",
+   "versions": "2.1.0 and current master",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/braverock/PerformanceAnalytics/issues/201",
+   "link_text": "Issue #201",
+   "reported": "2026-12-12",
+   "state": "Open."
   }
  ]
 }
