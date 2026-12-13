@@ -1299,6 +1299,29 @@
    "maintainer_reply": "",
    "fix_stage": "proposed",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0057",
+   "slug": "asianoption-kemna-vorst-control-variate",
+   "package": "AsianOption",
+   "lang": "R",
+   "where": "price_kemna_vorst_arithmetic",
+   "what": "The default arithmetic Asian option estimator adds the price of a continuously monitored geometric option to a discretely monitored payoff difference, which leaves a fixed bias that more paths do not remove. At 12 steps the call is 4.61 with a stated error of 0.003, against about 4.51 for the same discrete contract.",
+   "versions": "0.4.1 (GitHub head) and CRAN 0.2.0",
+   "link": "https://github.com/plato-12/AsianOption/issues/4",
+   "link_text": "Issue #4",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
