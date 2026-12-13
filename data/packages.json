@@ -145,6 +145,16 @@
    "versions": "1.9.78.123",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "backtesting-py",
+   "name": "Backtesting.py",
+   "lang": "Python",
+   "repo": "https://github.com/kernc/backtesting.py",
+   "does": "Lightweight backtesting framework for trading strategies.",
+   "versions": "0.6.6",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }

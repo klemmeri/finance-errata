@@ -696,6 +696,29 @@
    "maintainer_reply": "",
    "fix_stage": "proposed",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0031",
+   "slug": "backtestingpy-relative-size-fixed-fee",
+   "package": "Backtesting.py",
+   "lang": "Python",
+   "where": "Order sizing for relative sizes (and the default buy()) with a fixed commission",
+   "what": "Divides the fixed fee by the size fraction, so orders are under-sized. With a $5 fee, buy(size=0.5) on $10,000 at $10 buys 250 shares instead of 499. A $2 fee on a $50 stock still buys 380 instead of 399.",
+   "versions": "0.6.6 and current master",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/kernc/backtesting.py/issues/1462",
+   "link_text": "Issue #1462",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "topics": [
+    "backtesting",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
