@@ -345,6 +345,16 @@
    "versions": "0.4.1",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "roptions",
+   "name": "roptions",
+   "lang": "R",
+   "repo": "https://github.com/anuragagrawaal/roptions",
+   "does": "Black-Scholes option premiums and Greeks in R.",
+   "versions": "1.0.3",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }

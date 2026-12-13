@@ -1322,6 +1322,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0058",
+   "slug": "roptions-dividend-delta-theta",
+   "package": "roptions",
+   "lang": "R",
+   "where": "call.delta, call.theta, put.theta",
+   "what": "With a nonzero dividend yield the call delta drops the exp(-d t) factor and the call and put thetas omit the dividend terms, so they disagree with a finite difference of the package's own premium. In a three-year example the call delta is 0.776 against 0.709 and the theta is -2.29 against +0.51. With zero yield they agree.",
+   "versions": "1.0.3",
+   "link": "https://github.com/anuragagrawaal/roptions/issues/1",
+   "link_text": "Issue #1",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
