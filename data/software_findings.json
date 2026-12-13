@@ -60,6 +60,20 @@
    "state": "Fix proposed in #569, not yet merged."
   },
   {
+   "package": "QuantStats",
+   "lang": "Python",
+   "where": "stats.recovery_factor (also reports.metrics 'Recovery Factor')",
+   "what": "Divides the simple sum of periodic returns by a drawdown measured on the compounded path, ignoring the report's compounded setting. Two price paths with the same +1% compounded return and the same 20% drawdown score 0.30 and 0.18.",
+   "versions": "0.0.86",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/ranaroussi/quantstats/issues/604",
+   "link_text": "Issue #604",
+   "reported": "2026-12-12",
+   "state": "Open."
+  },
+  {
    "package": "PyPortfolioOpt",
    "lang": "Python",
    "where": "EfficientFrontier.max_sharpe with add_constraint",
