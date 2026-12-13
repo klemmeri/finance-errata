@@ -1000,6 +1000,52 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0044",
+   "slug": "formulajs-mirr-cash-flow-timing",
+   "package": "Formula.js",
+   "lang": "JavaScript",
+   "where": "MIRR (financial.js)",
+   "what": "MIRR puts payments and receipts into separate arrays before valuing them, so every flow loses its period. Different orderings of the same flows return the same rate, and the sign can be wrong: -100, -100, 50, 130 at 10% gives +2.15% instead of -1.04%. A single initial outlay followed by receipts is unaffected. An earlier pull request (#253) proposed the same fix and was closed unmerged.",
+   "versions": "4.6.1 and current master",
+   "link": "https://github.com/formulajs/formulajs/issues/288",
+   "link_text": "Issue #288",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "previously",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0045",
+   "slug": "yieldcurves-short-maturity-zero-price",
+   "package": "yieldcurves",
+   "lang": "R",
+   "where": "yc_bond_duration (R/duration.R)",
+   "what": "The number of coupon periods is rounded with ties-to-even, so a remaining maturity of 0.25 years or less gives zero periods: the price is 0 and the durations are NaN, with no warning. Maturities such as 0.30 and 0.75 are silently priced as 0.5 and 1.0 years. Whole-period maturities are correct.",
+   "versions": "0.1.0 and current main",
+   "link": "https://github.com/charlescoverdale/yieldcurves/issues/1",
+   "link_text": "Issue #1",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-13",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }

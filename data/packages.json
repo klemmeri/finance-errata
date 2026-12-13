@@ -235,6 +235,26 @@
    "versions": "1.5.1",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "formulajs",
+   "name": "Formula.js",
+   "lang": "JavaScript",
+   "repo": "https://github.com/formulajs/formulajs",
+   "does": "JavaScript implementation of spreadsheet functions, including financial functions such as IRR, NPV and MIRR.",
+   "versions": "4.6.1",
+   "last_checked": "2026-12-13",
+   "passed": []
+  },
+  {
+   "id": "yieldcurves",
+   "name": "yieldcurves",
+   "lang": "R",
+   "repo": "https://github.com/charlescoverdale/yieldcurves",
+   "does": "Yield curve fitting, interpolation and bond duration tools for R.",
+   "versions": "0.1.0",
+   "last_checked": "2026-12-13",
+   "passed": []
   }
  ]
 }
