@@ -1575,6 +1575,53 @@
     "options",
     "software"
    ]
+  },
+  {
+   "package": "PerformanceAnalytics",
+   "lang": "R",
+   "versions": "2.1.0",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "portfolio",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0069",
+   "slug": "performanceanalytics-es-historical-weights",
+   "where": "ES (method historical, with weights)",
+   "what": "With weights supplied, historical ES averages each asset's own tail losses instead of taking the tail of the weighted portfolio return series, so diversification is ignored. On the first two EDHEC indices (120 months) a 50/50 mix scores 3.459% against 2.464% for the weighted series, and a 79/21 mix scores 2.752% against 1.746%. A mix of a series and its negative scores 2.51% instead of 0. Over a grid of long-only weights the minimum moves from 100/0 to 79/21 when computed on the weighted series.",
+   "rating": "High",
+   "score": "5",
+   "link": "https://github.com/braverock/PerformanceAnalytics/issues/202",
+   "link_text": "Issue #202"
+  },
+  {
+   "package": "PerformanceAnalytics",
+   "lang": "R",
+   "versions": "2.1.0",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0070",
+   "slug": "performanceanalytics-sharperatio-es-weights-sign",
+   "where": "SharpeRatio (FUN ES, with weights)",
+   "what": "With FUN set to ES and weights supplied, the weighted branch does not pass invert = FALSE to ES, so the ratio comes back with the opposite sign. EDHEC Convertible Arbitrage gives +0.3402 with no weights and -0.3402 with a weight of 1; passing invert = FALSE restores +0.3402.",
+   "rating": "Medium",
+   "score": "4",
+   "link": "https://github.com/braverock/PerformanceAnalytics/issues/203",
+   "link_text": "Issue #203"
   }
  ]
 }
