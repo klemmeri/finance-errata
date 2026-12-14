@@ -2036,6 +2036,75 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0089",
+   "slug": "formulas-npv-irr-text-in-range",
+   "package": "formulas",
+   "where": "NPV, IRR",
+   "versions": "1.3.4",
+   "what": "A text cell in a referenced range is converted to a number and counted as a period, where Excel ignores text in ranges. With -100, the text \"0\" and 115 and a 10% rate, NPV returns -4.51 instead of +4.13 (the sign reverses) and IRR returns 7.24% instead of 15%.",
+   "link": "https://github.com/vinci1it2000/formulas/issues/200",
+   "link_text": "Issue #200",
+   "lang": "Python",
+   "rating": "Medium–High",
+   "score": "4–5",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0090",
+   "slug": "pycel-npv-text-in-range",
+   "package": "pycel",
+   "where": "NPV",
+   "versions": "1.0b30",
+   "what": "A text cell in a referenced range is converted to a number and counted as a period, where Excel ignores text in ranges. With -100, the text \"0\" and 115 and a 10% rate, NPV returns -4.51 instead of +4.13, so the sign reverses.",
+   "link": "https://github.com/dgorissen/pycel/issues/225",
+   "link_text": "Issue #225",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0091",
+   "slug": "xlcalculator-npv-irr-text-in-range",
+   "package": "xlcalculator",
+   "where": "NPV, IRR",
+   "versions": "0.5.0",
+   "what": "A text cell in a referenced range is converted to a number and counted as a period, where Excel ignores text in ranges. With -100, the text \"0\" and 115 and a 10% rate, NPV returns -4.51 instead of +4.13 (the sign reverses) and IRR returns 7.24% instead of 15%.",
+   "link": "https://github.com/bradbase/xlcalculator/issues/90",
+   "link_text": "Issue #90",
+   "lang": "Python",
+   "rating": "Medium–High",
+   "score": "4–5",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
