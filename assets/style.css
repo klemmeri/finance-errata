@@ -162,3 +162,11 @@ table.facts td,table.rubric td,table.rubric th{overflow-wrap:anywhere}
  table.rubric{font-size:13.5px}
  table.rubric th,table.rubric td{padding:6px 4px;hyphens:auto}
 }
+/* 14 Dec: wide register tables fit on desktop (Mark: Report column was cut off) */
+body:has(table.swtable) .wrap{max-width:1240px}
+table.swtable{width:100%}
+table.swtable th:last-child,table.swtable td:last-child{min-width:110px;overflow-wrap:anywhere}
+#swt td:nth-child(3){min-width:240px}
+table.swtable td{overflow-wrap:anywhere}
+#swt td.nowrap{overflow-wrap:normal}
+@media (max-width:600px){table.swtable{font-size:14px}}
