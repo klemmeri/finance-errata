@@ -1,0 +1,35 @@
+<!-- title: Calculation checks | desc: A fixed-scope, paid check of one calculation in your software, and the rules that keep the register independent. -->
+<h1>Calculation checks</h1>
+<p class="lede">If your team uses a finance calculation library and wants to know whether a result changes between two releases, we can check one calculation against an independent reference. The register, its findings and its corrections stay free for everyone.</p>
+
+<h2 id="offer">What the check is</h2>
+<ul>
+<li><b>One metric</b>, for example a beta, a drawdown or a bond duration, on synthetic inputs that we agree with you beforehand.</li>
+<li><b>Two releases</b> of your code or library, such as the one you run today and the one you plan to move to.</li>
+<li><b>What you get back:</b> a short report, the reference calculation, and a test your own team can run again. We repeat the test once within 30 days.</li>
+<li><b>Price:</b> $1,000, fixed. We take work only when we can finish it in the time we have reserved.</li>
+<li><b>Limits.</b> If everything agrees, the report is an all-clear for the stated cases and says exactly what those were. It is not a certification, not an audit of your whole system and not investment advice. We do not do custom integration or ongoing support.</li>
+</ul>
+
+<h2 id="independence">How we keep the register independent</h2>
+<ul>
+<li>Payment covers testing and documentation only. Every verified defect, whoever pays, follows the same review, the same severity criteria, the same three-week notice and the same free public correction.</li>
+<li>Clients can send evidence and corrections, as anyone can. They cannot delay, remove, veto or change a finding or its rating by paying, and they get no early access to anyone else&rsquo;s findings.</li>
+<li>We agree before any work starts that the method can be shown publicly using synthetic data. Your confidential materials stay confidential.</li>
+<li>We decline work on the maintainer&rsquo;s own products and on direct competitors, and we list paid relationships on the <a href="/policies.html#conflicts">conflicts page</a>.</li>
+</ul>
+
+<h2 id="example">A free example: does asking twice change the answer?</h2>
+<p>Take 60 daily benchmark returns that alternate +1% and &minus;1%. Let the portfolio return half the benchmark for the first 40 days and twice the benchmark for the last 20. Fit a beta with an intercept on daily simple returns. The last 20 days give beta 2.00. The full 60 days give (40 &times; 0.5 + 20 &times; 2) / 60 = 1.00.</p>
+<table>
+<thead><tr><th>Requests on one calculator</th><th>Expected</th><th>Failure to look for</th></tr></thead>
+<tbody>
+<tr><td>20-day window, then 60-day window</td><td>2, then 1</td><td>2, then 2</td></tr>
+<tr><td>60-day window, then 20-day window</td><td>1, then 2</td><td>1, then 1</td></tr>
+</tbody>
+</table>
+<p>Run each row on a fresh instance, and run each window alone as well. Both single checks can pass while the second request in a row fails, so a test that calls the function once would miss it. This is a constructed example; it names no product.</p>
+
+<h2 id="contact">Get in touch</h2>
+<p>Questions about whether a listed defect affects your calculations, or about a check, are welcome through <a href="/report.html?kind=comment">Write to us</a>. Tell us the metric, the two releases and who owns the calculation. We reply to every message and do not make unsolicited offers.</p>
+<p class="meta" style="display:block">Page added 13 December 2026.</p>

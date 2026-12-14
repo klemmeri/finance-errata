@@ -2,6 +2,11 @@
  "updates": [
   {
    "date": "2026-12-13",
+   "title": "Calculation checks and a conflicts update",
+   "text": "New page: Calculation checks, a fixed-scope paid check of one calculation across two releases, with a free worked example. The conflicts section now says that paid checks may be accepted, that payment cannot affect any finding, rating, timing or removal, and that we decline work on the maintainer's own products and direct competitors."
+  },
+  {
+   "date": "2026-12-13",
    "title": "Software entries, a software directory and Does it still hold?",
    "text": "The register now holds software defects as well as papers, each with its own page and a permanent ID (FE-S-0001 onward). A defect gets its entry once the maintainers reply or three weeks pass; until then it is listed in the new software directory, which has one page per package with the versions and functions we tested, what passed, and where each fix stands. New page: Does it still hold?, which re-runs Bengen's 4% rule and Whaley's BXM buy-write study on the years after they were published. New topics for portfolio construction, risk and performance metrics, and financial software. How it works now explains how software is tested and scored."
   },

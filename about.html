@@ -83,6 +83,8 @@
 <p>A software defect is scored on the same three criteria as a paper. <b>Severity</b> is judged on realistic inputs and the package&rsquo;s default settings, not on a contrived case. <b>Reach</b> reflects how widely the package and the function are used, for example whether the result appears in its default reports. <b>Confidence</b> is 2 when we have rerun the code and shown the error with an exact example. Only defects rated Medium (3 of 6) or higher are listed.</p>
 <p>Every defect is reported on the project&rsquo;s public GitHub page, with a runnable example, before it is listed in the directory. It gets its own register entry once the maintainers reply or three weeks pass. We track each fix in three steps: proposed, merged into the code, and in a released version. A software entry says nothing about any paper that may have used the function; we name downstream work only if a correction changes something its authors claim, and only after contacting them.</p>
 
+<p>If your team wants to know whether a calculation changes between two releases of your software, see <a href="/checks.html">Calculation checks</a>. The register itself stays free and independent.</p>
+
 <h2 id="ai">How the work is done</h2>
 <p>The analyses are carried out with an AI system (Claude, by Anthropic) under the maintainer's direction. A second AI system helps hunt for candidate problems. The maintainer checks the methods and results, decides what is sent, and is responsible for every entry.</p>
 
