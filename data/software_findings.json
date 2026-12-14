@@ -1345,6 +1345,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0059",
+   "slug": "lifecontingencies-duration-k-scaling",
+   "package": "lifecontingencies",
+   "lang": "R",
+   "where": "duration",
+   "what": "With a compounding frequency above one, the duration function weights cash-flow times in reporting periods rather than years, so the Macaulay and modified durations come out k times the documented measure. A single payment at year five returns 60 at monthly compounding. Modified duration matches the price slope only after dividing by k.",
+   "versions": "1.6.4",
+   "link": "https://github.com/spedygiorgio/lifecontingencies/issues/100",
+   "link_text": "Issue #100",
+   "topics": [
+    "portfolio",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }

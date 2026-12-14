@@ -355,6 +355,16 @@
    "versions": "1.0.3",
    "last_checked": "2026-12-13",
    "passed": []
+  },
+  {
+   "id": "lifecontingencies",
+   "name": "lifecontingencies",
+   "lang": "R",
+   "repo": "https://github.com/spedygiorgio/lifecontingencies",
+   "does": "Actuarial life contingencies and financial mathematics functions in R.",
+   "versions": "1.6.4",
+   "last_checked": "2026-12-14",
+   "passed": []
   }
  ]
 }
