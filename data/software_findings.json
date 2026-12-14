@@ -1622,6 +1622,29 @@
    "score": "4",
    "link": "https://github.com/braverock/PerformanceAnalytics/issues/203",
    "link_text": "Issue #203"
+  },
+  {
+   "id": "FE-S-0071",
+   "slug": "pyfinance-anlzd-ret-dated-index",
+   "package": "pyfinance",
+   "lang": "Python",
+   "where": "TSeries.anlzd_ret (DatetimeIndex)",
+   "what": "With a DatetimeIndex, the annualized return divides the compounded return by the span from the first to the last timestamp, so 12 monthly returns are compounded over 11 months. A constant 0.3% a month gives 4.01% instead of 3.66%, and a year that earned 3.8% gets a Sharpe ratio of +0.053 against a 4% hurdle where the undated call gives -0.065.",
+   "versions": "2.0.2",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/bsolomon1124/pyfinance/issues/48",
+   "link_text": "Issue #48",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
