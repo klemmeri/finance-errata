@@ -435,13 +435,13 @@
    "link": "https://github.com/stefan-jansen/empyrical-reloaded/issues/142",
    "link_text": "Issue #142",
    "reported": "2026-12-12",
-   "state": "Open.",
+   "state": "Fixed in the code (merged 14 December 2026); not yet in a release.",
    "topics": [
     "metrics",
     "software"
    ],
-   "maintainer_reply": "",
-   "fix_stage": "none",
+   "maintainer_reply": "2026-12-14",
+   "fix_stage": "merged",
    "fix_release": ""
   },
   {
