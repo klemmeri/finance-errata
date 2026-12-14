@@ -455,6 +455,16 @@
    "versions": "0.4.8",
    "last_checked": "2026-12-14",
    "passed": []
+  },
+  {
+   "id": "apache-poi",
+   "name": "Apache POI",
+   "lang": "Java",
+   "repo": "https://github.com/apache/poi",
+   "does": "Java library for reading and writing Microsoft Office files, with a spreadsheet formula evaluator.",
+   "versions": "6.0.1",
+   "last_checked": "2026-12-14",
+   "passed": []
   }
  ]
 }
