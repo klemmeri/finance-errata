@@ -149,3 +149,16 @@ a.stat b{color:var(--accent)}
 .swtable td .meta{font-size:13px;display:block}
 .nowrap{white-space:nowrap}
 .regh{font-size:20px;margin:22px 0 4px}
+/* 14 Dec review: current page in nav, register anchor, small screens */
+nav.site a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+#register{scroll-margin-top:12px}
+h1,h2,h3{overflow-wrap:break-word}
+table.facts td,table.rubric td,table.rubric th{overflow-wrap:anywhere}
+#stats{grid-template-columns:repeat(4,1fr)}
+@media (max-width:600px){
+ #stats{grid-template-columns:1fr 1fr}
+ table.facts th{width:34%;padding-left:6px}
+ table.facts th,table.facts td{padding:7px 6px}
+ table.rubric{font-size:13.5px}
+ table.rubric th,table.rubric td{padding:6px 4px;hyphens:auto}
+}
