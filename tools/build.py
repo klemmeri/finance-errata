@@ -195,6 +195,15 @@ entries += CUSTOM
 SW = json.load(open(ROOT / "data/software_findings.json"))
 PK = json.load(open(ROOT / "data/packages.json"))
 PKG = {p["name"]: p for p in PK["packages"]}
+# anonymous commercial-use count (data/commercial_use.json); names and evidence stay in a private ledger
+CU = json.load(open(ROOT / "data/commercial_use.json"))
+_sw_pkgs = {f["package"] for f in SW["findings"]}
+for _n in CU["by_package"]:
+    if _n not in _sw_pkgs:
+        raise SystemExit(f"commercial_use.json names {_n}, which has no defect in software_findings.json")
+if max(CU["by_package"].values(), default=0) > CU["companies"]:
+    raise SystemExit("commercial_use.json: a package count exceeds the company total")
+CU_CAVEAT = ("We have not checked how they use it, so this is not a claim that they are affected.")
 TODAY = _date.today()
 WAIT_DAYS = 21
 _UP = {"new": "Newly found (no earlier report found in the project's issues and pull requests)",
@@ -518,7 +527,9 @@ sw_latest_html = f"""<section class="swfeature" aria-labelledby="swf-h">
 <a class="stat" href="/software/defects.html?sig=High"><b>{n_high_sw}</b><span>rated High</span></a>
 <a class="stat" href="/software/defects.html?status=proposed"><b>{n_prop_sw}</b><span>with a fix proposed</span></a>
 <a class="stat" href="/software/defects.html?status=fixed"><b>{n_fixed_sw}</b><span>fixed in the code</span></a>
+<a class="stat" href="/software/defects.html#commercial-use"><b>{CU["companies"]}</b><span>companies list an affected package</span></a>
 </div>
+<p class="meta swf-cu">{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software. {CU_CAVEAT} <a href="/software/defects.html#commercial-use">How we count</a>.</p>
 <h3>Latest filings</h3>
 <ul class="swlatest">{"".join(_latest(f) for f in SW_SORTED[:SW_LATEST_N])}</ul>
 <p class="meta swf-note">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package, and we make no claim about any paper or result that used it. <a href="/software/defects.html">All defects</a> · <a href="/software/">Software directory</a> · <a href="/about.html#software-scoring">How we test and score software</a></p>
@@ -534,6 +545,14 @@ def _deflrow(f):
             f'<td>{cls}<div class="meta">{e(str(score))}/6</div></td>'
             f'<td><span class="pill status st-{st}">{e(label)}</span><div class="meta">{e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}</div>{('<div class="meta">' + fix_by_text(f) + '</div>') if fix_by_text(f) else ''}</td>'
             f'<td><a href="{e(f["link"])}">{e(f["link_text"])}</a></td></tr>')
+cu_rows = "".join(f'<tr><td>{_pkname({"package": n})}</td><td>{c}</td></tr>' for n, c in sorted(CU["by_package"].items(), key=lambda kv: (-kv[1], kv[0].lower())))
+cu_html = f"""<section id="commercial-use" class="cu">
+<h2>Commercial use</h2>
+<p><b>{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software.</b> {CU_CAVEAT}</p>
+<p>We count a company once if its own public code lists the package (in a requirements, pyproject, setup or package file, or in the published package metadata), or, for a hosted platform, its documentation lists the package as installed, and if the version listed or allowed is one in which we confirmed the defect. Development-only and examples-only dependencies, tutorials, discontinued releases and individuals&rsquo; projects are not counted. Software that is not public is invisible to us, so the real number is likely higher. We do not name the companies: a listed dependency says nothing about whether the defective function is ever called, and we have not tested their products. The evidence for each count is kept on file. Counted as of {e(CU["as_of"])}.</p>
+<div class="tablewrap"><table class="data cutable"><thead><tr><th>Package</th><th>Companies listing it</th></tr></thead><tbody>{cu_rows}</tbody></table></div>
+<p class="meta" style="display:block">A company that lists several of these packages appears once in the total and once on each package&rsquo;s row.</p>
+</section>"""
 pk_opts = "".join(f'<option>{e(n)}</option>' for n in sorted({f["package"] for f in SW["findings"]}, key=str.lower))
 defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
 <h1>Software defects</h1>
@@ -544,6 +563,7 @@ defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">
 <div class="stat"><b>{n_high_sw}</b><span>rated High</span></div>
 <div class="stat"><b>{n_prop_sw}</b><span>fix proposed</span></div>
 <div class="stat"><b>{n_fixed_sw}</b><span>fixed in the code</span></div>
+<a class="stat" href="#commercial-use"><b>{CU["companies"]}</b><span>companies list an affected package</span></a>
 </div>
 <div class="note"><p style="margin:0"><b>The maintainers have been told.</b> A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole, and most of these are volunteer projects that many people rely on. We make no claim here about any paper, report or result that may have used these functions. A defect gets its own register entry, linked from the function name, once the maintainers reply or three weeks pass. (Some test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p></div>
 <div class="controls">
@@ -556,6 +576,7 @@ defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">
 <p class="meta" id="shown" style="display:block"></p>
 <div class="tablewrap"><table class="data swtable" id="swt"><thead><tr><th>Reported</th><th>Package</th><th>Function and what we found</th><th>Rating</th><th>Status</th><th>Report</th></tr></thead><tbody>
 {"".join(_deflrow(f) for f in SW_SORTED)}</tbody></table></div>
+{cu_html}
 <p class="meta" style="display:block">List last updated {e(SW["updated"])}. Found something wrong here? <a href="/report.html?kind=comment">Write to us</a>.</p>
 <p class="note"><b>Not investment advice.</b> This page says whether calculations in software packages are correct. It is not a recommendation about any strategy, product or security.</p>
 <!--SCRIPT-->
