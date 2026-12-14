@@ -1898,6 +1898,52 @@
     "metrics",
     "software"
    ]
+  },
+  {
+   "id": "FE-S-0083",
+   "slug": "formulas-price-yield-last-coupon",
+   "where": "PRICE, YIELD (last coupon period)",
+   "what": "With one coupon left, PRICE discounts the final payment with compound interest instead of simple interest, and YIELD uses a different rule, so the pair does not round-trip. A 6% annual bond at 8% yield with half a period left prices 0.0755 per 100 too high, and YIELD(PRICE) returns 7.846% instead of 8%.",
+   "link": "https://github.com/vinci1it2000/formulas/issues/197",
+   "link_text": "Issue #197",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "rating": "Medium",
+   "score": "4",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "lang": "Python",
+   "package": "formulas",
+   "versions": "1.3.4"
+  },
+  {
+   "id": "FE-S-0084",
+   "slug": "formulas-coupon-dates-february-drift",
+   "where": "COUPNCD, COUPPCD, COUPNUM",
+   "what": "For maturities on the 29th or 30th, a February step cuts the day to 28 and the 28 carries back into earlier months. With maturity 30 Aug 2023 and settlement 29 Aug 2022, the next coupon is 28 Feb 2023 and 2 coupons remain, where a schedule anchored on the 30th gives 30 Aug 2022 and 3. 511 of 2,295 tested combinations differ.",
+   "link": "https://github.com/vinci1it2000/formulas/issues/198",
+   "link_text": "Issue #198",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "rating": "Medium",
+   "score": "4",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "lang": "Python",
+   "package": "formulas",
+   "versions": "1.3.4"
   }
  ]
 }
