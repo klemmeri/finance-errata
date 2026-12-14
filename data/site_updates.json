@@ -1,6 +1,11 @@
 {
  "updates": [
   {
+   "date": "2026-12-14",
+   "title": "Working-paper citation threshold set",
+   "text": "SSRN working papers qualify at 0.5 citations per year since posting and at least 3 in total; journal papers keep the 25-citation floor. The method is on the About page."
+  },
+  {
    "date": "2026-12-13",
    "title": "Calculation checks and a conflicts update",
    "text": "New page: Calculation checks, a fixed-scope paid check of one calculation across two releases, with a free worked example. The conflicts section now says that paid checks may be accepted, that payment cannot affect any finding, rating, timing or removal, and that we decline work on the maintainer's own products and direct competitors."
