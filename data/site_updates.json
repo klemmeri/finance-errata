@@ -2,6 +2,11 @@
  "updates": [
   {
    "date": "2026-12-14",
+   "title": "Working-paper citation threshold set",
+   "text": "SSRN working papers qualify at 0.5 citations per year since posting and at least 3 in total; journal papers keep the 25-citation floor. The method is on the About page."
+  },
+  {
+   "date": "2026-12-14",
    "title": "Menu, phone layout and comments",
    "text": "The Register link in the menu now goes straight to the register entries, and the menu shows which page you are on. Package and entry pages, and the scoring table on How it works, now fit on small phone screens. The comment boxes, which do not work yet, are replaced by a note pointing to Write to us until public comments open. A missing page now shows a short page-not-found message with links back to the register."
   },
