@@ -1668,6 +1668,52 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "lang": "Python",
+   "rating": "Medium–High",
+   "score": "4–5",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0073",
+   "slug": "xlcalculator-yearfrac-basis-4",
+   "package": "xlcalculator",
+   "where": "YEARFRAC basis 4 (European 30/360)",
+   "versions": "0.5.0",
+   "what": "Basis 4 is passed to an ISDA-style 30E/360 routine that also applies end-of-February rules, so it differs from the European 30E/360 definition on 94 of 2,304 month-end test pairs. 31 Jan to 28 Feb 2023 counts 30 days instead of 28, which turns $46,666.67 of simple interest on $10 million at 6% into $50,000.00.",
+   "link": "https://github.com/bradbase/xlcalculator/issues/88",
+   "link_text": "Issue #88"
+  },
+  {
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0074",
+   "slug": "yearfrac-30e360-leap-february",
+   "package": "yearfrac",
+   "where": "d30360e / 30e360",
+   "versions": "0.4.8",
+   "what": "The 30E/360 ISDA day count treats 28 February as a month end in leap years, when only the 29th is. 28 Feb to 1 Mar 2024 counts 1 day instead of 3, and 28 to 29 Feb 2024 counts 0 instead of 2. 26 of 2,304 month-end test pairs differ from the ISDA rule.",
+   "link": "https://github.com/kmedian/yearfrac/issues/28",
+   "link_text": "Issue #28"
   }
  ]
 }
