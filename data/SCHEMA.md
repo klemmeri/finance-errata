@@ -35,3 +35,15 @@ Other data files:
 - `site_updates.json`: changes to the website itself (newest first).
 - `custom_entries.json`: hand-written entry pages (rarely needed).
 - `writeups/<entry-id>.html`: optional longer write-up shown on the entry page.
+
+## Software defects (`data/software_findings.json`): who wrote the fix
+
+Every defect with `fix_stage` of `proposed`, `merged` or `released` must also carry:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `fix_by` | yes, when a fix exists | `maintainer` (a maintainer or committer of the project wrote the fix), `us` (Finance Errata opened it, from the klemmeri GitHub account) or `contributor` (an outside contributor wrote it). `tools/build.py` stops with an error if it is missing or invalid. |
+| `fix_url` | no | Link to the fix pull request or commit. |
+| `fix_author` | no | GitHub name of the person who wrote the fix, for `maintainer` and `contributor`. |
+
+How to fill it in: check the author of the linked fix pull request or commit upstream. A pull request opened from `klemmeri` is `us`. If a maintainer takes over or rewrites a contributor's fix, record who wrote the merged code. The site shows it in the Status column of the defects list, on each entry and package page, and as the "Who wrote the fix" filter.
