@@ -1368,6 +1368,52 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "lang": "Python",
+   "versions": "0.0.6",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "package": "finance-calculator",
+   "id": "FE-S-0060",
+   "slug": "finance-calculator-beta-cache-window",
+   "where": "RatioCalculator.get_beta",
+   "what": "A reused calculator returns the beta cached from the first window when asked for a different window, and alpha and Treynor inherit it. In a test the 20 then 60 observation calls both return -0.5 while the 60 observation slope is 1.17. All 200 randomised second calls differed from a regression.",
+   "link": "https://github.com/sprksh/finance-calculator/issues/2",
+   "link_text": "Issue #2"
+  },
+  {
+   "lang": "Python",
+   "versions": "0.0.6",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "package": "finance-calculator",
+   "id": "FE-S-0061",
+   "slug": "finance-calculator-alpha-definition",
+   "where": "RatioCalculator.get_alpha",
+   "what": "The reported alpha equals one minus beta times the difference of cumulative returns, so it is zero whenever beta is one and nonzero when the regression intercept is zero. A portfolio earning exactly twice the benchmark shows alpha of -0.30 against a zero intercept. The documentation gives no estimator.",
+   "link": "https://github.com/sprksh/finance-calculator/issues/3",
+   "link_text": "Issue #3"
   }
  ]
 }
