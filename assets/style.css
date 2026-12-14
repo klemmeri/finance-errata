@@ -165,11 +165,6 @@ table.facts td,table.rubric td,table.rubric th{overflow-wrap:anywhere}
 /* 14 Dec: wide register tables fit on desktop (Mark: Report column was cut off) */
 body:has(table.swtable) .wrap{max-width:1240px}
 table.swtable{width:100%}
-table.swtable th:last-child,table.swtable td:last-child{min-width:110px;overflow-wrap:anywhere}
-#swt td:nth-child(3){min-width:240px}
-table.swtable td{overflow-wrap:anywhere}
-#swt td.nowrap{overflow-wrap:normal}
-@media (max-width:600px){table.swtable{font-size:14px}}
 
 .feature{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:16px 0 4px;color:inherit;text-decoration:none}
 .feature:hover{border-color:var(--accent)}
@@ -185,3 +180,14 @@ table.swtable td{overflow-wrap:anywhere}
 .swf-cu{display:block;margin:4px 0 14px}
 .cu{margin:28px 0 8px;padding-top:6px;border-top:1px solid var(--line)}
 .tablewrap table.data.cutable{max-width:420px;min-width:0;width:100%}
+
+table.swtable{min-width:960px}
+table.swtable td,table.swtable th{overflow-wrap:normal;word-break:normal;hyphens:none}
+#swt td:nth-child(2),table.swtable:not(#swt) td:first-child{white-space:nowrap}
+table.swtable td:last-child{min-width:120px;overflow-wrap:break-word}
+#swt td:nth-child(3){width:34%;min-width:240px}
+#swt td:nth-child(4){white-space:nowrap}
+#swt td:nth-child(5){min-width:150px}
+table.swtable .pill{white-space:normal}
+table.swtable td .meta{white-space:normal}
+@media (max-width:600px){table.swtable{font-size:14px}}
