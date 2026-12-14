@@ -173,7 +173,7 @@
    "repo": "https://github.com/ebradyjobory/finance.js",
    "does": "Common financial calculations (NPV, IRR, XIRR, amortization, CAGR and more) for JavaScript.",
    "versions": "4.1.0",
-   "last_checked": "2026-12-13",
+   "last_checked": "2026-12-14",
    "passed": []
   },
   {

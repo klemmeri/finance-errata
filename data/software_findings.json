@@ -1944,6 +1944,29 @@
    "lang": "Python",
    "package": "formulas",
    "versions": "1.3.4"
+  },
+  {
+   "lang": "JavaScript",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0085",
+   "slug": "financejs-pp-exact-recovery",
+   "package": "finance.js",
+   "where": "PP (payback period)",
+   "versions": "4.1.0",
+   "what": "PP stops only when the cumulative balance is strictly positive, so a year in which the investment is recovered exactly is skipped. PP(4, -100, 40, 60, 0, 20) returns 4 and PP(2, -100, 40, 60) returns undefined, where the balance reaches exactly zero at the end of year 2.",
+   "link": "https://github.com/ebradyjobory/finance.js/issues/60",
+   "link_text": "Issue #60"
   }
  ]
 }
