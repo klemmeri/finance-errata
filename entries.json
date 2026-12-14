@@ -58,6 +58,35 @@
   "package_id": "pyfolio-reloaded"
  },
  {
+  "id": "empyrical-gpd-risk-estimates",
+  "fe_id": "FE-S-0019",
+  "title": "empyrical-reloaded: gpd_risk_estimates (extreme-value VaR and expected shortfall)",
+  "target": "empyrical-reloaded",
+  "type": "software",
+  "paper_type": "Software",
+  "data_used": "",
+  "conflict": false,
+  "status": "fixed",
+  "status_label": "Fixed – not yet released",
+  "status_text": "Fixed by the maintainers, not yet in a release",
+  "significance": "High",
+  "reported": "2026-12-12",
+  "updated": "2026-12-14",
+  "summary": "Fits the tail model to the raw losses instead of the amounts above the threshold, then adds the threshold again, so tail risk comes out several times too large. A sample whose 1% loss quantile is 24.7% gets a VaR of 74.7%.",
+  "verdict": "Software defect, confirmed by rerunning the code",
+  "about": "Common financial risk and performance metrics (maintained fork of Quantopian's empyrical).",
+  "dispute": "",
+  "fixed": "2026-12-14",
+  "target_doi": "",
+  "dois": [],
+  "topics": [
+   "metrics",
+   "software"
+  ],
+  "package": "empyrical-reloaded",
+  "package_id": "empyrical-reloaded"
+ },
+ {
   "id": "pyfolio-round-trip-closing-time",
   "fe_id": "FE-S-0026",
   "title": "pyfolio-reloaded: round-trip analysis (add_closing_transactions)",
