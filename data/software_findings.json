@@ -1645,6 +1645,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0072",
+   "slug": "formulas-ipmt-positive-num-error",
+   "package": "formulas",
+   "lang": "Python",
+   "where": "IPMT (spreadsheet function)",
+   "what": "Every positive IPMT result, that is interest received by a lender, is turned into #NUM!. A $100,000 loan at 1% a month over 12 months gives -1000 for the borrower but #NUM! for the lender, while PMT and PPMT return the matching positive values. Wrapped in IFERROR, the lender's 12 interest amounts total 0 instead of 6,618.55.",
+   "versions": "1.3.4",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "link": "https://github.com/vinci1it2000/formulas/issues/194",
+   "link_text": "Issue #194",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
