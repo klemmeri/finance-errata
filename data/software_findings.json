@@ -412,13 +412,13 @@
    "link": "https://github.com/stefan-jansen/pyfolio-reloaded/issues/122",
    "link_text": "Issue #122",
    "reported": "2026-12-12",
-   "state": "Open.",
+   "state": "Fixed by the maintainers (PR #124, merged); not yet confirmed in a PyPI release.",
    "topics": [
     "metrics",
     "software"
    ],
    "maintainer_reply": "",
-   "fix_stage": "none",
+   "fix_stage": "merged",
    "fix_release": ""
   },
   {
@@ -1042,9 +1042,9 @@
    "score": "4",
    "upstream": "new",
    "reported": "2026-12-13",
-   "state": "Open.",
+   "state": "Fixed by the maintainer in the code (commit 4fb1428); not yet confirmed in a release.",
    "maintainer_reply": "",
-   "fix_stage": "none",
+   "fix_stage": "merged",
    "fix_release": ""
   },
   {
@@ -1364,9 +1364,9 @@
    "score": "4",
    "upstream": "new",
    "reported": "2026-12-14",
-   "state": "Open.",
+   "state": "Fixed by the maintainers (PR #101, merged); not yet confirmed in a CRAN release.",
    "maintainer_reply": "",
-   "fix_stage": "none",
+   "fix_stage": "merged",
    "fix_release": ""
   },
   {
@@ -1834,7 +1834,7 @@
    "lang": "JavaScript",
    "id": "FE-S-0080",
    "slug": "formulajs-rate-annuity-due",
-   "package": "formulajs",
+   "package": "Formula.js",
    "where": "RATE",
    "versions": "4.6.1",
    "what": "RATE with payments at the beginning of the period and no future value returns about -100% per period instead of the positive rate. 20 payments of 17,500 on a 100,000 advance should give +20.61% per period.",
@@ -2109,12 +2109,58 @@
   {
    "id": "FE-S-0092",
    "slug": "formulajs-irr-no-real-root",
-   "package": "formulajs",
+   "package": "Formula.js",
    "where": "IRR",
    "versions": "4.6.1",
    "what": "When the cash flows have no real rate at which NPV is zero, IRR returns a finite rate instead of an error. For -100, 200, -110 it returns 10%, and NPV at that rate is -9.09. The code returns its last iterate when it cannot find a sign change. Excel returns #NUM! for such input (documented, Excel not run).",
    "link": "https://github.com/formulajs/formulajs/issues/291",
    "link_text": "Issue #291",
+   "lang": "JavaScript",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0093",
+   "slug": "formulas-xirr-floor",
+   "package": "formulas",
+   "where": "XIRR",
+   "versions": "1.3.4",
+   "what": "For an investment that loses value, XIRR returns the lower clamp of -99.99999% instead of the rate. With -100 and then +40 after exactly 730 days the rate is -36.75%; the function returns -0.9999999, and returns the same value for -100 then +50 after 365 days (expected -50%). The solver clamps its first step to just above -100% and then reports convergence. Called directly; Excel not run.",
+   "link": "https://github.com/vinci1it2000/formulas/issues/201",
+   "link_text": "Issue #201",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0094",
+   "slug": "formulajs-xirr-domain",
+   "package": "Formula.js",
+   "where": "XIRR",
+   "versions": "4.6.1",
+   "what": "For an investment that loses value, XIRR can return a rate below -100%, which is not a valid annual rate, or Infinity. With -100 and then +40 after 730 days (rate -36.75%) it returns -163.2%; with -100 and then +50 after 365 days it returns Infinity. The Newton iteration is not kept above -100%. Called directly; Excel not run.",
+   "link": "https://github.com/formulajs/formulajs/issues/292",
+   "link_text": "Issue #292",
    "lang": "JavaScript",
    "rating": "Medium",
    "score": "4",
