@@ -15,8 +15,17 @@ Not investment advice. The site checks whether published results hold up; it nev
 - `data/checked.json`: the running "What we checked" count and the `cleared` list (papers where nothing reached Medium, 3 of 6, shown as "No substantive error found").
 - `entries/<id>.html`, `entries.json`, `checked.html`, `topics/`, `updates.html`, `feed.xml`, `site-updates.xml`: built.
 - `report.html` and `subscribe.html` use Netlify Forms (`contact`, `updates`). Turn on form detection once in the Netlify project.
-- Comments: giscus on GitHub Discussions. Before launch, turn on Discussions in this repo and fill in
-  `data-repo-id` and `data-category-id` in `tools/giscus.html` and `pages/doi.html` (from https://giscus.app).
+- Comments: giscus on GitHub Discussions. Until the ids are filled in, every comment section shows a
+  "comments not open yet, write to us" note instead. To switch comments on at launch:
+  1. Make this repo public (Settings, General, Danger zone, Change visibility).
+  2. Settings, General, Features: tick Discussions.
+  3. Install the giscus app on the repo: https://github.com/apps/giscus
+  4. At https://giscus.app enter `klemmeri/finance-errata`, choose the Announcements category, and copy
+     `data-repo-id` and `data-category-id`.
+  5. Replace both `TODO` values in `tools/giscus.html` and in `pages/doi.html`, run the build, and push.
+- Visitor counts: Netlify Web Analytics (server-side, no script, no cookies). Turned on in the Netlify
+  dashboard under Analytics & metrics > Analytics; no code change. The privacy section of policies.html
+  describes it.
 - `discussions.json` is refreshed by `.github/workflows/export-discussions.yml`.
 
 Content: CC BY 4.0. Code: MIT. See LICENSE.md.
