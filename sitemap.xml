@@ -5,12 +5,21 @@
   <url><loc>https://financeerrata.org/checked.html</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/classics.html</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/doi.html</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://financeerrata.org/entries/apache-poi-mirr-zero-cash-flow.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/empyrical-gpd-risk-estimates.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/ffn-return-table-ytd.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://financeerrata.org/entries/finoptions-american-put-gamma-vega.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://financeerrata.org/entries/lifecontingencies-duration-k-scaling.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/pycel-npv-text-in-range.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/pycel-yearfrac-basis1-leap-anniversary.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://financeerrata.org/entries/pyfolio-bootstrap-alignment.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/pyfolio-rolling-beta-window.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/pyfolio-round-trip-closing-time.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://financeerrata.org/entries/pypfopt-efficient-risk-cash-check.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://financeerrata.org/entries/pypfopt-market-neutral-return-check.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://financeerrata.org/entries/pypfopt-max-sharpe-constraint-constants.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://financeerrata.org/entries/quantlib-suowang-double-barrier-rebate.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://financeerrata.org/entries/yieldcurves-short-maturity-zero-price.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
   <url><loc>https://financeerrata.org/mission-control.html</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/policies.html</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>

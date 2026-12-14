@@ -167,7 +167,7 @@
     "portfolio",
     "software"
    ],
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-14",
    "fix_stage": "none",
    "fix_release": ""
   },
@@ -214,7 +214,7 @@
     "portfolio",
     "software"
    ],
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-14",
    "fix_stage": "none",
    "fix_release": ""
   },
@@ -237,7 +237,7 @@
     "portfolio",
     "software"
    ],
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-14",
    "fix_stage": "none",
    "fix_release": ""
   },
@@ -429,7 +429,7 @@
     "metrics",
     "software"
    ],
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-14",
    "fix_stage": "merged",
    "fix_release": "",
    "fix_by": "maintainer",
@@ -876,7 +876,7 @@
     "options",
     "software"
    ],
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-14",
    "fix_stage": "none",
    "fix_release": ""
   },
@@ -1065,7 +1065,7 @@
    "upstream": "new",
    "reported": "2026-12-13",
    "state": "Fixed by the maintainer in the code (commit 4fb1428); not yet confirmed in a release.",
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-14",
    "fix_stage": "merged",
    "fix_release": "",
    "fix_by": "maintainer",
@@ -1137,7 +1137,7 @@
    "upstream": "new",
    "reported": "2026-12-13",
    "state": "Fixed by the maintainers on 14 Dec 2026 (PR #9, merged; prepared as finoptions 0.1.6); we have not yet confirmed a PyPI release.",
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-14",
    "fix_stage": "merged",
    "fix_release": "",
    "fix_by": "maintainer",
@@ -1395,7 +1395,7 @@
    "upstream": "new",
    "reported": "2026-12-14",
    "state": "Fixed by the maintainers (PR #101, merged); not yet confirmed in a CRAN release.",
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-14",
    "fix_stage": "merged",
    "fix_release": "",
    "fix_by": "maintainer",
@@ -1766,7 +1766,7 @@
    "upstream": "new",
    "reported": "2026-12-14",
    "state": "Fixed by the maintainers on 14 Dec 2026 (PR #1682, merged to trunk); not yet in a release that we have confirmed. The maintainers also tested the corrected values against Excel.",
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-14",
    "fix_stage": "merged",
    "fix_release": "",
    "fix_by": "maintainer",
@@ -2200,6 +2200,29 @@
    "what": "For an investment that loses value, XIRR can return a rate below -100%, which is not a valid annual rate, or Infinity. With -100 and then +40 after 730 days (rate -36.75%) it returns -163.2%; with -100 and then +50 after 365 days it returns Infinity. The Newton iteration is not kept above -100%. Called directly; Excel not run.",
    "link": "https://github.com/formulajs/formulajs/issues/292",
    "link_text": "Issue #292",
+   "lang": "JavaScript",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0095",
+   "slug": "formulajs-db-final-partial-period",
+   "package": "Formula.js",
+   "where": "DB(cost, salvage, life, period, month) with month < 12 and period = life + 1",
+   "versions": "4.6.1",
+   "what": "Returns #NUM! for the final partial depreciation period. Microsoft's worked example DB(1000000,100000,6,7,7) should be 15,845.10; wrapped in IFERROR the period silently becomes 0.",
+   "link": "https://github.com/formulajs/formulajs/issues/293",
+   "link_text": "formulajs #293",
    "lang": "JavaScript",
    "rating": "Medium",
    "score": "4",
