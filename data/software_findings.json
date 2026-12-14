@@ -1111,9 +1111,9 @@
    "score": "4",
    "upstream": "new",
    "reported": "2026-12-13",
-   "state": "Open.",
+   "state": "Fixed by the maintainers on 14 Dec 2026 (PR #9, merged; prepared as finoptions 0.1.6); we have not yet confirmed a PyPI release.",
    "maintainer_reply": "",
-   "fix_stage": "none",
+   "fix_stage": "merged",
    "fix_release": ""
   },
   {
@@ -1733,9 +1733,9 @@
    "link_text": "Issue #1681",
    "upstream": "new",
    "reported": "2026-12-14",
-   "state": "Open.",
+   "state": "Fixed by the maintainers on 14 Dec 2026 (PR #1682, merged to trunk); not yet in a release that we have confirmed. The maintainers also tested the corrected values against Excel.",
    "maintainer_reply": "",
-   "fix_stage": "none",
+   "fix_stage": "merged",
    "fix_release": ""
   },
   {
