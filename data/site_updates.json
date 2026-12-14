@@ -2,6 +2,11 @@
  "updates": [
   {
    "date": "2026-12-14",
+   "title": "How the checking gets done",
+   "text": "A new article, Apollo 11, this is Mission Control, describes how two AI systems and the maintainer check each finding before anything goes out. It is linked from the home page."
+  },
+  {
+   "date": "2026-12-14",
    "title": "Working-paper citation threshold set",
    "text": "SSRN working papers qualify at 0.5 citations per year since posting and at least 3 in total; journal papers keep the 25-citation floor. The method is on the About page."
   },
