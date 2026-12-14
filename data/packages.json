@@ -385,6 +385,46 @@
    "versions": "0.4.0",
    "last_checked": "2026-12-14",
    "passed": []
+  },
+  {
+   "id": "pyoption",
+   "name": "pyoption",
+   "lang": "Python",
+   "repo": "https://github.com/Mr-Elysium/pyoptions",
+   "does": "Option pricing with Black-Scholes and binomial trees.",
+   "versions": "1.1.2",
+   "last_checked": "2026-12-14",
+   "passed": []
+  },
+  {
+   "id": "finquant",
+   "name": "FinQuant",
+   "lang": "Python",
+   "repo": "https://github.com/fmilthaler/FinQuant",
+   "does": "Portfolio analysis, optimisation and risk measures.",
+   "versions": "0.7.0",
+   "last_checked": "2026-12-14",
+   "passed": []
+  },
+  {
+   "id": "optionpricing-py",
+   "name": "OptionPricing (Python)",
+   "lang": "Python",
+   "repo": "https://github.com/jrinder42/OptionPricing",
+   "does": "European, American, binary, Asian and barrier option pricers (Python 2 era).",
+   "versions": "1.1",
+   "last_checked": "2026-12-14",
+   "passed": []
+  },
+  {
+   "id": "optiontools",
+   "name": "optiontools",
+   "lang": "Python",
+   "repo": "https://github.com/lf-gomez/optiontools",
+   "does": "European, digital and American option pricing and Greeks.",
+   "versions": "0.1.5",
+   "last_checked": "2026-12-14",
+   "passed": []
   }
  ]
 }

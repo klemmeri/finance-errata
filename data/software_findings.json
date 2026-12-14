@@ -1437,6 +1437,144 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0063",
+   "slug": "pyoption-tree-dividend-discounting",
+   "package": "pyoption",
+   "where": "binomial_tree_price",
+   "what": "The binomial tree discounts each step at the risk-free rate minus the dividend yield instead of the risk-free rate, so European prices with a yield are too high by a factor of exp(yield times maturity). A two-year call with a 3% yield prices at 13.07 against 12.31 on the exact tree. With no yield it agrees.",
+   "versions": "1.1.2",
+   "link": "https://github.com/Mr-Elysium/pyoptions/issues/1",
+   "link_text": "Issue #1",
+   "topics": [
+    "options",
+    "software"
+   ]
+  },
+  {
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0064",
+   "slug": "finquant-value-at-risk-mean-sign",
+   "package": "FinQuant",
+   "where": "value_at_risk",
+   "what": "The value at risk function adds the mean return to the loss quantile instead of subtracting it, so it is overstated for positive mean returns and understated for negative ones. On a $100,000 portfolio with a 5% mean and 15% volatility it gives $29,673 against $19,673 for the normal loss quantile. We asked the maintainer which convention is intended.",
+   "versions": "0.7.0",
+   "link": "https://github.com/fmilthaler/FinQuant/issues/141",
+   "link_text": "Issue #141",
+   "topics": [
+    "metrics",
+    "software"
+   ]
+  },
+  {
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0065",
+   "slug": "optionpricing-py-binary-d1",
+   "package": "OptionPricing (Python)",
+   "where": "Binary.BlackScholes",
+   "what": "The d1 term for digital options uses the ratio of spot to strike instead of its logarithm and leaves out maturity in the drift. A one-year cash-or-nothing call prices at 0.951 against 0.532. All 864 tested prices differ from numerical integration.",
+   "versions": "1.1",
+   "link": "https://github.com/jrinder42/OptionPricing/issues/2",
+   "link_text": "Issue #2",
+   "topics": [
+    "options",
+    "software"
+   ]
+  },
+  {
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0066",
+   "slug": "optionpricing-py-crr-up-factor",
+   "package": "OptionPricing (Python)",
+   "where": "European.CRR",
+   "what": "The Cox-Ross-Rubinstein tree uses the risk-free rate minus the dividend yield in place of volatility in the up move, so the tree does not converge to Black-Scholes. A one-year call prices at 5.28 against 10.43 on the correct tree.",
+   "versions": "1.1",
+   "link": "https://github.com/jrinder42/OptionPricing/issues/3",
+   "link_text": "Issue #3",
+   "topics": [
+    "options",
+    "software"
+   ]
+  },
+  {
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0067",
+   "slug": "optionpricing-py-montecarlo-dividend",
+   "package": "OptionPricing (Python)",
+   "where": "European.MonteCarlo",
+   "what": "The Monte Carlo pricer leaves the dividend yield out of the simulated drift, so a 6% yield leaves the price unchanged at 16.08 where the closed form gives 9.20.",
+   "versions": "1.1",
+   "link": "https://github.com/jrinder42/OptionPricing/issues/4",
+   "link_text": "Issue #4",
+   "topics": [
+    "options",
+    "software"
+   ]
+  },
+  {
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "id": "FE-S-0068",
+   "slug": "optiontools-dividend-d1-d2",
+   "package": "optiontools",
+   "where": "European, AssetOrNothing, CashOrNothing",
+   "what": "The classes leave the dividend yield out of d1 and d2 while still discounting the stock by it, so every price and Greek with a positive yield is off. A two-year call with a 6% yield prices at 8.33 against 9.20. With no yield it agrees.",
+   "versions": "0.1.5",
+   "link": "https://github.com/lf-gomez/optiontools/issues/1",
+   "link_text": "Issue #1",
+   "topics": [
+    "options",
+    "software"
+   ]
   }
  ]
 }
