@@ -1967,6 +1967,75 @@
    "what": "PP stops only when the cumulative balance is strictly positive, so a year in which the investment is recovered exactly is skipped. PP(4, -100, 40, 60, 0, 20) returns 4 and PP(2, -100, 40, 60) returns undefined, where the balance reaches exactly zero at the end of year 2.",
    "link": "https://github.com/ebradyjobory/finance.js/issues/60",
    "link_text": "Issue #60"
+  },
+  {
+   "id": "FE-S-0086",
+   "slug": "formulas-yearfrac-basis1-averaging",
+   "package": "formulas",
+   "where": "YEARFRAC basis 1",
+   "versions": "1.3.4",
+   "what": "Basis 1 divides by the average length of all calendar years touched, even for periods of one year or less. 15 Mar 2023 to 15 Mar 2024 returns 1.00137 where LibreOffice, Apache POI and FormulaJS return 1, and one day from 31 Dec 2004 returns 1/365.5 instead of 1/365. The Excel-derived expected values in Apache POI's test file disagree on the second case.",
+   "link": "https://github.com/vinci1it2000/formulas/issues/199",
+   "link_text": "Issue #199",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0087",
+   "slug": "pycel-yearfrac-basis1-leap-anniversary",
+   "package": "pycel",
+   "where": "YEARFRAC basis 1 (yearfrac_basis_1)",
+   "versions": "1.0b30",
+   "what": "A full leap-year anniversary (366 days) takes the averaging branch because the one-year test is 365 days or fewer. 15 Mar 2023 to 15 Mar 2024 returns 1.00137 where LibreOffice, Apache POI and FormulaJS return 1.",
+   "link": "https://github.com/dgorissen/pycel/issues/224",
+   "link_text": "Issue #224",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0088",
+   "slug": "xlcalculator-yearfrac-basis1-afb-split",
+   "package": "xlcalculator",
+   "where": "YEARFRAC basis 1",
+   "versions": "0.5.0",
+   "what": "Basis 1 is mapped to the AFB act_afb day count, which splits a one-year anniversary across calendar years. 15 Mar 2023 to 15 Mar 2024 returns 1.00219 (292/365 + 74/366) where LibreOffice, Apache POI and FormulaJS return 1.",
+   "link": "https://github.com/bradbase/xlcalculator/issues/89",
+   "link_text": "Issue #89",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
