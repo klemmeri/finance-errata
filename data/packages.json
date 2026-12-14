@@ -375,6 +375,16 @@
    "versions": "0.0.6",
    "last_checked": "2026-12-14",
    "passed": []
+  },
+  {
+   "id": "wallstreet",
+   "name": "wallstreet",
+   "lang": "Python",
+   "repo": "https://github.com/mcdallas/wallstreet",
+   "does": "Live stock and option quotes with Black-Scholes implied volatility and Greeks.",
+   "versions": "0.4.0",
+   "last_checked": "2026-12-14",
+   "passed": []
   }
  ]
 }

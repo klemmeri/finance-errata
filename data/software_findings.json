@@ -1414,6 +1414,29 @@
    "what": "The reported alpha equals one minus beta times the difference of cumulative returns, so it is zero whenever beta is one and nonzero when the regression intercept is zero. A portfolio earning exactly twice the benchmark shows alpha of -0.30 against a zero intercept. The documentation gives no estimator.",
    "link": "https://github.com/sprksh/finance-calculator/issues/3",
    "link_text": "Issue #3"
+  },
+  {
+   "id": "FE-S-0062",
+   "slug": "wallstreet-theta-sign",
+   "package": "wallstreet",
+   "lang": "Python",
+   "where": "BlackandScholes.theta",
+   "what": "The theta method returns the derivative of price with respect to time to maturity, so it is positive for a long option and opposite in sign to one-day price decay. In 72 test cases the sign was opposite to both a finite-difference reference and a one-day repricing; negating it matches to within 6e-12.",
+   "versions": "0.4.0",
+   "link": "https://github.com/mcdallas/wallstreet/issues/57",
+   "link_text": "Issue #57",
+   "topics": [
+    "options",
+    "software"
+   ],
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
