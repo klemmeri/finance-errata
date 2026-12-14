@@ -163,7 +163,7 @@
    "repo": "https://github.com/Anexen/pyxirr",
    "does": "Fast XIRR, IRR and private-equity performance functions (PME, PME+, mPME, direct alpha).",
    "versions": "0.10.8",
-   "last_checked": "2026-12-13",
+   "last_checked": "2026-12-14",
    "passed": []
   },
   {
@@ -243,7 +243,7 @@
    "repo": "https://github.com/formulajs/formulajs",
    "does": "JavaScript implementation of spreadsheet functions, including financial functions such as IRR, NPV and MIRR.",
    "versions": "4.6.1",
-   "last_checked": "2026-12-13",
+   "last_checked": "2026-12-14",
    "passed": []
   },
   {
@@ -463,6 +463,36 @@
    "repo": "https://github.com/apache/poi",
    "does": "Java library for reading and writing Microsoft Office files, with a spreadsheet formula evaluator.",
    "versions": "6.0.1",
+   "last_checked": "2026-12-14",
+   "passed": []
+  },
+  {
+   "id": "numpy-financial",
+   "name": "numpy-financial",
+   "lang": "Python",
+   "repo": "https://github.com/numpy/numpy-financial",
+   "does": "NumPy-based loan, annuity and cash-flow functions (rate, irr, pmt).",
+   "versions": "1.1.0",
+   "last_checked": "2026-12-14",
+   "passed": []
+  },
+  {
+   "id": "hyperformula",
+   "name": "HyperFormula",
+   "lang": "JavaScript",
+   "repo": "https://github.com/handsontable/hyperformula",
+   "does": "Spreadsheet formula engine used behind Handsontable grids.",
+   "versions": "3.1.0",
+   "last_checked": "2026-12-14",
+   "passed": []
+  },
+  {
+   "id": "financial-js",
+   "name": "financial",
+   "lang": "JavaScript",
+   "repo": "https://github.com/lmammino/financial",
+   "does": "npm port of numpy-financial: rate, irr, pmt and related functions.",
+   "versions": "0.2.4",
    "last_checked": "2026-12-14",
    "passed": []
   }

@@ -1760,6 +1760,144 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "lang": "Python",
+   "id": "FE-S-0077",
+   "slug": "numpy-financial-rate-annuity-due",
+   "package": "numpy-financial",
+   "where": "rate (when='begin')",
+   "versions": "1.1.0",
+   "what": "RATE with payments at the beginning of the period and no future value returns about -100% per period instead of the positive rate. 20 payments of 17,500 on a 100,000 advance should give +20.61% per period.",
+   "link": "https://github.com/numpy/numpy-financial/issues/178",
+   "link_text": "Issue #178",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "rating": "Medium–High",
+   "score": "4–5",
+   "topics": [
+    "metrics",
+    "software"
+   ]
+  },
+  {
+   "lang": "Python",
+   "id": "FE-S-0078",
+   "slug": "pyxirr-rate-annuity-due",
+   "package": "pyxirr",
+   "where": "rate (pmt_at_beginning)",
+   "versions": "0.10.8",
+   "what": "RATE with payments at the beginning of the period and no future value returns about -100% per period instead of the positive rate. 20 payments of 17,500 on a 100,000 advance should give +20.61% per period.",
+   "link": "https://github.com/Anexen/pyxirr/issues/87",
+   "link_text": "Issue #87",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "rating": "Medium–High",
+   "score": "4–5",
+   "topics": [
+    "metrics",
+    "software"
+   ]
+  },
+  {
+   "lang": "Python",
+   "id": "FE-S-0079",
+   "slug": "formulas-rate-annuity-due",
+   "package": "formulas",
+   "where": "RATE",
+   "versions": "1.3.4",
+   "what": "RATE with payments at the beginning of the period and no future value returns about -100% per period instead of the positive rate. 20 payments of 17,500 on a 100,000 advance should give +20.61% per period.",
+   "link": "https://github.com/vinci1it2000/formulas/issues/196",
+   "link_text": "Issue #196",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "rating": "Medium–High",
+   "score": "4–5",
+   "topics": [
+    "metrics",
+    "software"
+   ]
+  },
+  {
+   "lang": "JavaScript",
+   "id": "FE-S-0080",
+   "slug": "formulajs-rate-annuity-due",
+   "package": "formulajs",
+   "where": "RATE",
+   "versions": "4.6.1",
+   "what": "RATE with payments at the beginning of the period and no future value returns about -100% per period instead of the positive rate. 20 payments of 17,500 on a 100,000 advance should give +20.61% per period.",
+   "link": "https://github.com/formulajs/formulajs/issues/290",
+   "link_text": "Issue #290",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "rating": "Medium–High",
+   "score": "4–5",
+   "topics": [
+    "metrics",
+    "software"
+   ]
+  },
+  {
+   "lang": "JavaScript",
+   "id": "FE-S-0081",
+   "slug": "hyperformula-rate-annuity-due",
+   "package": "HyperFormula",
+   "where": "RATE",
+   "versions": "3.1.0",
+   "what": "RATE with payments at the beginning of the period and no future value returns about -100% per period instead of the positive rate. 20 payments of 17,500 on a 100,000 advance should give +20.61% per period.",
+   "link": "https://github.com/handsontable/hyperformula/issues/1963",
+   "link_text": "Issue #1963",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "rating": "Medium–High",
+   "score": "4–5",
+   "topics": [
+    "metrics",
+    "software"
+   ]
+  },
+  {
+   "lang": "JavaScript",
+   "id": "FE-S-0082",
+   "slug": "financial-js-rate-annuity-due",
+   "package": "financial",
+   "where": "rate (begin)",
+   "versions": "0.2.4",
+   "what": "RATE with payments at the beginning of the period and no future value returns about -100% per period instead of the positive rate. 20 payments of 17,500 on a 100,000 advance should give +20.61% per period.",
+   "link": "https://github.com/lmammino/financial/issues/30",
+   "link_text": "Issue #30",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": "",
+   "rating": "Medium–High",
+   "score": "4–5",
+   "topics": [
+    "metrics",
+    "software"
+   ]
   }
  ]
 }
