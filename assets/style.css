@@ -125,3 +125,27 @@ a.pill.sig,.pill.sig{font-size:14.5px;padding:3px 11px;border-color:var(--line)}
 .tablewrap{overflow-x:auto}
 .tablewrap table.data{min-width:640px}
 table.data td .pill{white-space:normal}
+
+/* 14 Dec 2026: software defects featured on the home page (Mark) */
+nav.site a.navsw{color:var(--accent);font-weight:600}
+.swfeature{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:16px 18px 12px;margin:4px 0 22px}
+.swf-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.swf-head h2{margin:0;font-size:22px}
+.swf-lede{margin:8px 0 4px;font-size:16px}
+.swf-stats{margin:12px 0 8px}
+a.stat{text-decoration:none;color:var(--fg)}a.stat:hover{border-color:var(--accent)}
+a.stat b{color:var(--accent)}
+.swfeature h3{font-size:17px;margin:14px 0 4px}
+.swlatest{list-style:none;margin:0;padding:0}
+.swlatest li{border-top:1px solid var(--line);padding:10px 0}
+.swl-top{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.swl-pkg{font-weight:700}.swl-pkg a{color:var(--fg)}
+.swl-fn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px}
+.swlatest li p{margin:4px 0 6px;font-size:15.5px}
+.swlatest .pill.status{font-size:13.5px;padding:2px 10px}
+.swf-note{display:block;margin:6px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.swtable td{vertical-align:top}
+.swtable .swwhat{font-size:14.5px;margin:4px 0;color:var(--fg)}
+.swtable td .meta{font-size:13px;display:block}
+.nowrap{white-space:nowrap}
+.regh{font-size:20px;margin:22px 0 4px}

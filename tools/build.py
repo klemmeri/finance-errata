@@ -338,7 +338,7 @@ def _swrow(f):
             f'<td><a href="{e(f["link"])}">{e(f["link_text"])}</a></td></tr>')
 n_sw = len(SW["findings"]); n_pk = len({f["package"] for f in SW["findings"]})
 sw_html = f"""<h2 id="software-findings">Software defects we found</h2>
-<p>{n_sw} defects in {n_pk} open-source packages, each confirmed by rerunning the code ourselves, rated Medium or High on our <a href="/about.html#significance">six-point scale</a>, and reported to the maintainers on GitHub with a runnable example. Each package has a page in the <a href="/software/">software directory</a>, with what we tested and what passed. A defect gets its own register entry once the maintainers reply or three weeks pass; the linked rows below already have one.</p>
+<p>{n_sw} defects in {n_pk} open-source packages, each confirmed by rerunning the code ourselves, rated Medium or High on our <a href="/about.html#significance">six-point scale</a>, and reported to the maintainers on GitHub with a runnable example. <a href="/software/defects.html">Search and filter all defects</a>. Each package has a page in the <a href="/software/">software directory</a>, with what we tested and what passed. A defect gets its own register entry once the maintainers reply or three weeks pass; the linked rows below already have one.</p>
 <div class="note"><p style="margin:0"><b>The maintainers have been told.</b> Every defect here was reported on the project&rsquo;s public GitHub page before it was listed. A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole. We make no claim here about any paper, report or result that may have used these functions. (Some test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p></div>
 <div class="tablewrap"><table class="data"><tr><th>Package</th><th>Function</th><th>Rating</th><th>Upstream</th><th>Status</th><th>Report</th></tr>
 {"".join(_swrow(f) for f in SW["findings"])}</table></div>
@@ -454,11 +454,94 @@ idx = f"""<h1>Software</h1>
 <div class="stat"><b>{n_sw}</b><span>defects reported on GitHub</span></div>
 <div class="stat"><b>{n_fixed_sw}</b><span>fixed by the maintainers</span></div>
 </div>
+<p class="disclose"><b>Looking for the defects themselves?</b> <a href="/software/defects.html">See all {n_sw} software defects</a>, newest first, with rating and fix status.</p>
 <p>Many retirement and portfolio studies compute their results with shared libraries, so an error in one function can travel. We test the functions a paper would print as a result (returns, volatility, Sharpe-type ratios, drawdowns, betas, optimizers and withdrawal simulators) against hand calculations on public data. Every defect is reported on the project&rsquo;s public GitHub page with a runnable example before it is listed here. Fix status is kept in three steps: proposed, merged into the code, and in a released version.</p>
 <p class="meta" style="display:block">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on any package, and most of these are volunteer projects that many people rely on. Missing a package you use? <a href="/report.html?kind=comment">Suggest it</a>. Directory last updated {e(PK['updated'])}.</p>
 {"".join(cards)}"""
 (ROOT / "software" / "index.html").write_text(page(f"Software — {NAME}", "Open-source finance packages Finance Errata has tested: versions, what passed, defects reported and fix status.", idx))
 print(len(PK["packages"]), "software package pages")
+
+# ---------------------------------------------------------------- software defects: full list page + home-page panel
+def _first_sentence(t):
+    s0 = re.split(r'(?<=[a-z0-9)%\]])\.\s+(?=[A-Z(])', t.strip())[0].rstrip()
+    return s0 if s0.endswith(".") else s0 + "."
+SW_SORTED = sorted(SW["findings"], key=lambda f: (f["reported"], f["id"]), reverse=True)
+n_high_sw = sum(1 for f in SW["findings"] if sw_rating(f)[0] == "High")
+n_ack_sw = sum(1 for f in SW["findings"] if f.get("maintainer_reply"))
+n_prop_sw = sum(1 for f in SW["findings"] if f.get("fix_stage") == "proposed")
+def _pkname(f):
+    pk = PKG.get(f["package"], {})
+    return f'<a href="/software/{e(pk["id"])}.html">{e(f["package"])}</a>' if pk else e(f["package"])
+def _fname(f):
+    return f'<a href="/entries/{e(f["slug"])}.html">{e(f["where"])}</a>' if f["_on_register"] else e(f["where"])
+def _latest(f):
+    st, label, stext = f["_status"]
+    cls, score = sw_rating(f)
+    return (f'<li><div class="swl-top"><span class="swl-pkg">{_pkname(f)}</span><span class="swl-fn">{_fname(f)}</span></div>'
+            f'<p>{e(_first_sentence(f["what"]))}</p>'
+            f'<div class="meta"><span class="pill status st-{st}">{e(label)}</span><span class="pill sig">{cls} ({e(str(score))}/6)</span>'
+            f'<span>{e(f["lang"])}</span><span>Reported {e(f["reported"])}</span><a href="{e(f["link"])}">{e(f["link_text"])} on GitHub</a></div></li>')
+SW_LATEST_N = 5
+sw_latest_html = f"""<section class="swfeature" aria-labelledby="swf-h">
+<div class="swf-head"><h2 id="swf-h">Software defects we found</h2><a class="btn" href="/software/defects.html">See all {n_sw} defects</a></div>
+<p class="swf-lede">Retirement and portfolio results are often computed with shared open-source libraries, so we test those too. Each defect below was confirmed by rerunning the code ourselves, rated Medium or High, and reported to the maintainers on the project&rsquo;s public GitHub page with a runnable example.</p>
+<div class="stats swf-stats">
+<a class="stat" href="/software/defects.html"><b>{n_sw}</b><span>defects reported</span></a>
+<a class="stat" href="/software/"><b>{len(PK['packages'])}</b><span>packages tested</span></a>
+<a class="stat" href="/software/defects.html?sig=High"><b>{n_high_sw}</b><span>rated High</span></a>
+<a class="stat" href="/software/defects.html?status=proposed"><b>{n_prop_sw}</b><span>with a fix proposed</span></a>
+<a class="stat" href="/software/defects.html?status=fixed"><b>{n_fixed_sw}</b><span>fixed in the code</span></a>
+</div>
+<h3>Latest filings</h3>
+<ul class="swlatest">{"".join(_latest(f) for f in SW_SORTED[:SW_LATEST_N])}</ul>
+<p class="meta swf-note">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package, and we make no claim about any paper or result that used it. <a href="/software/defects.html">All defects</a> · <a href="/software/">Software directory</a> · <a href="/about.html#software-scoring">How we test and score software</a></p>
+</section>"""
+
+def _deflrow(f):
+    st, label, stext = f["_status"]
+    cls, score = sw_rating(f)
+    pk = PKG.get(f["package"], {})
+    return (f'<tr data-pkg="{e(f["package"])}" data-sig="{cls}" data-status="{st}" data-fix="{e(f.get("fix_stage", "none"))}" data-q="{e((f["package"]+" "+f["where"]+" "+f["what"]+" "+f["id"]).lower())}">'
+            f'<td class="nowrap">{e(f["reported"])}</td><td>{_pkname(f)}<div class="meta">{e(f["lang"])}</div></td>'
+            f'<td><strong>{_fname(f)}</strong><div class="swwhat">{e(f["what"])}</div><div class="meta">{e(f["id"])} · Versions: {e(f["versions"])} · {e(_UPSHORT[f["upstream"]])}</div></td>'
+            f'<td>{cls}<div class="meta">{e(str(score))}/6</div></td>'
+            f'<td><span class="pill status st-{st}">{e(label)}</span><div class="meta">{e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}</div></td>'
+            f'<td><a href="{e(f["link"])}">{e(f["link_text"])}</a></td></tr>')
+pk_opts = "".join(f'<option>{e(n)}</option>' for n in sorted({f["package"] for f in SW["findings"]}, key=str.lower))
+defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
+<h1>Software defects</h1>
+<p class="lede">Every defect we have found in open-source finance software, newest first. Each was confirmed by rerunning the code ourselves, rated Medium or High on our <a href="/about.html#significance">six-point scale</a>, and reported to the maintainers on the project&rsquo;s public GitHub page with a runnable example before it was listed here.</p>
+<div class="counter">
+<div class="stat"><b>{n_sw}</b><span>defects reported</span></div>
+<div class="stat"><b>{len(PK['packages'])}</b><span>packages tested</span></div>
+<div class="stat"><b>{n_high_sw}</b><span>rated High</span></div>
+<div class="stat"><b>{n_prop_sw}</b><span>fix proposed</span></div>
+<div class="stat"><b>{n_fixed_sw}</b><span>fixed in the code</span></div>
+</div>
+<div class="note"><p style="margin:0"><b>The maintainers have been told.</b> A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole, and most of these are volunteer projects that many people rely on. We make no claim here about any paper, report or result that may have used these functions. A defect gets its own register entry, linked from the function name, once the maintainers reply or three weeks pass. (Some test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p></div>
+<div class="controls">
+  <input id="q" type="search" placeholder="Search defects" aria-label="Search defects">
+  <select id="pkg" aria-label="Package"><option value="">All packages</option>{pk_opts}</select>
+  <select id="sig" aria-label="Significance"><option value="">All significance</option><option>High</option><option>Medium</option></select>
+  <select id="status" aria-label="Status"><option value="">All statuses</option><option value="reported">Reported, open</option><option value="acknowledged">Acknowledged</option><option value="proposed">Fix proposed</option><option value="fixed">Fixed in the code</option></select>
+</div>
+<p class="meta" id="shown" style="display:block"></p>
+<div class="tablewrap"><table class="data swtable" id="swt"><thead><tr><th>Reported</th><th>Package</th><th>Function and what we found</th><th>Rating</th><th>Status</th><th>Report</th></tr></thead><tbody>
+{"".join(_deflrow(f) for f in SW_SORTED)}</tbody></table></div>
+<p class="meta" style="display:block">List last updated {e(SW["updated"])}. Found something wrong here? <a href="/report.html?kind=comment">Write to us</a>.</p>
+<p class="note"><b>Not investment advice.</b> This page says whether calculations in software packages are correct. It is not a recommendation about any strategy, product or security.</p>
+<!--SCRIPT-->
+<script>
+const P=new URLSearchParams(location.search);['pkg','sig','status','q'].forEach(k=>{{if(P.get(k))document.getElementById(k).value=P.get(k);}});
+function f(){{const q=document.getElementById('q').value.toLowerCase(),p=document.getElementById('pkg').value,g=document.getElementById('sig').value,s=document.getElementById('status').value;let n=0;
+document.querySelectorAll('#swt tbody tr').forEach(r=>{{const ok=(!p||r.dataset.pkg===p)&&(!g||r.dataset.sig===g)&&(!s||(s==='proposed'?r.dataset.fix==='proposed':r.dataset.status===s))&&(!q||r.dataset.q.includes(q));r.hidden=!ok;if(ok)n++;}});
+document.getElementById('shown').textContent=`Showing ${{n}} of {n_sw} defects.`;}}
+['q','pkg','sig','status'].forEach(id=>document.getElementById(id).addEventListener('input',f));f();
+</script>
+<!--/SCRIPT-->"""
+_dp = page(f"Software defects — {NAME}", f"All {n_sw} defects Finance Errata has found in open-source finance software and reported to the maintainers on GitHub, with rating and fix status.", defl)
+_m, _sc = _dp.split("<!--SCRIPT-->", 1); _sc, _rest = _sc.split("<!--/SCRIPT-->", 1)
+(ROOT / "software" / "defects.html").write_text((_m + _rest).replace("</body></html>", _sc.strip() + "\n</body></html>"))
 
 # ---------------------------------------------------------------- hand-written pages in pages/
 # Each file starts with:  <!-- title: Page title | desc: One-line description -->
@@ -476,7 +559,7 @@ for src in sorted((ROOT / "pages").rglob("*.html")):
     n_sw_entries = sum(1 for x in entries if x.get("type") == "software")
     body = (t[m.end():].replace("%SW_DEFECTS%", str(n_sw)).replace("%SW_PACKAGES%", str(len(PK["packages"])))
             .replace("%SW_FIXED%", str(n_fixed_sw)).replace("%SW_ENTRIES%", str(n_sw_entries)).replace("%PAPER_ENTRIES%", str(n_paper_entries))
-            .replace("%SW_PENDING%", str(n_sw - n_sw_entries)))
+            .replace("%SW_PENDING%", str(n_sw - n_sw_entries)).replace("%SW_LATEST%", sw_latest_html))
     if n_sw == n_sw_entries:
         body = re.sub(r"; 0 more software defects join it[^.]*\.", ".", body)
     body = body.replace("%SCREENED%", str(CK["screened"])).replace("%ENTRIES%", str(n_named)).replace("%TOPIC_OPTIONS%", tops_opts)
