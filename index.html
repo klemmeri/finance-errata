@@ -33,6 +33,8 @@
 <div class="disclose">The analyses behind these entries are carried out with an AI system (Claude, Anthropic) under the maintainer's direction. The maintainer checks the methods and results and is responsible for the content. The maintainer writes books on some of the strategies covered here; see <a href="/policies.html#conflicts">Conflicts of interest</a>.</div>
 <p class="note activity">Since December 2026 we have screened <b>5</b> papers (<a href="/checked.html">what we checked</a>) and tested <b>37</b> software packages, reporting <b>62</b> defects to their maintainers, <b>3</b> of them since fixed (<a href="/software/">software directory</a>). <b>3</b> entries are on the register; 59 more software defects join it when the maintainers reply or three weeks pass.</p>
 <p class="note" style="margin:12px 0 0"><b>Using a paper or package and have a question?</b> <a href="/doi.html">Open a paper's discussion page by DOI</a>, <a href="/search.html">search the register</a>, or <a href="/report.html">write to us</a>.</p>
+<h2 class="regh">On the register</h2>
+<p class="meta" style="display:block;margin:0">These counts are register entries only. A software defect joins the register when its maintainers reply or three weeks after we report it, so 59 of the 62 defects we have reported are not counted here yet; <a href="/software/defects.html">all 62 are listed on Software defects</a>.</p>
 <div class="stats" id="stats"></div>
 <div class="controls">
   <input id="q" type="search" placeholder="Search entries" aria-label="Search entries">
@@ -66,7 +68,7 @@ function render(){
     <p style="margin:6px 0 0"><strong>What we found:</strong> ${esc(e.summary)}</p>${e.dispute?`<p class="dispute"><strong>What the authors dispute:</strong> ${esc(e.dispute)}</p>`:''}</article>`).join(''):'<p class="meta">No entries match.</p>';
 }
 function stats(){const c=f=>all.filter(f).length;
-  const items=[[all.length,'entries'],[c(e=>e.type!=='software'),'papers'],[c(e=>e.type==='software'),'software'],[c(e=>e.status==='fixed'),'fixed or corrected'],[c(e=>e.status==='acknowledged'),'acknowledged'],[c(e=>e.status==='disputed'),'disputed'],[c(e=>e.significance==='High'),'High significance'],[c(e=>e.significance==='Medium'),'Medium']];
+  const items=[[all.length,'register entries'],[c(e=>e.type!=='software'),'paper entries'],[c(e=>e.type==='software'),'software entries'],[c(e=>e.status==='fixed'),'fixed or corrected'],[c(e=>e.status==='acknowledged'),'acknowledged'],[c(e=>e.status==='disputed'),'disputed'],[c(e=>e.significance==='High'),'High significance'],[c(e=>e.significance==='Medium'),'Medium']];
   document.getElementById('stats').innerHTML=all.length?items.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join(''):'';}
 fetch('/entries.json').then(r=>r.json()).then(d=>{all=d;stats();render();});
 const _h=new URLSearchParams(location.search).get('topic');if(_h)document.getElementById('topic').value=_h;
