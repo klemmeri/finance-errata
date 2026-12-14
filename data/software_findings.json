@@ -23,7 +23,10 @@
    ],
    "maintainer_reply": "",
    "fix_stage": "proposed",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "contributor",
+   "fix_author": "Bortlesboat",
+   "fix_url": "https://github.com/ranaroussi/quantstats/pull/601"
   },
   {
    "id": "FE-S-0002",
@@ -93,7 +96,10 @@
    ],
    "maintainer_reply": "",
    "fix_stage": "proposed",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "contributor",
+   "fix_author": "machines-6657",
+   "fix_url": "https://github.com/ranaroussi/quantstats/pull/569"
   },
   {
    "id": "FE-S-0005",
@@ -373,7 +379,10 @@
    ],
    "maintainer_reply": "2026-12-13",
    "fix_stage": "merged",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_author": "Tim Paine",
+   "fix_url": "https://github.com/pmorissette/ffn/pull/507"
   },
   {
    "id": "FE-S-0017",
@@ -396,7 +405,10 @@
    ],
    "maintainer_reply": "2026-12-13",
    "fix_stage": "merged",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_author": "Stefan Jansen",
+   "fix_url": "https://github.com/stefan-jansen/pyfolio-reloaded/pull/125"
   },
   {
    "id": "FE-S-0018",
@@ -419,7 +431,10 @@
    ],
    "maintainer_reply": "",
    "fix_stage": "merged",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_author": "Stefan Jansen",
+   "fix_url": "https://github.com/stefan-jansen/pyfolio-reloaded/pull/124"
   },
   {
    "id": "FE-S-0019",
@@ -442,7 +457,9 @@
    ],
    "maintainer_reply": "2026-12-14",
    "fix_stage": "merged",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_author": "Stefan Jansen"
   },
   {
    "id": "FE-S-0020",
@@ -603,7 +620,10 @@
    ],
    "maintainer_reply": "2026-12-13",
    "fix_stage": "merged",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_author": "Stefan Jansen",
+   "fix_url": "https://github.com/stefan-jansen/pyfolio-reloaded/pull/126"
   },
   {
    "id": "FE-S-0027",
@@ -695,7 +715,9 @@
    ],
    "maintainer_reply": "",
    "fix_stage": "proposed",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "us",
+   "fix_url": "https://github.com/mementum/backtrader/pull/532"
   },
   {
    "id": "FE-S-0031",
@@ -1045,7 +1067,10 @@
    "state": "Fixed by the maintainer in the code (commit 4fb1428); not yet confirmed in a release.",
    "maintainer_reply": "",
    "fix_stage": "merged",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_author": "Charles Coverdale",
+   "fix_url": "https://github.com/charlescoverdale/yieldcurves/commit/4fb1428"
   },
   {
    "id": "FE-S-0046",
@@ -1114,7 +1139,10 @@
    "state": "Fixed by the maintainers on 14 Dec 2026 (PR #9, merged; prepared as finoptions 0.1.6); we have not yet confirmed a PyPI release.",
    "maintainer_reply": "",
    "fix_stage": "merged",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_author": "Ben Cho",
+   "fix_url": "https://github.com/bbcho/finoptions-dev/pull/9"
   },
   {
    "id": "FE-S-0049",
@@ -1298,7 +1326,9 @@
    "state": "Open.",
    "maintainer_reply": "",
    "fix_stage": "proposed",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "us",
+   "fix_url": "https://github.com/mementum/backtrader/pull/533"
   },
   {
    "id": "FE-S-0057",
@@ -1367,7 +1397,9 @@
    "state": "Fixed by the maintainers (PR #101, merged); not yet confirmed in a CRAN release.",
    "maintainer_reply": "",
    "fix_stage": "merged",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_url": "https://github.com/spedygiorgio/lifecontingencies/pull/101"
   },
   {
    "lang": "Python",
@@ -1736,7 +1768,10 @@
    "state": "Fixed by the maintainers on 14 Dec 2026 (PR #1682, merged to trunk); not yet in a release that we have confirmed. The maintainers also tested the corrected values against Excel.",
    "maintainer_reply": "",
    "fix_stage": "merged",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_author": "PJ Fanning",
+   "fix_url": "https://github.com/apache/poi/pull/1682"
   },
   {
    "lang": "Python",
@@ -2012,7 +2047,9 @@
    ],
    "maintainer_reply": "2026-12-14",
    "fix_stage": "proposed",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "us",
+   "fix_url": "https://github.com/dgorissen/pycel/pull/226"
   },
   {
    "id": "FE-S-0088",
@@ -2081,7 +2118,9 @@
    ],
    "maintainer_reply": "2026-12-14",
    "fix_stage": "proposed",
-   "fix_release": ""
+   "fix_release": "",
+   "fix_by": "us",
+   "fix_url": "https://github.com/dgorissen/pycel/pull/227"
   },
   {
    "id": "FE-S-0091",

@@ -238,8 +238,30 @@ def sw_eligible_date(f):
 
 FIX_STAGE = {"none": "No fix yet", "proposed": "A fix has been proposed (not yet merged)",
              "merged": "Fix merged into the code, not yet in a release", "released": "Fix released"}
+FIX_BY = {"maintainer": "the maintainers", "us": "Finance Errata", "contributor": "an outside contributor"}
+FIX_BY_SHORT = {"maintainer": "Fix by the maintainers", "us": "Fix by Finance Errata", "contributor": "Fix by an outside contributor"}
+
+
+def fix_by_text(f, link=True):
+    """Who wrote the fix, as plain text or HTML. Empty when there is no fix."""
+    b = f.get("fix_by")
+    if f.get("fix_stage", "none") == "none" or b not in FIX_BY:
+        return ""
+    t = FIX_BY[b] if b != "us" else "Finance Errata (opened from our GitHub account)"
+    if f.get("fix_author") and b != "us":
+        t += f" ({f['fix_author']})"
+    t = "Written by " + t
+    if link and f.get("fix_url"):
+        t = f'{e(t)} · <a href="{e(f["fix_url"])}">See the fix</a>'
+    else:
+        t = e(t)
+    return t
+
+
 sw_entries = []
 for f in SW["findings"]:
+    if f.get("fix_stage", "none") != "none" and f.get("fix_by") not in FIX_BY:
+        raise SystemExit(f"{f['id']} has a fix but no valid fix_by (maintainer, us or contributor).")
     cls, score = sw_rating(f)
     st, label, stext = sw_status(f)
     f["_status"] = (st, label, stext)
@@ -271,7 +293,7 @@ for f in SW["findings"]:
 <tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
 <tr><th>Significance</th><td><strong>{cls}</strong> ({e(score)} of 6)<div class="meta" style="display:block;margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
 <tr><th>Status</th><td>{e(stext)}</td></tr>
-<tr><th>Fix</th><td>{e(FIX_STAGE.get(f.get('fix_stage', 'none'), ''))}{(' (' + e(f['fix_release']) + ')') if f.get('fix_release') else ''}</td></tr>
+<tr><th>Fix</th><td>{e(FIX_STAGE.get(f.get('fix_stage', 'none'), ''))}{(' (' + e(f['fix_release']) + ')') if f.get('fix_release') else ''}{('<div class="meta" style="display:block;margin-top:4px">' + fix_by_text(f) + '</div>') if fix_by_text(f) else ''}</td></tr>
 <tr><th>Upstream</th><td>{e(_UP[f['upstream']])}. {e(f['state'])}</td></tr>
 <tr><th>Versions affected</th><td>{e(f['versions'])}</td></tr>
 <tr><th>Where reported</th><td>GitHub, with a runnable example: <a href="{e(f['link'])}">{e(f['link_text'])}</a></td></tr>
@@ -415,7 +437,7 @@ def _pkdefect(f):
             f'<div class="meta"><span class="pill status st-{st}">{e(stext)}</span><span class="pill sig">Significance: {cls} ({e(str(score))}/6)</span>'
             f'<span>{e(f["id"])}</span><span>Reported {e(f["reported"])}</span><span>Versions: {e(f["versions"])}</span></div>'
             f'<p style="margin:6px 0 0">{e(f["what"])}</p>'
-            f'<p style="margin:6px 0 0"><a href="{e(f["link"])}">{e(f["link_text"])}</a> · {e(_UPSHORT[f["upstream"]])} · Fix: {e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}. Upstream: {e(f["state"])}</p>{when}</article>')
+            f'<p style="margin:6px 0 0"><a href="{e(f["link"])}">{e(f["link_text"])}</a> · {e(_UPSHORT[f["upstream"]])} · Fix: {e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}{(". " + fix_by_text(f)) if fix_by_text(f) else ""}. Upstream: {e(f["state"])}</p>{when}</article>')
 cards = []
 n_fixed_sw = sum(1 for f in SW["findings"] if f.get("fix_stage") in ("merged", "released"))
 for pk in PK["packages"]:
@@ -506,11 +528,11 @@ def _deflrow(f):
     st, label, stext = f["_status"]
     cls, score = sw_rating(f)
     pk = PKG.get(f["package"], {})
-    return (f'<tr data-pkg="{e(f["package"])}" data-sig="{cls}" data-status="{st}" data-fix="{e(f.get("fix_stage", "none"))}" data-q="{e((f["package"]+" "+f["where"]+" "+f["what"]+" "+f["id"]).lower())}">'
+    return (f'<tr data-pkg="{e(f["package"])}" data-sig="{cls}" data-status="{st}" data-fix="{e(f.get("fix_stage", "none"))}" data-by="{e(f.get("fix_by", ""))}" data-q="{e((f["package"]+" "+f["where"]+" "+f["what"]+" "+f["id"]).lower())}">'
             f'<td class="nowrap">{e(f["reported"])}</td><td>{_pkname(f)}<div class="meta">{e(f["lang"])}</div></td>'
             f'<td><strong>{_fname(f)}</strong><div class="swwhat">{e(f["what"])}</div><div class="meta">{e(f["id"])} · Versions: {e(f["versions"])} · {e(_UPSHORT[f["upstream"]])}</div></td>'
             f'<td>{cls}<div class="meta">{e(str(score))}/6</div></td>'
-            f'<td><span class="pill status st-{st}">{e(label)}</span><div class="meta">{e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}</div></td>'
+            f'<td><span class="pill status st-{st}">{e(label)}</span><div class="meta">{e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}</div>{('<div class="meta">' + fix_by_text(f) + '</div>') if fix_by_text(f) else ''}</td>'
             f'<td><a href="{e(f["link"])}">{e(f["link_text"])}</a></td></tr>')
 pk_opts = "".join(f'<option>{e(n)}</option>' for n in sorted({f["package"] for f in SW["findings"]}, key=str.lower))
 defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
@@ -529,6 +551,7 @@ defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">
   <select id="pkg" aria-label="Package"><option value="">All packages</option>{pk_opts}</select>
   <select id="sig" aria-label="Significance"><option value="">All significance</option><option>High</option><option>Medium</option></select>
   <select id="status" aria-label="Status"><option value="">All statuses</option><option value="reported">Reported, open</option><option value="acknowledged">Acknowledged</option><option value="proposed">Fix proposed</option><option value="fixed">Fixed in the code</option></select>
+  <select id="by" aria-label="Who wrote the fix"><option value="">Anyone wrote the fix</option><option value="maintainer">Fix by the maintainers</option><option value="us">Fix by Finance Errata</option><option value="contributor">Fix by an outside contributor</option></select>
 </div>
 <p class="meta" id="shown" style="display:block"></p>
 <div class="tablewrap"><table class="data swtable" id="swt"><thead><tr><th>Reported</th><th>Package</th><th>Function and what we found</th><th>Rating</th><th>Status</th><th>Report</th></tr></thead><tbody>
@@ -537,11 +560,11 @@ defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">
 <p class="note"><b>Not investment advice.</b> This page says whether calculations in software packages are correct. It is not a recommendation about any strategy, product or security.</p>
 <!--SCRIPT-->
 <script>
-const P=new URLSearchParams(location.search);['pkg','sig','status','q'].forEach(k=>{{if(P.get(k))document.getElementById(k).value=P.get(k);}});
-function f(){{const q=document.getElementById('q').value.toLowerCase(),p=document.getElementById('pkg').value,g=document.getElementById('sig').value,s=document.getElementById('status').value;let n=0;
-document.querySelectorAll('#swt tbody tr').forEach(r=>{{const ok=(!p||r.dataset.pkg===p)&&(!g||r.dataset.sig===g)&&(!s||(s==='proposed'?r.dataset.fix==='proposed':r.dataset.status===s))&&(!q||r.dataset.q.includes(q));r.hidden=!ok;if(ok)n++;}});
+const P=new URLSearchParams(location.search);['pkg','sig','status','by','q'].forEach(k=>{{if(P.get(k))document.getElementById(k).value=P.get(k);}});
+function f(){{const q=document.getElementById('q').value.toLowerCase(),p=document.getElementById('pkg').value,g=document.getElementById('sig').value,s=document.getElementById('status').value,by=document.getElementById('by').value;let n=0;
+document.querySelectorAll('#swt tbody tr').forEach(r=>{{const ok=(!p||r.dataset.pkg===p)&&(!g||r.dataset.sig===g)&&(!s||(s==='proposed'?r.dataset.fix==='proposed':r.dataset.status===s))&&(!by||r.dataset.by===by)&&(!q||r.dataset.q.includes(q));r.hidden=!ok;if(ok)n++;}});
 document.getElementById('shown').textContent=`Showing ${{n}} of {n_sw} defects.`;}}
-['q','pkg','sig','status'].forEach(id=>document.getElementById(id).addEventListener('input',f));f();
+['q','pkg','sig','status','by'].forEach(id=>document.getElementById(id).addEventListener('input',f));f();
 </script>
 <!--/SCRIPT-->"""
 _dp = page(f"Software defects — {NAME}", f"All {n_sw} defects Finance Errata has found in open-source finance software and reported to the maintainers on GitHub, with rating and fix status.", defl)
