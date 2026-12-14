@@ -182,3 +182,6 @@ table.swtable td{overflow-wrap:anywhere}
 .post figure{margin:18px 0}
 .post figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
 .post figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.swf-cu{display:block;margin:4px 0 14px}
+.cu{margin:28px 0 8px;padding-top:6px;border-top:1px solid var(--line)}
+.tablewrap table.data.cutable{max-width:420px;min-width:0;width:100%}

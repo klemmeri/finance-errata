@@ -1,0 +1,24 @@
+{
+ "_about": "Anonymous count of companies whose own public software lists a package with a defect on this register as a dependency (or, for one hosted platform, lists it as installed in its documented environment), at a version where the defect is confirmed. Company names and evidence are kept in a private ledger. Excludes dev/test-only and examples-only dependencies, tutorials, discontinued releases and individuals' projects. A listing is not evidence that the defective function is called or that any result is affected. Each company is counted once in 'companies' and once under each package it lists.",
+ "as_of": "2026-12-14",
+ "companies": 14,
+ "by_package": {
+  "empyrical-reloaded": 4,
+  "QuantStats": 3,
+  "arch": 2,
+  "PyPortfolioOpt": 2,
+  "Riskfolio-Lib": 2,
+  "pyfolio-reloaded": 2,
+  "alphalens-reloaded": 2,
+  "quantstats-lumi": 1,
+  "QuantLib": 1,
+  "Cvxportfolio": 1,
+  "ffn": 1,
+  "Formula.js": 1,
+  "pyxirr": 1,
+  "backtrader": 1,
+  "formulas": 1,
+  "vectorbt": 1,
+  "Mibian": 1
+ }
+}
