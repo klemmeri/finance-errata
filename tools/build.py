@@ -27,6 +27,11 @@ e = html.escape
 HEAD = open(ROOT / "tools/head.html").read()
 FOOT = open(ROOT / "tools/foot.html").read()
 GISCUS = open(ROOT / "tools/giscus.html").read()
+if 'data-repo-id="TODO"' in GISCUS:
+    # Discussions are not set up yet: show a plain note instead of a broken comment box.
+    import re as _re
+    GISCUS = _re.sub(r'<!-- GISCUS:.*?</script>', '', GISCUS, flags=_re.S)
+    GISCUS = _re.sub(r'<p class="meta"[^>]*>.*?</p>', '<p class="meta" style="display:block">Public comments are not open yet. Until they are, questions, comments and author replies are welcome through <a href="/report.html">Write to us</a>.</p>', GISCUS, count=1, flags=_re.S)
 
 
 def page(title, desc, body):
@@ -264,7 +269,7 @@ for f in SW["findings"]:
 <table class="facts">
 <tr><th>Entry</th><td>{e(f['id'])}</td></tr>
 <tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
-<tr><th>Significance</th><td><strong>{cls}</strong> ({e(score)} of 6)<div class="meta" style="margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
+<tr><th>Significance</th><td><strong>{cls}</strong> ({e(score)} of 6)<div class="meta" style="display:block;margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
 <tr><th>Status</th><td>{e(stext)}</td></tr>
 <tr><th>Fix</th><td>{e(FIX_STAGE.get(f.get('fix_stage', 'none'), ''))}{(' (' + e(f['fix_release']) + ')') if f.get('fix_release') else ''}</td></tr>
 <tr><th>Upstream</th><td>{e(_UP[f['upstream']])}. {e(f['state'])}</td></tr>

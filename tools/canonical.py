@@ -16,7 +16,7 @@ TAG_RE = re.compile(r'[ \t]*<link rel="canonical"[^>]*>\n?')
 n = 0
 for p in sorted(ROOT.rglob("*.html")):
     rel = p.relative_to(ROOT)
-    if rel.parts[0] in SKIP_DIRS or rel.name.startswith("google"):
+    if rel.parts[0] in SKIP_DIRS or rel.name.startswith("google") or rel.name == "404.html":
         continue
     text = p.read_text(encoding="utf-8")
     if "<head" not in text:

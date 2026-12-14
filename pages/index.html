@@ -1,6 +1,6 @@
 <!-- title: Finance Errata | desc: An independent register of tested errors in published research on retirement income and investing, and in the open-source software used to compute it, with reproducible evidence and the response of the authors or maintainers. -->
 <h1>The register</h1>
-<p class="lede">Each entry describes an error we found and tested in a published paper on retirement income or investing, or in the open-source software used to compute such results, with the evidence to reproduce it and the response of the authors or maintainers. Nothing appears here until they have replied or three weeks have passed.</p>
+<p class="lede">Each entry describes an error we found and tested in a published paper on retirement income or investing, or in the open-source software used to compute such results, with the evidence to reproduce it and the response of the authors or maintainers. Nothing appears here until they have replied or three weeks have passed. <a href="#register">Go to the register entries</a>.</p>
 %SW_LATEST%
 <div class="howpick"><h2>How we choose what to check</h2>
 <p>We don't pick papers by author or by conclusion. We work down a fixed list of the most-cited retirement and income papers, from journals such as the <em>Financial Analysts Journal</em>, the <em>Journal of Financial Planning</em> and the <em>Journal of Retirement</em>, plus widely cited SSRN working papers. The list is ranked with the open OpenAlex index and frozen before any paper is read.</p>
@@ -9,7 +9,7 @@
 <div class="disclose">The analyses behind these entries are carried out with an AI system (Claude, Anthropic) under the maintainer's direction. The maintainer checks the methods and results and is responsible for the content. The maintainer writes books on some of the strategies covered here; see <a href="/policies.html#conflicts">Conflicts of interest</a>.</div>
 <p class="note activity">Since December 2026 we have screened <b>%SCREENED%</b> papers (<a href="/checked.html">what we checked</a>) and tested <b>%SW_PACKAGES%</b> software packages, reporting <b>%SW_DEFECTS%</b> defects to their maintainers, <b>%SW_FIXED%</b> of them since fixed (<a href="/software/">software directory</a>). <b>%ENTRIES%</b> entries are on the register; %SW_PENDING% more software defects join it when the maintainers reply or three weeks pass.</p>
 <p class="note" style="margin:12px 0 0"><b>Using a paper or package and have a question?</b> <a href="/doi.html">Open a paper's discussion page by DOI</a>, <a href="/search.html">search the register</a>, or <a href="/report.html">write to us</a>.</p>
-<h2 class="regh">On the register</h2>
+<h2 class="regh" id="register">On the register</h2>
 <p class="meta" style="display:block;margin:0">These counts are register entries only. A software defect joins the register when its maintainers reply or three weeks after we report it, so %SW_PENDING% of the %SW_DEFECTS% defects we have reported are not counted here yet; <a href="/software/defects.html">all %SW_DEFECTS% are listed on Software defects</a>.</p>
 <div class="stats" id="stats"></div>
 <div class="controls">
@@ -43,7 +43,7 @@ function render(){
 function stats(){const c=f=>all.filter(f).length;
   const items=[[all.length,'register entries'],[c(e=>e.type!=='software'),'paper entries'],[c(e=>e.type==='software'),'software entries'],[c(e=>e.status==='fixed'),'fixed or corrected'],[c(e=>e.status==='acknowledged'),'acknowledged'],[c(e=>e.status==='disputed'),'disputed'],[c(e=>e.significance==='High'),'High significance'],[c(e=>e.significance==='Medium'),'Medium']];
   document.getElementById('stats').innerHTML=all.length?items.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join(''):'';}
-fetch('/entries.json').then(r=>r.json()).then(d=>{all=d;stats();render();});
+fetch('/entries.json').then(r=>r.json()).then(d=>{all=d;stats();render();if(location.hash==='#register')document.getElementById('register').scrollIntoView();});
 const _h=new URLSearchParams(location.search).get('topic');if(_h)document.getElementById('topic').value=_h;
 ['q','type','status','sig','sort','topic'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 </script>
