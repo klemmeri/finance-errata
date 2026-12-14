@@ -2105,6 +2105,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0092",
+   "slug": "formulajs-irr-no-real-root",
+   "package": "formulajs",
+   "where": "IRR",
+   "versions": "4.6.1",
+   "what": "When the cash flows have no real rate at which NPV is zero, IRR returns a finite rate instead of an error. For -100, 200, -110 it returns 10%, and NPV at that rate is -9.09. The code returns its last iterate when it cannot find a sign change. Excel returns #NUM! for such input (documented, Excel not run).",
+   "link": "https://github.com/formulajs/formulajs/issues/291",
+   "link_text": "Issue #291",
+   "lang": "JavaScript",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-14",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
