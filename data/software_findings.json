@@ -2005,13 +2005,13 @@
    "score": "4",
    "upstream": "new",
    "reported": "2026-12-14",
-   "state": "Open.",
+   "state": "Open. The maintainer asked for a pull request; we opened pull request #226 with a fix and tests.",
    "topics": [
     "metrics",
     "software"
    ],
-   "maintainer_reply": "",
-   "fix_stage": "none",
+   "maintainer_reply": "2026-12-14",
+   "fix_stage": "proposed",
    "fix_release": ""
   },
   {
@@ -2074,13 +2074,13 @@
    "score": "4",
    "upstream": "new",
    "reported": "2026-12-14",
-   "state": "Open.",
+   "state": "Open. The maintainer asked for a pull request; we opened pull request #227 with a fix and tests.",
    "topics": [
     "metrics",
     "software"
    ],
-   "maintainer_reply": "",
-   "fix_stage": "none",
+   "maintainer_reply": "2026-12-14",
+   "fix_stage": "proposed",
    "fix_release": ""
   },
   {

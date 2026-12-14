@@ -114,5 +114,63 @@
   ],
   "package": "pyfolio-reloaded",
   "package_id": "pyfolio-reloaded"
+ },
+ {
+  "id": "pycel-yearfrac-basis1-leap-anniversary",
+  "fe_id": "FE-S-0087",
+  "title": "pycel: YEARFRAC basis 1 (yearfrac_basis_1)",
+  "target": "pycel",
+  "type": "software",
+  "paper_type": "Software",
+  "data_used": "",
+  "conflict": false,
+  "status": "acknowledged",
+  "status_label": "Acknowledged",
+  "status_text": "Acknowledged by the maintainers",
+  "significance": "Medium",
+  "reported": "2026-12-14",
+  "updated": "2026-12-14",
+  "summary": "A full leap-year anniversary (366 days) takes the averaging branch because the one-year test is 365 days or fewer. 15 Mar 2023 to 15 Mar 2024 returns 1.00137 where LibreOffice, Apache POI and FormulaJS return 1.",
+  "verdict": "Software defect, confirmed by rerunning the code",
+  "about": "Compiles Excel workbooks and formulas to Python.",
+  "dispute": "",
+  "fixed": "",
+  "target_doi": "",
+  "dois": [],
+  "topics": [
+   "metrics",
+   "software"
+  ],
+  "package": "pycel",
+  "package_id": "pycel"
+ },
+ {
+  "id": "pycel-npv-text-in-range",
+  "fe_id": "FE-S-0090",
+  "title": "pycel: NPV",
+  "target": "pycel",
+  "type": "software",
+  "paper_type": "Software",
+  "data_used": "",
+  "conflict": false,
+  "status": "acknowledged",
+  "status_label": "Acknowledged",
+  "status_text": "Acknowledged by the maintainers",
+  "significance": "Medium",
+  "reported": "2026-12-14",
+  "updated": "2026-12-14",
+  "summary": "A text cell in a referenced range is converted to a number and counted as a period, where Excel ignores text in ranges. With -100, the text \"0\" and 115 and a 10% rate, NPV returns -4.51 instead of +4.13, so the sign reverses.",
+  "verdict": "Software defect, confirmed by rerunning the code",
+  "about": "Compiles Excel workbooks and formulas to Python.",
+  "dispute": "",
+  "fixed": "",
+  "target_doi": "",
+  "dois": [],
+  "topics": [
+   "metrics",
+   "software"
+  ],
+  "package": "pycel",
+  "package_id": "pycel"
  }
 ]
