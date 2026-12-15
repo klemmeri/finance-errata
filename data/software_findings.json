@@ -2526,6 +2526,81 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0100",
+   "slug": "finrl-stoploss-rejected-order-basis",
+   "where": "StockTradingEnvStopLoss, patient=True, purchase rejected for lack of cash",
+   "what": "A purchase cancelled for lack of cash still updates the average buy price, so the stop level moves and a later stop-loss sale can fire on a position that did not lose.",
+   "link": "https://github.com/AI4Finance-Foundation/FinRL/issues/1508",
+   "link_text": "FinRL #1508",
+   "headline": "A cancelled purchase still moves the stop-loss level",
+   "plain": "A purchase that is turned down for lack of cash still changes the price the stop-loss is measured from. In our test the stop rose from $90 to $112.50 and the environment sold a holding that had gained.",
+   "package": "FinRL",
+   "versions": "0.3.7 (revision 18ac1ee)",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0101",
+   "slug": "finrl-terminal-return-previous-day",
+   "where": "StockTradingEnvStopLoss and StockTradingEnvCashpenalty, final step",
+   "what": "The final reported wealth and gain use the previous day's valuation, so the reported return ignores the last price and can have the wrong sign (+2% reported against -3% actual).",
+   "link": "https://github.com/AI4Finance-Foundation/FinRL/issues/1509",
+   "link_text": "FinRL #1509",
+   "headline": "The final reported return ignores the last day's price",
+   "plain": "The end-of-run return is taken from the day before the last one. In our test an account that ended 3% down was reported as 2% up, and changing the last price did not change the report.",
+   "package": "FinRL",
+   "versions": "0.3.7 (revision 18ac1ee)",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0102",
+   "slug": "finrl-stoploss-cash-gate",
+   "where": "StockTradingEnvStopLoss, stop-loss condition",
+   "what": "The stop-loss only runs while cash is at least 90% of the starting capital, a condition the documentation does not mention, so a mostly invested account never stops out.",
+   "link": "https://github.com/AI4Finance-Foundation/FinRL/issues/1510",
+   "link_text": "FinRL #1510",
+   "headline": "The documented stop-loss is switched off when little cash is left",
+   "plain": "The stop-loss only works while the account still holds most of its starting cash, which the documentation does not say. In our test 50 shares kept falling past the stop and were not sold.",
+   "package": "FinRL",
+   "versions": "0.3.7 (revision 18ac1ee)",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
