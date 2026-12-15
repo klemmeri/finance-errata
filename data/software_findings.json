@@ -2627,6 +2627,56 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0104",
+   "slug": "pp-recovery-time-stale-low",
+   "where": "Risk.Drawdown, longest recovery time",
+   "what": "When the last data point is a new low, the longest recovery time is still measured from the previous low, so the maximum drawdown tooltip can show a recovery that has not started.",
+   "link": "https://github.com/portfolio-performance/portfolio/issues/6499",
+   "link_text": "Portfolio Performance #6499",
+   "headline": "The recovery time tooltip can count days from an old low",
+   "plain": "When the latest price is a new low, the program still measures recovery from an older low. In our test the tooltip showed 102 days where 0 was expected.",
+   "package": "Portfolio Performance",
+   "versions": "0.91.0",
+   "lang": "Java",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0105",
+   "slug": "pp-drawdown-first-day-loss",
+   "where": "PerformanceIndex.getDrawdown, first funded day",
+   "what": "Maximum drawdown starts after the first funded day, so a loss on that day is left out: the portfolio is down 5% but its maximum drawdown shows 0%.",
+   "link": "https://github.com/portfolio-performance/portfolio/issues/6500",
+   "link_text": "Portfolio Performance #6500",
+   "headline": "A portfolio that is down 5% can show a 0% maximum drawdown",
+   "plain": "If you buy a fund with an upfront sales charge on the first day of the report, the loss from that charge is not counted in the maximum drawdown. Buying one day later gives 5%.",
+   "package": "Portfolio Performance",
+   "versions": "0.91.0",
+   "lang": "Java",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }

@@ -525,6 +525,16 @@
    "versions": "0.3.7",
    "last_checked": "2026-12-15",
    "passed": []
+  },
+  {
+   "id": "portfolio-performance",
+   "name": "Portfolio Performance",
+   "lang": "Java",
+   "repo": "https://github.com/portfolio-performance/portfolio",
+   "does": "Open-source desktop program that tracks investment portfolios and reports returns, drawdown and risk for private investors.",
+   "versions": "0.91.0",
+   "last_checked": "2026-12-15",
+   "passed": []
   }
  ]
 }
