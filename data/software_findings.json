@@ -2601,6 +2601,31 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0103",
+   "slug": "finrl-portfolio-ignores-costs",
+   "where": "StockPortfolioEnv, transaction_cost_pct",
+   "what": "StockPortfolioEnv accepts a transaction cost percentage but never applies it, so returns and portfolio value are the same for any commission rate.",
+   "link": "https://github.com/AI4Finance-Foundation/FinRL/issues/1511",
+   "link_text": "FinRL #1511",
+   "headline": "The portfolio simulator ignores the trading cost you set",
+   "plain": "The portfolio environment takes a commission setting but never charges it. In our test rates of 0%, 0.1% and 0.3% all ended at the same value, so the results look better than trading would be.",
+   "package": "FinRL",
+   "versions": "0.3.7 (revision 18ac1ee)",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
