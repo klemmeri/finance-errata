@@ -203,6 +203,41 @@ for _n in CU["by_package"]:
         raise SystemExit(f"commercial_use.json names {_n}, which has no defect in software_findings.json")
 if max(CU["by_package"].values(), default=0) > CU["companies"]:
     raise SystemExit("commercial_use.json: a package count exceeds the company total")
+# anonymous pending-paper list (data/pending_papers.json): category, significance and dates only, nothing identifying
+PP = json.load(open(ROOT / "data/pending_papers.json"))
+_PP_CATS = {"study design", "data", "statistics", "math", "assumptions"}
+_PP_FIELDS = {"category", "significance", "contacted", "details_on"}
+_pp_today = _date.today()
+PENDING = []
+for _r in PP["pending"]:
+    if set(_r) != _PP_FIELDS:
+        raise SystemExit(f"pending_papers.json: a row must have exactly {sorted(_PP_FIELDS)}, got {sorted(_r)}")
+    if _r["category"] not in _PP_CATS or _r["significance"] not in ("Medium", "High"):
+        raise SystemExit(f"pending_papers.json: bad category or significance in {_r}")
+    _c, _d = _date.fromisoformat(_r["contacted"]), _date.fromisoformat(_r["details_on"])
+    if (_d - _c).days != 21:
+        raise SystemExit(f"pending_papers.json: details_on must be contacted + 21 days in {_r}")
+    if _d <= _pp_today:
+        print(f"WARNING: pending paper contacted {_r['contacted']} is due ({_r['details_on']}): publish its register entry and remove it from pending_papers.json")
+    else:
+        PENDING.append(_r)
+PENDING.sort(key=lambda r: r["contacted"])
+def _fmt_date(iso):
+    d = _date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%B %Y')}"
+def _pprow(r):
+    return (f'<tr><td>{e(r["category"].capitalize())}</td><td>{e(r["significance"])}</td>'
+            f'<td>{e(_fmt_date(r["contacted"]))}</td><td>{e(_fmt_date(r["details_on"]))}</td></tr>')
+if PENDING:
+    pending_html = f"""<h2 id="pending">Pending author reply</h2>
+<p>These are findings in published papers that we have tested and rated Medium or High, and sent privately to the authors. We show only the kind of error and the dates, with nothing that identifies the paper, so the authors can respond first. They are <b>suspected</b> errors until the authors have had their say: they may reply that we are wrong, and if so we publish their reply. Each one moves to the register, with the paper named, when the authors reply or on the date shown, whichever comes first.</p>
+<div class="tablewrap"><table class="data"><tr><th>Kind of error</th><th>Significance</th><th>Authors contacted</th><th>Details published by</th></tr>
+{"".join(_pprow(r) for r in PENDING)}</table></div>
+<p class="meta" style="display:block">Rated on our <a href="/about.html#significance">six-point scale</a>. Authors: if you were contacted and want your paper&rsquo;s entry handled differently, <a href="/report.html">write to us</a>.</p>"""
+else:
+    pending_html = ""
+n_pending = len(PENDING)
+pending_tile_html = (f'<a class="stat" href="/checked.html#pending"><b>{n_pending}</b><span>paper finding{"s" if n_pending != 1 else ""} awaiting author reply</span></a>' if n_pending else "")
 CU_CAVEAT = ("We have not checked how they use it, so this is not a claim that they are affected.")
 TODAY = _date.today()
 WAIT_DAYS = 21
@@ -383,7 +418,7 @@ body = f"""<h1>What we checked</h1>
 <p class="lede">A running count of the papers we have screened{since}, and the software we have tested. Papers with a tested finding rated Medium or High are named only on the <a href="/">register</a>, after the authors have replied or three weeks have passed. Papers where our checks found no substantive error are listed below, followed by the <a href="#software-findings">software defects we have found and reported</a>.</p>
 <div class="counter">
 <div class="stat"><b>{CK['screened']}</b><span>papers screened</span></div>
-<div class="stat"><b>{CK['with_authors']}</b><span>findings with the authors, inside the three-week window</span></div>
+<div class="stat"><b>{n_pending}</b><span>findings with the authors, inside the three-week window</span></div>
 <div class="stat"><b>{n_named}</b><span>entries on the register</span></div>
 <div class="stat"><b>{n_sw}</b><span>software defects reported</span></div>
 <div class="stat"><b>{n_pk}</b><span>software packages checked</span></div>
@@ -393,6 +428,7 @@ body = f"""<h1>What we checked</h1>
 <p>We work down a fixed, ranked list of retirement and income papers, built from the open OpenAlex index before any paper is read (see <a href="/about.html#screen">How the screen works</a>). A paper counts as screened once we have read it in full and either found nothing to test, tested a concern and dropped it, or taken a finding forward.</p>
 <p>Most papers pass. When nothing we test in a paper scores Medium (3 of 6) or higher, we list it below as &ldquo;No substantive error found&rdquo; and don&rsquo;t contact its authors. That means only that the things we tested held up. It is not an endorsement of the paper or its conclusions, and it doesn&rsquo;t rule out errors we didn&rsquo;t test for. A paper with a Medium or High finding is named only through its register entry; if we don&rsquo;t take such a finding forward, the paper is counted here but not named.</p>
 <p>The numbers are small at first, so the share of papers with findings says little until the count grows. The list is weighted toward widely cited work, which is where an error matters most; it is not a random sample of the literature.</p>
+{pending_html}
 <h2 id="cleared">No substantive error found</h2>
 {cleared_html}
 <h2 id="software">Software we checked</h2>
@@ -608,7 +644,7 @@ for src in sorted((ROOT / "pages").rglob("*.html")):
     n_sw_entries = sum(1 for x in entries if x.get("type") == "software")
     body = (t[m.end():].replace("%SW_DEFECTS%", str(n_sw)).replace("%SW_PACKAGES%", str(len(PK["packages"])))
             .replace("%SW_FIXED%", str(n_fixed_sw)).replace("%SW_ENTRIES%", str(n_sw_entries)).replace("%PAPER_ENTRIES%", str(n_paper_entries))
-            .replace("%SW_PENDING%", str(n_sw - n_sw_entries)).replace("%SW_LATEST%", sw_latest_html))
+            .replace("%SW_PENDING%", str(n_sw - n_sw_entries)).replace("%SW_LATEST%", sw_latest_html).replace("%PENDING_TILE%", f'<div class="stats">{pending_tile_html}</div>' if pending_tile_html else ""))
     if n_sw == n_sw_entries:
         body = re.sub(r"; 0 more software defects join it[^.]*\.", ".", body)
     body = body.replace("%SCREENED%", str(CK["screened"])).replace("%ENTRIES%", str(n_named)).replace("%TOPIC_OPTIONS%", tops_opts)
