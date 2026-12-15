@@ -2259,6 +2259,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0097",
+   "slug": "lean-futures-option-vertical-margin",
+   "package": "QuantConnect LEAN",
+   "where": "OptionStrategyPositionGroupBuyingPowerModel vertical spread margin for futures options",
+   "versions": "2.5.18257 (commit 530072e); same code on master",
+   "what": "The strike width is multiplied by ContractUnitOfTrade (1 for futures options), so the futures point value never enters: a 10-point ES credit spread shows $10 of margin instead of $500.",
+   "link": "https://github.com/QuantConnect/Lean/issues/10347",
+   "link_text": "Lean #10347",
+   "lang": "C#",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
