@@ -195,3 +195,7 @@ table.swtable td .meta{white-space:normal}
 table.data .pill.status{border-radius:4px;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 8px}
 .swlatest .pill.status{border-radius:4px;white-space:nowrap}
 table.swtable .pill{white-space:nowrap}
+
+/* code samples on guide pages */
+.post pre{background:#f5f5f2;border:1px solid #ddd;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em;line-height:1.45;max-width:100%}
+.post pre code{font-family:ui-monospace,Menlo,Consolas,monospace}
