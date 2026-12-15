@@ -637,7 +637,8 @@ def _start_item(x):
             f'<div class="meta"><span class="pill status st-{st}" title="{e(sw_status_help(f))}">{e(stext)}</span>'
             f'<span class="pill sig" title="{e(SIG_HELP[cls])}">{cls} significance</span><span>Reported {e(f["reported"])}</span>'
             f'<a href="{e(f["link"])}">{e(f["link_text"])} on GitHub</a></div></li>')
-start_here_html = f"""<section class="starthere" aria-labelledby="sh-h">
+start_here_html = f"""<p class="note"><a href="/known-problems.html">How we handle the known problems with AI checking</a>: false positives, maintainers&rsquo; time, black-box judgments and bias.</p>
+<section class="starthere" aria-labelledby="sh-h">
 <h2 id="sh-h">Start here: three errors you can check in a minute</h2>
 <p class="sh-lede">We have reported {n_sw} defects in open-source finance software. These three are among the easiest to see. Each is a public GitHub issue that includes a script to reproduce it, and below each one is a short check you can run or a line of code you can read. We don&rsquo;t know which products, studies or people use these functions, or whether any real-world result was affected.</p>
 <ol class="shlist">{"".join(_start_item(x) for x in SH["examples"])}</ol>
