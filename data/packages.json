@@ -515,6 +515,16 @@
    "versions": "2.5.18257",
    "last_checked": "2026-12-15",
    "passed": []
+  },
+  {
+   "id": "finrl",
+   "name": "FinRL",
+   "lang": "Python",
+   "repo": "https://github.com/AI4Finance-Foundation/FinRL",
+   "does": "Deep reinforcement learning framework for trading, including a portfolio optimization environment.",
+   "versions": "0.3.7",
+   "last_checked": "2026-12-15",
+   "passed": []
   }
  ]
 }

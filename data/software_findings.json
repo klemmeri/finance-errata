@@ -2476,6 +2476,56 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0098",
+   "slug": "finrl-wvm-fee-whole-trade",
+   "where": "PortfolioOptimizationEnv.step, comission_fee_model=\"wvm\"",
+   "headline": "Trading fee charged as the whole trade amount",
+   "plain": "In this trading simulator's \"wvm\" fee setting, the fee taken is the full dollar amount traded instead of a small percentage of it. Moving 25% of a $10,000 portfolio into a stock leaves $7,500 instead of $9,997.50 at a 0.1% fee, and the same happens with the fee set to zero.",
+   "what": "The fee is the whole traded dollar amount, not the amount times the commission rate: a 25% purchase with a 0.1% fee leaves $7,500 instead of $9,997.50, and a zero fee still leaves $7,500.",
+   "link": "https://github.com/AI4Finance-Foundation/FinRL/issues/1506",
+   "link_text": "FinRL #1506",
+   "package": "FinRL",
+   "versions": "0.3.7 (revision 18ac1ee)",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
+  },
+  {
+   "id": "FE-S-0099",
+   "slug": "finrl-trf-entry-exit-cost",
+   "where": "PortfolioOptimizationEnv.step, comission_fee_model=\"trf\" (default)",
+   "headline": "Default trading-fee setting charges nothing for buying from cash",
+   "plain": "In this trading simulator's default fee setting, the fee formula uses the wrong cash figure. Buying shares with cash costs nothing whatever fee is set, and selling everything gives a different loss from the one the set fee implies (99.79989% instead of 99.9% in our test).",
+   "what": "The remainder factor uses the target cash weight in the numerator, so buying from cash is free and a full exit loses 99.79989% instead of 99.9%.",
+   "link": "https://github.com/AI4Finance-Foundation/FinRL/issues/1507",
+   "link_text": "FinRL #1507",
+   "package": "FinRL",
+   "versions": "0.3.7 (revision 18ac1ee)",
+   "lang": "Python",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }
