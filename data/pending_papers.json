@@ -1,0 +1,12 @@
+{
+ "_about": "Anonymous 'Pending author reply' list for checked.html and the home page (tools/build.py). One row per paper finding rated Medium or High whose authors have been contacted and are still inside the three-week window. ONLY these fields are allowed: category, significance, contacted, details_on. Never add a title, author, journal, year, method, dataset, figure or number: anything that could identify the paper defeats the contact-first rule. The private mapping from each row to the paper stays in claude/checks/ (not in this repo). details_on must be contacted + 21 days. When the authors reply, or details_on passes, remove the row here and add the full entry to data/register_rows.json (the build warns when a row is due). category is one of: study design, data, statistics, math, assumptions. significance is Medium or High.",
+ "updated": "2026-12-14",
+ "pending": [
+  {
+   "category": "study design",
+   "significance": "Medium",
+   "contacted": "2026-12-14",
+   "details_on": "2027-01-04"
+  }
+ ]
+}
