@@ -57,7 +57,7 @@ def status(r):
         return "acknowledged", o
     if o == "Disputed":
         return "disputed", "Disputed"
-    return "reported", "Reported (open)"
+    return "reported", "Open"
 
 
 def status_text(label):
@@ -261,12 +261,12 @@ def sw_status(f):
     stg = f.get("fix_stage", "none")
     if stg == "released":
         rel = f.get("fix_release") or "a release"
-        return "fixed", "Fixed – released", f"Fixed by the maintainers and released ({rel})"
+        return "fixed", "Fixed", f"Fixed by the maintainers and released ({rel})"
     if stg == "merged":
-        return "fixed", "Fixed – not yet released", "Fixed by the maintainers, not yet in a release"
+        return "fixed", "Fixed, unreleased", "Fixed by the maintainers, not yet in a release"
     if f.get("maintainer_reply"):
         return "acknowledged", "Acknowledged", "Acknowledged by the maintainers"
-    return "reported", "Reported (open)", "Reported to the maintainers, still open"
+    return "reported", "Open", "Reported to the maintainers, still open"
 
 
 def sw_on_register(f):
@@ -405,7 +405,7 @@ def _swrow(f):
     name = f'<a href="/software/{e(pk["id"])}.html">{e(f["package"])}</a>' if pk else e(f["package"])
     what = (f'<a href="/entries/{e(f["slug"])}.html">{e(f["where"])}</a>' if f["_on_register"] else e(f["where"]))
     return (f'<tr><td>{name}</td><td>{what}</td><td>{e(sw_rating(f)[0])} ({e(str(f["score"]))}/6)</td>'
-            f'<td>{e(_UPSHORT[f["upstream"]])}</td><td><span class="pill status st-{st}">{e(stext)}</span></td>'
+            f'<td>{e(_UPSHORT[f["upstream"]])}</td><td><span class="pill status st-{st}" title="{e(stext)}">{e(label)}</span><div class="meta">{e(stext)}</div></td>'
             f'<td><a href="{e(f["link"])}">{e(f["link_text"])}</a></td></tr>')
 n_sw = len(SW["findings"]); n_pk = len({f["package"] for f in SW["findings"]})
 sw_html = f"""<h2 id="software-findings">Software defects we found</h2>

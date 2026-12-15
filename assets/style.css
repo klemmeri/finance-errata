@@ -191,3 +191,7 @@ table.swtable td:last-child{min-width:120px;overflow-wrap:break-word}
 table.swtable .pill{white-space:normal}
 table.swtable td .meta{white-space:normal}
 @media (max-width:600px){table.swtable{font-size:14px}}
+/* 15 Dec: status badges in tables are compact labels, not pills (Mark) */
+table.data .pill.status{border-radius:4px;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 8px}
+.swlatest .pill.status{border-radius:4px;white-space:nowrap}
+table.swtable .pill{white-space:nowrap}
