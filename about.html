@@ -85,6 +85,22 @@
 <p>Every defect is reported on the project&rsquo;s public GitHub page, with a runnable example, before it is listed in the directory. It gets its own register entry once the maintainers reply or three weeks pass. We track each fix in three steps: proposed, merged into the code, and in a released version. A software entry says nothing about any paper that may have used the function; we name downstream work only if a correction changes something its authors claim, and only after contacting them.</p>
 
 
+<h2 id="low-burden">How we keep our reports low-burden for maintainers</h2>
+<p>Many open-source finance libraries are maintained by volunteers, and automated bug reports can take up their time without giving much back. We try to send only reports that are worth reading.</p>
+<ul>
+<li><b>We test only widely used packages.</b> Since 14 December 2026 a package must clear a usage bar fixed before testing (for example 5,000 PyPI downloads a month, 300 GitHub stars, or 20 dependent packages). Leads in smaller packages are set aside, not filed.</li>
+<li><b>We rerun every lead ourselves.</b> Each one is reproduced from scratch on the released package and compared with a textbook formula, an independent rebuild or another library, as described above. A lead from an AI system is never filed as it arrives.</li>
+<li><b>We look for duplicates first.</b> Just before filing we search the project&rsquo;s issues and pull requests. When the problem is already reported, we add our reproduction to the existing issue instead of opening a new one; that has happened 4 times so far.</li>
+<li><b>We file only what clears a fixed bar.</b> A defect must score at least 4 of 6 on the scale above. Real but smaller problems (3 of 6) are kept private and not filed.</li>
+<li><b>One issue per defect, with a runnable example.</b> Each report states the version, shows a short script anyone can run, gives the expected and actual numbers, and points to the line of code. Every new issue says that it was prepared with an AI tool.</li>
+<li><b>A fix where it is cheap.</b> When the correction is a line or two, the issue includes it, and we open a pull request with tests whenever a maintainer asks for one.</li>
+<li><b>No more than three unanswered issues per project.</b> Since 15 December 2026 we keep at most three open, unanswered issues on any one project at a time. Further findings wait until the maintainers reply or close one. Seven projects already had more than three open issues from us when we adopted this rule (formulas, Riskfolio-Lib, FinRL, Formula.js, PerformanceAnalytics, PyPortfolioOpt and QuantStats); we file nothing new on them until they are back to three or fewer.</li>
+<li><b>We record what the maintainers decide.</b> Each listing shows whether the maintainers have replied and whether a fix has been proposed, merged or released. If they say the behavior is intended or decline to change it, the listing says so. If they show that we are wrong, we correct our listing and say so on the <a href="/updates.html">Site updates</a> page.</li>
+</ul>
+<p>The maintainer of this site sets these rules and is told of every issue we file.</p>
+<p>So far maintainers have replied to 19 of our 105 reports, and 14 defects in 10 packages have been fixed in the code. Every one of those fixes was merged within three days of our report; one was a pull request we opened at a maintainer&rsquo;s request, and the rest were written by the maintainers themselves.</p>
+<p><b>If you maintain a package and want fewer reports, or none,</b> say so on any issue we opened or <a href="/report.html">write to us</a>. We will stop filing new issues on your project until you tell us otherwise, and we will keep listing what has already been reported.</p>
+
 <h2 id="ai">How the work is done</h2>
 <p>The analyses are carried out with an AI system (Claude, by Anthropic) under the maintainer's direction. A second AI system helps hunt for candidate problems. The maintainer checks the methods and results, decides what is sent, and is responsible for every entry.</p>
 

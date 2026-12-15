@@ -264,6 +264,8 @@ def sw_status(f):
         return "fixed", "Fixed", f"Fixed in a released version ({rel})"
     if stg == "merged":
         return "fixed", "Fixed, not yet released", "Fixed in the code, not yet released"
+    if f.get("maintainer_view") in ("intended", "declined"):
+        return "disputed", "Maintainers disagree", ("Maintainers say this is intended" if f["maintainer_view"] == "intended" else "Maintainers declined to change it")
     if f.get("maintainer_reply"):
         return "acknowledged", "Acknowledged", "Maintainers replied, not fixed yet"
     return "reported", "Open", "Maintainers told, no reply yet"
@@ -279,6 +281,9 @@ def sw_status_help(f):
                 "does not include the correction yet.")
     if stg == "proposed":
         return "A correction has been proposed but not yet accepted by the maintainers. Current versions still give the wrong result."
+    if f.get("maintainer_view") in ("intended", "declined"):
+        return ("The maintainers replied that they will not change this. Their reasoning is linked from the issue; "
+                "read it before deciding whether the result matters for your use.")
     if f.get("maintainer_reply"):
         return "The maintainers have replied. Current versions still give the wrong result."
     return "We reported it to the maintainers on GitHub. They have not replied yet."
@@ -729,6 +734,12 @@ for src in sorted((ROOT / "pages").rglob("*.html")):
             .replace("%SW_PENDING%", str(n_sw - n_sw_entries)).replace("%SW_LATEST%", sw_latest_html).replace("%START_HERE%", start_here_html).replace("%LABEL_KEY%", LABEL_KEY).replace("%PENDING_TILE%", f'<div class="stats">{pending_tile_html}</div>' if pending_tile_html else ""))
     if n_sw == n_sw_entries:
         body = re.sub(r"; 0 more software defects join it[^.]*\.", ".", body)
+    _fx = [f for f in SW["findings"] if f.get("fix_stage") in ("merged", "released")]
+    body = (body.replace("{N_PREV}", str(sum(f["upstream"] == "previously" for f in SW["findings"])))
+                .replace("{N_REPLIED}", str(sum(bool(f.get("maintainer_reply")) for f in SW["findings"])))
+                .replace("{N_SW}", str(len(SW["findings"]))).replace("{N_FIXED}", str(len(_fx)))
+                .replace("{N_FIXPK}", str(len({f["package"] for f in _fx})))
+                .replace("{N_US}", {0: "none", 1: "one", 2: "two", 3: "three"}.get(sum(f.get("fix_by") == "us" for f in _fx), str(sum(f.get("fix_by") == "us" for f in _fx)))))
     body = body.replace("%SCREENED%", str(CK["screened"])).replace("%ENTRIES%", str(n_named)).replace("%TOPIC_OPTIONS%", tops_opts)
     full_title = NAME if title == NAME else f"{title} — {NAME}"
     out = page(full_title, desc, body)

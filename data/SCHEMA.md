@@ -58,3 +58,9 @@ Every defect in `data/software_findings.json` must carry two fields for visitors
 | `plain` | One or two sentences saying what goes wrong and, where we verified it, by how much, with an everyday example. Shown first on the entry, the home page and the defects list. |
 
 Keep both no broader than `what`: no claims about who uses the function, no claims about papers, no advice. `where` and `what` stay as the technical detail further down.
+
+## Software defects: maintainers who disagree (added 15 Dec 2026)
+
+| Field | Meaning |
+| --- | --- |
+| `maintainer_view` | Optional. `intended` when the maintainers reply that the behavior is by design, `declined` when they close the report without a change. The defect then shows as "Maintainers disagree" and stays listed, with their reply linked from the issue. Leave it out otherwise. If a maintainer shows that our finding is wrong, remove the row from the public list and record the withdrawal on the Site updates page instead. |
