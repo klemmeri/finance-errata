@@ -1,8 +1,8 @@
 {
  "_about": "Running count for checked.html (tools/build.py). 'screened' = papers from the screening list that we have read and finished with, whatever the outcome. Papers whose checks found nothing at Medium (3/6) or above are listed in 'cleared' as 'No substantive error found' (policy from 12 Dec 2026). Papers with a Medium or High finding are never listed here; they are named only through a register entry, or counted and not named if the finding is not taken forward. Papers with a Medium or High finding are named only through their register entry, once the author has replied or three weeks have passed. Findings still inside the contact window are counted from data/pending_papers.json. 'since' = date the screen began; 'updated' = date of the last change to these numbers.",
  "since": "12 December 2026",
- "updated": "2026-12-12",
- "screened": 5,
+ "updated": "2026-12-15",
+ "screened": 9,
  "cleared": [
   {
    "authors": "Robert M. Dammon, Chester S. Spatt and Harold H. Zhang",

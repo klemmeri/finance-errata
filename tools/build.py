@@ -730,7 +730,7 @@ for src in sorted((ROOT / "pages").rglob("*.html")):
             .replace("%SW_PENDING%", str(n_sw - n_sw_entries)).replace("%SW_LATEST%", sw_latest_html).replace("%START_HERE%", start_here_html).replace("%LABEL_KEY%", LABEL_KEY).replace("%PENDING_TILE%", f'<div class="stats">{pending_tile_html}</div>' if pending_tile_html else ""))
     if n_sw == n_sw_entries:
         body = re.sub(r"; 0 more software defects join it[^.]*\.", ".", body)
-    body = body.replace("%SCREENED%", str(CK["screened"])).replace("%ENTRIES%", str(n_named)).replace("%TOPIC_OPTIONS%", tops_opts)
+    body = body.replace("%SCREENED%", str(CK["screened"])).replace("%N_PENDING%", str(n_pending)).replace("%ENTRIES%", str(n_named)).replace("%TOPIC_OPTIONS%", tops_opts)
     full_title = NAME if title == NAME else f"{title} — {NAME}"
     out = page(full_title, desc, body)
     # page scripts go after the footer so they run once the page exists

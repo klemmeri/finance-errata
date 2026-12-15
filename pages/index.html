@@ -46,7 +46,7 @@ function render(){
     <p style="margin:6px 0 0"><strong>What we found:</strong> ${esc(e.summary)}</p>`}${e.dispute?`<p class="dispute"><strong>What the authors dispute:</strong> ${esc(e.dispute)}</p>`:''}</article>`).join(''):'<p class="meta">No entries match.</p>';
 }
 function stats(){const c=f=>all.filter(f).length;
-  const items=[[all.length,'register entries'],[c(e=>e.type!=='software'),'paper entries'],[c(e=>e.type==='software'),'software entries'],[c(e=>e.status==='fixed'),'fixed or corrected'],[c(e=>e.status==='acknowledged'),'acknowledged'],[c(e=>e.status==='disputed'),'disputed'],[c(e=>e.significance==='High'),'High significance'],[c(e=>e.significance==='Medium'),'Medium']];
+  const items=[[all.length,'register entries'],[%SCREENED%,'papers screened so far'],[%N_PENDING%,'paper findings with authors, awaiting reply'],[c(e=>e.type!=='software'),'paper entries published'],[c(e=>e.type==='software'),'software entries'],[c(e=>e.status==='fixed'),'fixed or corrected'],[c(e=>e.status==='acknowledged'),'acknowledged'],[c(e=>e.status==='disputed'),'disputed'],[c(e=>e.significance==='High'),'High significance'],[c(e=>e.significance==='Medium'),'Medium']];
   document.getElementById('stats').innerHTML=all.length?items.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join(''):'';}
 fetch('/entries.json').then(r=>r.json()).then(d=>{all=d;stats();render();if(location.hash==='#register')document.getElementById('register').scrollIntoView();});
 const _h=new URLSearchParams(location.search).get('topic');if(_h)document.getElementById('topic').value=_h;
