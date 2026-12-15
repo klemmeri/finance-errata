@@ -1,0 +1,60 @@
+<!-- title: How to verify a finance library | desc: A short, plain guide to checking that the open-source finance package you rely on gives the right answer, with a hand check you can do in a few minutes. -->
+<article class="post">
+<h1>How to verify a finance library</h1>
+<p class="lede">Free finance software is used to produce real reports, so it deserves the same spot checks you would give a spreadsheet. Most of what we have reported would have shown up in a few minutes of checking by hand.</p>
+<p class="meta" style="display:block">By Mark L. Morrissey. Not investment advice. This page is about checking software, not about what to buy or hold.</p>
+
+<p>Open-source finance packages compute Sharpe ratios, drawdowns, optimal portfolios and option prices. Many of them are well written and heavily used. They are still written by volunteers, and a function that has run for years can be wrong in a corner nobody tried. Being popular does not make it correct. The good news is that checking a function you depend on is cheap.</p>
+
+<h2>The basic check</h2>
+<ol>
+<li><b>Pick a function you actually rely on.</b> Start with the numbers that end up in a report, a dashboard or a decision.</li>
+<li><b>Make up a tiny input.</b> Four or five numbers is plenty. Choose numbers whose answer you can see at a glance.</li>
+<li><b>Work out the answer yourself.</b> Use pencil, a spreadsheet or a few lines of plain code. Do it from the definition, without calling the library.</li>
+<li><b>Run the library on the same input.</b> If the two answers differ, find out why before you trust either one. Sometimes the library defines the measure differently than you assumed, and that is worth knowing. Sometimes it is a defect.</li>
+</ol>
+
+<h2>A real example</h2>
+<p>Maximum drawdown is the largest fall from a peak. Take a portfolio that starts at 100, drops to 80 on the first day, and then stays flat. Its maximum drawdown is 20%. You can see that without a computer.</p>
+<pre><code>prices = [100, 80, 80, 80]
+peak, worst = prices[0], 0.0
+for p in prices:
+    peak = max(peak, p)
+    worst = min(worst, p / peak - 1)
+print(f"{worst:.1%}")      # -20.0%</code></pre>
+<p>Now suppose a package builds its running peak from the returns and leaves out the starting value. The peak is then 80, not 100, and the same history shows a maximum drawdown of 0%. The loss before the first new high has vanished.</p>
+<pre><code>import numpy as np
+r = np.diff(prices) / np.array(prices[:-1])
+wealth = np.cumprod(1 + r)                       # starting value left out
+print(f"{(wealth / np.maximum.accumulate(wealth) - 1).min():.1%}")   # 0.0%</code></pre>
+<p>That is the kind of defect we have filed publicly against two portfolio libraries, <a href="https://github.com/dcajasn/Riskfolio-Lib/issues/288">Riskfolio-Lib issue #288</a> and <a href="https://github.com/mbk-dev/okama/issues/171">okama issue #171</a>. In one test the second one stopped a spending rule from triggering at all, because the rule was watching a drawdown that never showed up. A two-line check like the one above would have caught it.</p>
+<p>A second example is a pretend closing trade that a backtest analyzer added at the end of a run. It was timestamped just before the day&rsquo;s real trades, so a stock bought on the last day was reported as a short sale (<a href="https://github.com/stefan-jansen/pyfolio-reloaded/issues/123">pyfolio-reloaded issue #123</a>, since fixed). Looking at one trade by hand is how you notice that.</p>
+
+<h2>Try the awkward cases</h2>
+<p>Errors rarely show up on tidy data. Run your hand check again on inputs like these:</p>
+<ul>
+<li><b>Very short series</b>, one or two periods, or exactly one year.</li>
+<li><b>A loss in the first period</b>, before any new high.</li>
+<li><b>The start-of-period value.</b> Does the calculation include it or skip it?</li>
+<li><b>Negative returns</b>, and returns of exactly zero.</li>
+<li><b>Cash or a risk-free asset</b> in the portfolio, which has no variance of its own.</li>
+<li><b>Annualizing.</b> Check the number of periods per year, and whether the library compounds or adds.</li>
+<li><b>Missing values</b> and dates that do not line up.</li>
+</ul>
+
+<h2>Keep it checked</h2>
+<ul>
+<li><b>Pin the version</b> you tested, so an upgrade cannot change your numbers without you knowing.</li>
+<li><b>Save your hand checks as small tests</b> and rerun them each time you upgrade. A fix in one place can break another.</li>
+<li><b>Read the project&rsquo;s issue tracker</b> for the function you use. Someone may already have reported what you found, or what you were about to depend on.</li>
+<li><b>Report what you find.</b> A short, reproducible example, with the version number, is the most useful thing a maintainer can get.</li>
+</ul>
+
+<h2>Where AI helps</h2>
+<p>AI is good at this job. It can write an independent rebuild of a calculation, draft test cases for the awkward situations above, and rerun them in minutes. That is how we do much of our own checking. We describe the setup in <a href="/mission-control.html">Apollo 11, this is Mission Control</a>.</p>
+<p>The rule is that an AI&rsquo;s answer is not evidence by itself. It can be wrong, and it can be wrong in a confident tone. Every result has to be tied to something you can confirm independently: a number you worked out by hand, a textbook example, or a published figure. When the AI and the library disagree, look at the source code and the definition yourself before deciding who is right.</p>
+
+<h2>When the two answers match</h2>
+<p>Matching on one small case does not prove the function is right. It does show that the basic definition and the units are what you think they are. That already catches a lot, and each awkward case you add narrows the gap further.</p>
+<p>Everything we have found in open-source software is on <a href="/software/defects.html">the software defects page</a>, with links to the public reports.</p>
+</article>
