@@ -563,9 +563,9 @@ sw_latest_html = f"""<section class="swfeature" aria-labelledby="swf-h">
 <a class="stat" href="/software/defects.html?sig=High"><b>{n_high_sw}</b><span>rated High</span></a>
 <a class="stat" href="/software/defects.html?status=proposed"><b>{n_prop_sw}</b><span>with a fix proposed</span></a>
 <a class="stat" href="/software/defects.html?status=fixed"><b>{n_fixed_sw}</b><span>fixed in the code</span></a>
-<a class="stat" href="/software/defects.html#commercial-use"><b>{CU["companies"]}</b><span>companies list an affected package</span></a>
+<a class="stat" href="/software/commercial-use.html"><b>{CU["companies"]}</b><span>companies list an affected package</span></a>
 </div>
-<p class="meta swf-cu">{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software. {CU_CAVEAT} <a href="/software/defects.html#commercial-use">How we count</a>.</p>
+<p class="meta swf-cu">{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software. {CU_CAVEAT} <a href="/software/commercial-use.html">How we count</a>.</p>
 <h3>Latest filings</h3>
 <ul class="swlatest">{"".join(_latest(f) for f in SW_SORTED[:SW_LATEST_N])}</ul>
 <p class="meta swf-note">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package, and we make no claim about any paper or result that used it. <a href="/software/defects.html">All defects</a> · <a href="/software/">Software directory</a> · <a href="/about.html#software-scoring">How we test and score software</a></p>
@@ -582,12 +582,19 @@ def _deflrow(f):
             f'<td><span class="pill status st-{st}">{e(label)}</span><div class="meta">{e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}</div>{('<div class="meta">' + fix_by_text(f) + '</div>') if fix_by_text(f) else ''}</td>'
             f'<td><a href="{e(f["link"])}">{e(f["link_text"])}</a></td></tr>')
 cu_rows = "".join(f'<tr><td>{_pkname({"package": n})}</td><td>{c}</td></tr>' for n, c in sorted(CU["by_package"].items(), key=lambda kv: (-kv[1], kv[0].lower())))
-cu_html = f"""<section id="commercial-use" class="cu">
-<h2>Commercial use</h2>
+cu_page_body = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/defects.html">Software defects</a> · <a href="/software/">Software directory</a></p>
+<section id="commercial-use" class="cu">
+<h1>Commercial use</h1>
 <p><b>{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software.</b> {CU_CAVEAT}</p>
 <p>We count a company once if its own public code lists the package (in a requirements, pyproject, setup or package file, or in the published package metadata), or, for a hosted platform, its documentation lists the package as installed, and if the version listed or allowed is one in which we confirmed the defect. Development-only and examples-only dependencies, tutorials, discontinued releases and individuals&rsquo; projects are not counted. Software that is not public is invisible to us, so the real number is likely higher. We do not name the companies: a listed dependency says nothing about whether the defective function is ever called, and we have not tested their products. The evidence for each count is kept on file. Counted as of {e(CU["as_of"])}.</p>
 <div class="tablewrap"><table class="data cutable"><thead><tr><th>Package</th><th>Companies listing it</th></tr></thead><tbody>{cu_rows}</tbody></table></div>
 <p class="meta" style="display:block">A company that lists several of these packages appears once in the total and once on each package&rsquo;s row.</p>
+</section>
+<p class="note"><b>Not investment advice.</b> This page counts public software dependencies. It is not a recommendation about any company, product, strategy or security.</p>"""
+(ROOT / "software" / "commercial-use.html").write_text(page(f"Commercial use of affected software — {NAME}", f"{CU['companies']} companies publicly list a package with a defect on the Finance Errata register as a dependency; how we count, by package. Anonymous.", cu_page_body))
+cu_html = f"""<section id="commercial-use" class="cu">
+<h2>Commercial use</h2>
+<p><b>{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software.</b> {CU_CAVEAT} <a href="/software/commercial-use.html">How we count, and which packages</a>.</p>
 </section>"""
 pk_opts = "".join(f'<option>{e(n)}</option>' for n in sorted({f["package"] for f in SW["findings"]}, key=str.lower))
 defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
@@ -599,9 +606,9 @@ defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">
 <div class="stat"><b>{n_high_sw}</b><span>rated High</span></div>
 <div class="stat"><b>{n_prop_sw}</b><span>fix proposed</span></div>
 <div class="stat"><b>{n_fixed_sw}</b><span>fixed in the code</span></div>
-<a class="stat" href="#commercial-use"><b>{CU["companies"]}</b><span>companies list an affected package</span></a>
+<a class="stat" href="/software/commercial-use.html"><b>{CU["companies"]}</b><span>companies list an affected package</span></a>
 </div>
-<p class="meta swf-cu">{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software. {CU_CAVEAT} <a href="#commercial-use">How we count, and which packages</a>.</p>
+<p class="meta swf-cu">{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software. {CU_CAVEAT} <a href="/software/commercial-use.html">How we count, and which packages</a>.</p>
 <div class="note"><p style="margin:0"><b>The maintainers have been told.</b> A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole, and most of these are volunteer projects that many people rely on. We make no claim here about any paper, report or result that may have used these functions. A defect gets its own register entry, linked from the function name, once the maintainers reply or three weeks pass. (Some test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p></div>
 <div class="controls">
   <input id="q" type="search" placeholder="Search defects" aria-label="Search defects">
