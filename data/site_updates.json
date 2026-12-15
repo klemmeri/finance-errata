@@ -1,6 +1,11 @@
 {
  "updates": [
   {
+   "date": "2026-12-15",
+   "title": "Plain-language software entries",
+   "text": "Each software defect now opens with a short title and one or two sentences in everyday words saying what goes wrong. Function names and technical detail for developers sit further down. Status and significance labels now carry a one-line explanation."
+  },
+  {
    "date": "2026-12-14",
    "title": "How the checking gets done",
    "text": "A new article, Apollo 11, this is Mission Control, describes how two AI systems and the maintainer check each finding before anything goes out. It is linked from the home page."

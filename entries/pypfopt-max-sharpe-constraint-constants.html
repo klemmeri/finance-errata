@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://financeerrata.org/entries/pypfopt-max-sharpe-constraint-constants.html">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PyPortfolioOpt: EfficientFrontier.max_sharpe with add_constraint — Finance Errata</title>
-<meta name="description" content="Acknowledged by the maintainers. A constant written inside a constraint (for example w[1] − 0.4 ≥ 0, a 40% floor) is not rescaled in the internal change…">
+<title>PyPortfolioOpt: Minimum or fixed holdings can be silently ignored — Finance Errata</title>
+<meta name="description" content="If you tell the optimizer to keep at least a set share in one holding, it can return a portfolio that breaks that rule while reporting success. In our…">
 <link rel="stylesheet" href="/assets/style.css"></head>
 <body>
 <header class="site"><div class="banner"><div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M7 30 L7 23 M13 30 L13 19 M19 30 L19 21" stroke="#8fd3b5" stroke-width="3.2" stroke-linecap="round"/><path d="M7 31 L34 31" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><circle cx="25" cy="15" r="5.2" fill="none" stroke="#f4c26b" stroke-width="2.4"/><path d="M28.8 18.8 L32.5 22.5" stroke="#f4c26b" stroke-width="2.6" stroke-linecap="round"/></svg><span class="bt"><span class="bn">Finance Errata</span><span class="tag">Independent, reproducible checks of financial research, investment software and the data behind them</span><span class="sub">Every finding is tested, sent to the authors or maintainers first, and recorded openly with code to check it<span class="by"> · Maintained by Mark L. Morrissey, Ph.D.</span></span></span></a></div></div>
@@ -11,18 +11,22 @@
 
 <main><div class="wrap">
 <p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
-<h1>PyPortfolioOpt: EfficientFrontier.max_sharpe with add_constraint</h1>
-<div class="meta"><span class="pill status st-acknowledged">Acknowledged by the maintainers</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#significance" title="How significance is scored">Significance: Medium</a><span>FE-S-0007</span></div>
-<h2>What it is</h2>
-<p>PyPortfolioOpt (Python): Mean-variance and related portfolio optimization. The defect is in <code>EfficientFrontier.max_sharpe with add_constraint</code>.</p>
-<h2>Finding</h2>
+<h1>PyPortfolioOpt: Minimum or fixed holdings can be silently ignored</h1>
+<p class="lede">If you tell the optimizer to keep at least a set share in one holding, it can return a portfolio that breaks that rule while reporting success. In our test a 40% minimum in bonds came back as 3.1%.</p>
+<div class="meta"><span class="pill status st-acknowledged">Maintainers replied, not fixed yet</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are.">Significance: Medium</a><span>FE-S-0007</span></div>
+<dl class="legend"><dt>Status</dt><dd>The maintainers have replied. Current versions still give the wrong result.</dd><dt>Significance</dt><dd>Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are. <a href="/about.html#software-scoring">How we score</a></dd></dl>
+<h2>The package</h2>
+<p>PyPortfolioOpt is an open-source Python package: Mean-variance and related portfolio optimization. Open-source packages like this are free code that people and firms build their own tools and research on.</p>
+<h2>Technical details</h2>
+<p class="meta" style="display:block">For developers and anyone who wants to check the finding.</p>
+<p>Where the problem is: <code>EfficientFrontier.max_sharpe with add_constraint</code></p>
 <p>A constant written inside a constraint (for example w[1] − 0.4 ≥ 0, a 40% floor) is not rescaled in the internal change of variables. Binding floors and equalities can be silently broken: in our test a 40% bond floor came back as 3.1%, with the solver reporting success.</p>
 
 <table class="facts">
 <tr><th>Entry</th><td>FE-S-0007</td></tr>
 <tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
 <tr><th>Significance</th><td><strong>Medium</strong> (4–5 of 6)<div class="meta" style="display:block;margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
-<tr><th>Status</th><td>Acknowledged by the maintainers</td></tr>
+<tr><th>Status</th><td>Maintainers replied, not fixed yet<div class="meta" style="display:block;margin-top:4px">The maintainers have replied. Current versions still give the wrong result.</div></td></tr>
 <tr><th>Fix</th><td>No fix yet</td></tr>
 <tr><th>Upstream</th><td>Newly found (no earlier report found in the project&#x27;s issues and pull requests). Open.</td></tr>
 <tr><th>Versions affected</th><td>1.6.0 and current main</td></tr>
@@ -34,7 +38,7 @@
 <p class="meta">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole, and most of these are volunteer projects that many people rely on.</p>
 <p class="note"><b>Not investment advice.</b> This entry says whether a calculation in a software package is correct. It is not a recommendation about any strategy, product or security.</p>
 <section class="respond" id="respond"><h2>Maintainers: respond or object</h2>
-<p>If you maintain this package and think we have misread something, reply on the GitHub issue or <a href="/report.html?kind=response&amp;entry=PyPortfolioOpt%3A%20EfficientFrontier.max_sharpe%20with%20add_constraint">send us your response</a>. If it shows our finding is wrong, we correct or withdraw the entry openly (see <a href="/policies.html#corrections">Corrections</a>).</p></section>
+<p>If you maintain this package and think we have misread something, reply on the GitHub issue or <a href="/report.html?kind=response&amp;entry=PyPortfolioOpt%3A%20Minimum%20or%20fixed%20holdings%20can%20be%20silently%20ignored">send us your response</a>. If it shows our finding is wrong, we correct or withdraw the entry openly (see <a href="/policies.html#corrections">Corrections</a>).</p></section>
 <section class="comments"><h2>Discussion</h2><p class="meta" style="display:block">Questions and discussion are welcome: ask other readers, the authors or the maintainer. Authors are especially welcome to reply. Comments use GitHub Discussions (sign in with GitHub). No GitHub account? <a href="/report.html">Write to us</a>.</p>
 <div class="policy"><b>Found a new error?</b> Please tell the authors first, or <a href="/report.html">report it to us privately</a>. New error claims posted here may be hidden until the authors have been contacted. <a href="/about.html#posting">Posting policy</a></div>
 
