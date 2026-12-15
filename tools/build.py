@@ -601,6 +601,7 @@ defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">
 <div class="stat"><b>{n_fixed_sw}</b><span>fixed in the code</span></div>
 <a class="stat" href="#commercial-use"><b>{CU["companies"]}</b><span>companies list an affected package</span></a>
 </div>
+<p class="meta swf-cu">{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software. {CU_CAVEAT} <a href="#commercial-use">How we count, and which packages</a>.</p>
 <div class="note"><p style="margin:0"><b>The maintainers have been told.</b> A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole, and most of these are volunteer projects that many people rely on. We make no claim here about any paper, report or result that may have used these functions. A defect gets its own register entry, linked from the function name, once the maintainers reply or three weeks pass. (Some test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p></div>
 <div class="controls">
   <input id="q" type="search" placeholder="Search defects" aria-label="Search defects">
