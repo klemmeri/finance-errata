@@ -1,6 +1,6 @@
 {
  "_about": "Public list of software defects shown on checked.html#software-findings (tools/build.py). Only defects we verified ourselves (Medium 3/6 or higher) and that are on record upstream on GitHub. 'upstream' is one of: new (not previously reported, as far as our search of the project's issues and pull requests found), previously (already reported by someone else; we added an independent reproduction), rediscovered (a symptom was reported before, without the cause or a reproduction), fixed. 'state' is the plain-language state of the upstream issue; update it when maintainers respond. No claims about papers or research here. Fields added 13 Dec 2026 for the register: 'id' (permanent, FE-S-NNNN, never reused), 'slug' (entry page name, never changed), 'topics' (up to two topic keys from topics.json), 'maintainer_reply' (date the maintainers first replied, '' if not yet), 'fix_stage' (none, proposed, merged, released) and 'fix_release' (the release that ships the fix, once released). A defect gets a register entry page once maintainer_reply is set or 21 days have passed since 'reported' (rebuild the site to promote it). Fields added 15 Dec 2026 for visitors: 'headline' (a short plain-language title, no code names) and 'plain' (one or two sentences in everyday words saying what goes wrong and, where we verified it, by how much). Every new defect needs both; build.py stops if either is missing. Keep them no broader than 'what'.",
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "findings": [
   {
    "id": "FE-S-0001",
@@ -515,14 +515,15 @@
    "link": "https://github.com/mbk-dev/okama/issues/171",
    "link_text": "Issue #171",
    "reported": "2026-12-12",
-   "state": "Open.",
+   "state": "Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch, which also fixes #172 and #173); not yet in a PyPI release (latest 4.0.2). We confirmed the fix on the dev branch: the $1 million example now cuts payments to $1,800 and keeps $102,000.",
    "topics": [
     "withdrawal",
     "software"
    ],
-   "maintainer_reply": "",
-   "fix_stage": "none",
-   "fix_release": ""
+   "maintainer_reply": "2026-12-15",
+   "fix_stage": "merged",
+   "fix_release": "",
+   "fix_by": "maintainer"
   },
   {
    "id": "FE-S-0021",
@@ -540,14 +541,15 @@
    "link": "https://github.com/mbk-dev/okama/issues/172",
    "link_text": "Issue #172",
    "reported": "2026-12-12",
-   "state": "Open.",
+   "state": "Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch); not yet in a PyPI release (latest 4.0.2). We confirmed the fix on the dev branch: the 30% threshold is no longer reported as reached.",
    "topics": [
     "withdrawal",
     "software"
    ],
-   "maintainer_reply": "",
-   "fix_stage": "none",
-   "fix_release": ""
+   "maintainer_reply": "2026-12-15",
+   "fix_stage": "merged",
+   "fix_release": "",
+   "fix_by": "maintainer"
   },
   {
    "id": "FE-S-0022",
@@ -615,14 +617,15 @@
    "link": "https://github.com/mbk-dev/okama/issues/173",
    "link_text": "Issue #173",
    "reported": "2026-12-12",
-   "state": "Open.",
+   "state": "Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch); not yet in a PyPI release (latest 4.0.2). We confirmed the fix on the dev branch: the IRR in our example is 12.68%.",
    "topics": [
     "withdrawal",
     "software"
    ],
-   "maintainer_reply": "",
-   "fix_stage": "none",
-   "fix_release": ""
+   "maintainer_reply": "2026-12-15",
+   "fix_stage": "merged",
+   "fix_release": "",
+   "fix_by": "maintainer"
   },
   {
    "id": "FE-S-0025",

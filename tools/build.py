@@ -615,6 +615,35 @@ sw_latest_html = f"""<section class="swfeature" aria-labelledby="swf-h">
 <p class="meta swf-note">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package, and we make no claim about any paper or result that used it. <a href="/software/defects.html">All defects</a> · <a href="/software/">Software directory</a> · <a href="/about.html#software-scoring">How we test and score software</a></p>
 </section>"""
 
+# Front-page "Start here" block: a few clear, verified examples (data/start_here.json).
+SH = json.loads((ROOT / "data" / "start_here.json").read_text())
+_SWID = {f["id"]: f for f in SW["findings"]}
+def _start_item(x):
+    f = _SWID.get(x["id"])
+    if not f:
+        raise SystemExit(f"start_here.json: {x['id']} is not in software_findings.json")
+    cls, score = sw_rating(f)
+    if int(str(score).replace("–", "-").split("-")[0]) < 4:
+        raise SystemExit(f"start_here.json: {x['id']} scores {score}/6; only filed defects (4/6 or more) can be featured")
+    st, label, stext = f["_status"]
+    pk = PKG.get(f["package"], {})
+    does = f' <span class="sh-does">{e(pk["does"])}</span>' if pk.get("does") else ""
+    if x["kind"] == "run":
+        check = (f'<p class="sh-cl">Check it yourself (Python):</p><pre class="sh-code"><code>{e(x["install"])}\n{e(x["code"])}</code></pre>')
+    else:
+        check = (f'<p class="sh-cl">See it in the code (<a href="{e(x["code_link"])}">line on GitHub</a>):</p><pre class="sh-code"><code>{e(x["code"])}</code></pre>')
+    return (f'<li><div class="sh-pkg">{_pkname(f)}{does}</div>'
+            f'<h3>{_fname(f)}</h3><p>{e(f["plain"])}</p>{check}<p class="sh-res">{e(x["result"])}</p>'
+            f'<div class="meta"><span class="pill status st-{st}" title="{e(sw_status_help(f))}">{e(stext)}</span>'
+            f'<span class="pill sig" title="{e(SIG_HELP[cls])}">{cls} significance</span><span>Reported {e(f["reported"])}</span>'
+            f'<a href="{e(f["link"])}">{e(f["link_text"])} on GitHub</a></div></li>')
+start_here_html = f"""<section class="starthere" aria-labelledby="sh-h">
+<h2 id="sh-h">Start here: three errors you can check in a minute</h2>
+<p class="sh-lede">We have reported {n_sw} defects in open-source finance software. These three are among the easiest to see. Each is a public GitHub issue that includes a script to reproduce it, and below each one is a short check you can run or a line of code you can read. We don&rsquo;t know which products, studies or people use these functions, or whether any real-world result was affected.</p>
+<ol class="shlist">{"".join(_start_item(x) for x in SH["examples"])}</ol>
+<p class="meta sh-note">Each example says that one function gave a wrong result in the version shown. It is not a verdict on the package or its authors. <a href="/software/defects.html">All {n_sw} defects</a> · <a href="/about.html#software-scoring">How we test and score software</a></p>
+</section>"""
+
 def _deflrow(f):
     st, label, stext = f["_status"]
     cls, score = sw_rating(f)
@@ -697,7 +726,7 @@ for src in sorted((ROOT / "pages").rglob("*.html")):
     n_sw_entries = sum(1 for x in entries if x.get("type") == "software")
     body = (t[m.end():].replace("%SW_DEFECTS%", str(n_sw)).replace("%SW_PACKAGES%", str(len(PK["packages"])))
             .replace("%SW_FIXED%", str(n_fixed_sw)).replace("%SW_ENTRIES%", str(n_sw_entries)).replace("%PAPER_ENTRIES%", str(n_paper_entries))
-            .replace("%SW_PENDING%", str(n_sw - n_sw_entries)).replace("%SW_LATEST%", sw_latest_html).replace("%LABEL_KEY%", LABEL_KEY).replace("%PENDING_TILE%", f'<div class="stats">{pending_tile_html}</div>' if pending_tile_html else ""))
+            .replace("%SW_PENDING%", str(n_sw - n_sw_entries)).replace("%SW_LATEST%", sw_latest_html).replace("%START_HERE%", start_here_html).replace("%LABEL_KEY%", LABEL_KEY).replace("%PENDING_TILE%", f'<div class="stats">{pending_tile_html}</div>' if pending_tile_html else ""))
     if n_sw == n_sw_entries:
         body = re.sub(r"; 0 more software defects join it[^.]*\.", ".", body)
     body = body.replace("%SCREENED%", str(CK["screened"])).replace("%ENTRIES%", str(n_named)).replace("%TOPIC_OPTIONS%", tops_opts)

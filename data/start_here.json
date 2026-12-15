@@ -1,0 +1,26 @@
+{
+ "_about": "Front-page 'Start here' examples. Each id must be a row in software_findings.json scoring 4 or more; headline, plain text, status and issue link are read from that row at build time. 'check' is what a reader can run or read to see the error. Verified 15 Dec 2026: okama 4.0.2 and actuarialmath 1.1.0 commands rerun in a clean venv; FinRL line read at revision 18ac1ee and still present at 5231bd4.",
+ "examples": [
+  {
+   "id": "FE-S-0020",
+   "kind": "run",
+   "install": "pip install okama==4.0.2",
+   "code": "python -c \"import pandas as pd; from okama.common.helpers.helpers import Frame; print(Frame.get_drawdowns(pd.Series([-0.10,-0.05,0.02,0.03], index=pd.period_range('2020-01', periods=4, freq='M'))).round(4).tolist())\"",
+   "result": "In version 4.0.2 this prints [0.0, -0.05, -0.031, -0.0019]. The first month lost 10%, but its drawdown shows as 0, and the deepest fall shows as 5% instead of 14.5%. The maintainers fixed this on 15 December; the fixed code prints [-0.1, -0.145, -0.1279, -0.1017]. The $1 million case is in the issue."
+  },
+  {
+   "id": "FE-S-0042",
+   "kind": "run",
+   "install": "pip install actuarialmath==1.1.0 ipython",
+   "code": "python -c \"from actuarialmath import SULT; print(round(SULT(i=.05).certain_life_annuity(x=70, u=7, t=20, b=5000), 2))\"",
+   "result": "This prints 30036.0. Adding up the same payments directly, with the same mortality table and 5% interest, gives 60,408.39. The issue has the script that does both."
+  },
+  {
+   "id": "FE-S-0098",
+   "kind": "read",
+   "code": "fees = np.sum(np.abs(delta_assets * self._portfolio_value))",
+   "code_link": "https://github.com/AI4Finance-Foundation/FinRL/blob/18ac1ee242aaf69f6a3617e278208d990f47d6b7/finrl/meta/env_portfolio_optimization/env_portfolio_optimization.py#L312",
+   "result": "This is the line that sets the fee. The fee rate the user chose never appears in it, so the fee is the whole amount traded. The issue has a runnable example."
+  }
+ ]
+}

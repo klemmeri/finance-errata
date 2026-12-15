@@ -211,3 +211,18 @@ details.tech{margin:6px 0 0;font-size:14.5px}
 details.tech summary{cursor:pointer;color:var(--muted)}
 details.tech p{margin:4px 0}
 details.tech code{overflow-wrap:anywhere}
+/* Start here block (home page) */
+.starthere{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:16px 18px 12px;margin:0 0 22px}
+.starthere h2{margin:0;font-size:22px}
+.sh-lede{margin:8px 0 6px;font-size:16px}
+.shlist{list-style:none;margin:0;padding:0;counter-reset:sh}
+.shlist li{border-top:1px solid var(--line);padding:12px 0;counter-increment:sh}
+.shlist h3{font-size:18px;margin:4px 0}
+.shlist h3::before{content:counter(sh) ". ";color:var(--accent)}
+.shlist li p{margin:4px 0 6px;font-size:15.5px}
+.sh-pkg{font-size:14px;color:var(--muted)}
+.sh-pkg a{font-weight:600}
+.sh-cl{font-weight:600;margin-top:8px!important}
+.sh-code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:4px 0 6px;overflow-x:auto;font-size:13px;line-height:1.45;white-space:pre}
+.sh-res{color:var(--fg)}
+.sh-note{display:block;margin:6px 0 0;border-top:1px solid var(--line);padding-top:10px}
