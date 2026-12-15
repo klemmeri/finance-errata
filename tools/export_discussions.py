@@ -31,7 +31,9 @@ def clean(t, n=4000):
     return re.sub(r"\s+", " ", t).strip()[:n]
 
 entries = {e["id"]: e["title"] for e in json.load(open(ROOT / "entries.json"))}
-datasets = {d["id"]: d["name"] for d in json.load(open(ROOT / "data/datasets.json"))["datasets"]}
+# This site has no datasets pages (that file exists only in Climate Errata), so treat it as optional.
+dpath = ROOT / "data/datasets.json"
+datasets = {d["id"]: d["name"] for d in json.load(open(dpath))["datasets"]} if dpath.exists() else {}
 items, after = [], None
 while True:
     d = gql({"owner": OWNER, "name": NAME, "after": after})
