@@ -2236,6 +2236,29 @@
    "maintainer_reply": "",
    "fix_stage": "none",
    "fix_release": ""
+  },
+  {
+   "id": "FE-S-0096",
+   "slug": "lean-partial-assignment-position",
+   "package": "QuantConnect LEAN",
+   "where": "BacktestingBrokerage.ProcessAssignmentOrders with a custom option assignment model that returns a partial quantity",
+   "versions": "2.5.18257 (commit 530072e); same code on master",
+   "what": "The backtest notification always reports a new position of 0, so assigning 1 of 10 short contracts assigns all 10 (10 times the intended shares and cash).",
+   "link": "https://github.com/QuantConnect/Lean/issues/10346",
+   "link_text": "Lean #10346",
+   "lang": "C#",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "new",
+   "reported": "2026-12-15",
+   "state": "Open.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "",
+   "fix_stage": "none",
+   "fix_release": ""
   }
  ]
 }

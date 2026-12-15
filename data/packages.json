@@ -505,6 +505,16 @@
    "versions": "1.0b30",
    "last_checked": "2026-12-14",
    "passed": []
+  },
+  {
+   "id": "lean",
+   "name": "QuantConnect LEAN",
+   "lang": "C#",
+   "repo": "https://github.com/QuantConnect/Lean",
+   "does": "Open-source algorithmic trading engine for backtesting and live trading.",
+   "versions": "2.5.18257",
+   "last_checked": "2026-12-15",
+   "passed": []
   }
  ]
 }
