@@ -2214,13 +2214,13 @@
    "score": "4",
    "upstream": "new",
    "reported": "2026-12-14",
-   "state": "Open. The maintainer asked for a pull request; we opened pull request #226 with a fix and tests.",
+   "state": "Fixed by our pull request #226, merged by the maintainer on 14 Dec 2026; not yet in a release that we have confirmed.",
    "topics": [
     "metrics",
     "software"
    ],
    "maintainer_reply": "2026-12-14",
-   "fix_stage": "proposed",
+   "fix_stage": "merged",
    "fix_release": "",
    "fix_by": "us",
    "fix_url": "https://github.com/dgorissen/pycel/pull/226"

@@ -13,8 +13,8 @@
 <p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
 <h1>pycel: Exactly one year counted as slightly more than one year</h1>
 <p class="lede">YEARFRAC works out the fraction of a year between two dates, for interest calculations. Over a full year that includes 29 February, such as 15 March 2023 to 15 March 2024, it returns about 1.001 where other spreadsheet programs return exactly 1.</p>
-<div class="meta"><span class="pill status st-acknowledged">Maintainers replied, not fixed yet</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are.">Significance: Medium</a><span>FE-S-0087</span></div>
-<dl class="legend"><dt>Status</dt><dd>A correction has been proposed but not yet accepted by the maintainers. Current versions still give the wrong result.</dd><dt>Significance</dt><dd>Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are. <a href="/about.html#software-scoring">How we score</a></dd></dl>
+<div class="meta"><span class="pill status st-fixed">Fixed in the code, not yet released</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are.">Significance: Medium</a><span>FE-S-0087</span></div>
+<dl class="legend"><dt>Status</dt><dd>The maintainers have corrected the code, but the version people normally install does not include the correction yet.</dd><dt>Significance</dt><dd>Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are. <a href="/about.html#software-scoring">How we score</a></dd></dl>
 <h2>The package</h2>
 <p>pycel is an open-source Python package: Compiles Excel workbooks and formulas to Python. Open-source packages like this are free code that people and firms build their own tools and research on.</p>
 <h2>Technical details</h2>
@@ -26,9 +26,9 @@
 <tr><th>Entry</th><td>FE-S-0087</td></tr>
 <tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
 <tr><th>Significance</th><td><strong>Medium</strong> (4 of 6)<div class="meta" style="display:block;margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
-<tr><th>Status</th><td>Maintainers replied, not fixed yet<div class="meta" style="display:block;margin-top:4px">A correction has been proposed but not yet accepted by the maintainers. Current versions still give the wrong result.</div></td></tr>
-<tr><th>Fix</th><td>A fix has been proposed (not yet merged)<div class="meta" style="display:block;margin-top:4px">Written by Finance Errata (opened from our GitHub account) · <a href="https://github.com/dgorissen/pycel/pull/226">See the fix</a></div></td></tr>
-<tr><th>Upstream</th><td>Newly found (no earlier report found in the project&#x27;s issues and pull requests). Open. The maintainer asked for a pull request; we opened pull request #226 with a fix and tests.</td></tr>
+<tr><th>Status</th><td>Fixed in the code, not yet released<div class="meta" style="display:block;margin-top:4px">The maintainers have corrected the code, but the version people normally install does not include the correction yet.</div></td></tr>
+<tr><th>Fix</th><td>Fix merged into the code, not yet in a release<div class="meta" style="display:block;margin-top:4px">Written by Finance Errata (opened from our GitHub account) · <a href="https://github.com/dgorissen/pycel/pull/226">See the fix</a></div></td></tr>
+<tr><th>Upstream</th><td>Newly found (no earlier report found in the project&#x27;s issues and pull requests). Fixed by our pull request #226, merged by the maintainer on 14 Dec 2026; not yet in a release that we have confirmed.</td></tr>
 <tr><th>Versions affected</th><td>1.0b30</td></tr>
 <tr><th>Where reported</th><td>GitHub, with a runnable example: <a href="https://github.com/dgorissen/pycel/issues/224">Issue #224</a></td></tr>
 <tr><th>Effect on published research</th><td>Not assessed. We make no claim about any paper, report or result that may have used this function.</td></tr>
