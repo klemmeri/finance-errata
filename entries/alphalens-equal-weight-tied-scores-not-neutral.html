@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><link rel="canonical" href="https://financeerrata.org/entries/alphalens-equal-weight-tied-scores-not-neutral.html">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>alphalens-reloaded: Dollar-neutral factor portfolio can turn fully long or short — Finance Errata</title>
+<meta name="description" content="The equal-weight option is meant to hold as much long as short. When more than half the stocks have the same score, one side vanishes and the other gets…">
+<link rel="stylesheet" href="/assets/style.css"></head>
+<body>
+<header class="site"><div class="banner"><div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M7 30 L7 23 M13 30 L13 19 M19 30 L19 21" stroke="#8fd3b5" stroke-width="3.2" stroke-linecap="round"/><path d="M7 31 L34 31" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/><circle cx="25" cy="15" r="5.2" fill="none" stroke="#f4c26b" stroke-width="2.4"/><path d="M28.8 18.8 L32.5 22.5" stroke="#f4c26b" stroke-width="2.6" stroke-linecap="round"/></svg><span class="bt"><span class="bn">Finance Errata</span><span class="tag">Independent, reproducible checks of financial research, investment software and the data behind them</span><span class="sub">Every finding is tested, sent to the authors or maintainers first, and recorded openly with code to check it<span class="by"> · Maintained by Mark L. Morrissey, Ph.D.</span></span></span></a></div></div>
+<nav class="site"><div class="wrap"><a href="/#register">Register</a><a class="navsw" href="/software/defects.html">Software defects</a><a href="/topics/">Topics</a><a href="/checked.html">What we checked</a><a href="/software/commercial-use.html">Commercial use</a><a href="/classics.html">Does it still hold?</a><a href="/backtests.html">Why backtests mislead</a><a href="/search.html">Search</a><a href="/doi.html">Discuss a DOI</a><a href="/report.html">Write to us</a><a href="/about.html">How it works</a><a href="/policies.html">Policies</a><a href="/updates.html">Updates</a><a href="/subscribe.html">Subscribe</a></div></nav>
+<div class="nia"><div class="wrap"><b>Not investment advice.</b> Finance Errata checks whether published research results hold up. It does not tell anyone what to buy, sell or hold. <a href="/policies.html#advice">More</a></div></div></header>
+
+<main><div class="wrap">
+<p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
+<h1>alphalens-reloaded: Dollar-neutral factor portfolio can turn fully long or short</h1>
+<p class="lede">The equal-weight option is meant to hold as much long as short. When more than half the stocks have the same score, one side vanishes and the other gets all the money, so on a day every stock rose 1% the factor return shows +1% or -1% instead of zero.</p>
+<div class="meta"><span class="pill status st-fixed">Fixed in the code, not yet released</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are.">Significance: Medium</a><span>FE-S-0041</span></div>
+<dl class="legend"><dt>Status</dt><dd>The maintainers have corrected the code, but the version people normally install does not include the correction yet.</dd><dt>Significance</dt><dd>Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are. <a href="/about.html#software-scoring">How we score</a></dd></dl>
+<h2>The package</h2>
+<p>alphalens-reloaded is an open-source Python package: Performance analysis of predictive (alpha) factors: returns, information coefficients and turnover tearsheets. Open-source packages like this are free code that people and firms build their own tools and research on.</p>
+<h2>Technical details</h2>
+<p class="meta" style="display:block">For developers and anyone who wants to check the finding.</p>
+<p>Where the problem is: <code>performance.factor_weights with equal_weight=True</code></p>
+<p>When more than half of a day&#x27;s scores tie, centering on the median leaves only one side, which then receives the whole budget. The documented dollar-neutral portfolio becomes fully long or short, so on a day when every stock rose 1% the reported factor return is +1% or -1% instead of zero.</p>
+
+<table class="facts">
+<tr><th>Entry</th><td>FE-S-0041</td></tr>
+<tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
+<tr><th>Significance</th><td><strong>Medium</strong> (4 of 6)<div class="meta" style="display:block;margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
+<tr><th>Status</th><td>Fixed in the code, not yet released<div class="meta" style="display:block;margin-top:4px">The maintainers have corrected the code, but the version people normally install does not include the correction yet.</div></td></tr>
+<tr><th>Fix</th><td>Fix merged into the code, not yet in a release<div class="meta" style="display:block;margin-top:4px">Written by the maintainers</div></td></tr>
+<tr><th>Upstream</th><td>Newly found (no earlier report found in the project&#x27;s issues and pull requests). Fixed by the maintainers on 15 Dec 2026 (commit a751d04, closes #77); not yet in a PyPI release. We confirmed the fix on the development branch.</td></tr>
+<tr><th>Versions affected</th><td>0.5.1 and current main</td></tr>
+<tr><th>Where reported</th><td>GitHub, with a runnable example: <a href="https://github.com/stefan-jansen/alphalens-reloaded/issues/77">Issue #77</a></td></tr>
+<tr><th>Effect on published research</th><td>Not assessed. We make no claim about any paper, report or result that may have used this function.</td></tr>
+<tr><th>Package</th><td><a href="/software/alphalens-reloaded.html">alphalens-reloaded in our software directory</a></td></tr>
+<tr><th>Date reported</th><td>2026-12-13</td></tr>
+</table>
+<p class="meta">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole, and most of these are volunteer projects that many people rely on.</p>
+<p class="note"><b>Not investment advice.</b> This entry says whether a calculation in a software package is correct. It is not a recommendation about any strategy, product or security.</p>
+<section class="respond" id="respond"><h2>Maintainers: respond or object</h2>
+<p>If you maintain this package and think we have misread something, reply on the GitHub issue or <a href="/report.html?kind=response&amp;entry=alphalens-reloaded%3A%20Dollar-neutral%20factor%20portfolio%20can%20turn%20fully%20long%20or%20short">send us your response</a>. If it shows our finding is wrong, we correct or withdraw the entry openly (see <a href="/policies.html#corrections">Corrections</a>).</p></section>
+<section class="comments"><h2>Discussion</h2><p class="meta" style="display:block">Questions and discussion are welcome: ask other readers, the authors or the maintainer. Authors are especially welcome to reply. Comments use GitHub Discussions (sign in with GitHub). No GitHub account? <a href="/report.html">Write to us</a>.</p>
+<div class="policy"><b>Found a new error?</b> Please tell the authors first, or <a href="/report.html">report it to us privately</a>. New error claims posted here may be hidden until the authors have been contacted. <a href="/about.html#posting">Posting policy</a></div>
+
+<script src="https://giscus.app/client.js" data-repo="klemmeri/finance-errata" data-repo-id="R_kgDOWRIzeA" data-category="Announcements" data-category-id="DIC_kwDOWRIzeM4DNfuB" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section>
+
+</div></main>
+<footer class="site"><div class="wrap"><b>Not investment advice.</b> Nothing on this site is a recommendation to buy, sell or hold any security, fund or strategy. The maintainer is not a licensed financial adviser. · Maintained by Mark L. Morrissey, Ph.D. Content CC BY 4.0; code MIT. Corrections to our own entries are made openly and dated. · <a href="/policies.html">Policies and privacy</a> · <a href="/policies.html#conflicts">Conflicts of interest</a> · <a href="/updates.html">Site updates</a> · <a href="/report.html">Write to us</a> · <a href="/subscribe.html">Monthly email update</a></div></footer>
+<script>(function(){var N=function(x){return x.replace(/index\.html$/,'').replace(/\.html$/,'')},h=N(location.pathname),L=[].slice.call(document.querySelectorAll('nav.site a')),P=function(a){return N(new URL(a.href).pathname)};var m=L.filter(function(a){return P(a)===h})[0]||L.filter(function(a){var q=P(a);return q.length>1&&q.slice(-1)==='/'&&h.indexOf(q)===0})[0]||(h.indexOf('/entries/')===0?L[0]:null);if(m)m.setAttribute('aria-current','page');})();</script>
+</body></html>
