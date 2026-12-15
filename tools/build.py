@@ -261,12 +261,46 @@ def sw_status(f):
     stg = f.get("fix_stage", "none")
     if stg == "released":
         rel = f.get("fix_release") or "a release"
-        return "fixed", "Fixed", f"Fixed by the maintainers and released ({rel})"
+        return "fixed", "Fixed", f"Fixed in a released version ({rel})"
     if stg == "merged":
-        return "fixed", "Fixed, unreleased", "Fixed by the maintainers, not yet in a release"
+        return "fixed", "Fixed, not yet released", "Fixed in the code, not yet released"
     if f.get("maintainer_reply"):
-        return "acknowledged", "Acknowledged", "Acknowledged by the maintainers"
-    return "reported", "Open", "Reported to the maintainers, still open"
+        return "acknowledged", "Acknowledged", "Maintainers replied, not fixed yet"
+    return "reported", "Open", "Maintainers told, no reply yet"
+
+
+def sw_status_help(f):
+    """One plain sentence saying what the status means for someone using the package."""
+    stg = f.get("fix_stage", "none")
+    if stg == "released":
+        return "The maintainers corrected it in a released version. Older versions still give the wrong result."
+    if stg == "merged":
+        return ("The maintainers have corrected the code, but the version people normally install "
+                "does not include the correction yet.")
+    if stg == "proposed":
+        return "A correction has been proposed but not yet accepted by the maintainers. Current versions still give the wrong result."
+    if f.get("maintainer_reply"):
+        return "The maintainers have replied. Current versions still give the wrong result."
+    return "We reported it to the maintainers on GitHub. They have not replied yet."
+
+
+SIG_HELP = {"High": "High (5 or 6 out of 6): the wrong result can change a reported figure a lot, the package or function is widely used, and we are sure of the error.",
+            "Medium": "Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are."}
+
+
+LABEL_KEY = """<details class="key"><summary>What the labels mean</summary><dl>
+<dt>Open</dt><dd>We reported the problem to the people who wrote it (the authors of a paper, or the maintainers of a software package). They have not replied yet.</dd>
+<dt>Acknowledged</dt><dd>They have replied. The problem is not corrected yet.</dd>
+<dt>Fixed, not yet released</dt><dd>The software&rsquo;s code has been corrected, but the version people normally install does not include the correction yet.</dd>
+<dt>Fixed, or Corrected</dt><dd>The correction is published: a new software version, or an erratum for a paper. Older versions still have the problem.</dd>
+<dt>Medium and High</dt><dd>How significant the error is, scored out of 6 on how much it can change a result, how widely the paper or package is used, and how sure we are. Medium is 3 or 4, High is 5 or 6. Anything lower is not published. <a href="/about.html#significance">How we score</a>.</dd>
+</dl></details>"""
+
+
+def sw_legend(f, cls):
+    """Short visible key under the labels on a software entry (no hover needed on a phone or iPad)."""
+    return (f'<dl class="legend"><dt>Status</dt><dd>{e(sw_status_help(f))}</dd>'
+            f'<dt>Significance</dt><dd>{e(SIG_HELP[cls])} <a href="/about.html#software-scoring">How we score</a></dd></dl>')
 
 
 def sw_on_register(f):
@@ -306,6 +340,8 @@ sw_entries = []
 for f in SW["findings"]:
     if f.get("fix_stage", "none") != "none" and f.get("fix_by") not in FIX_BY:
         raise SystemExit(f"{f['id']} has a fix but no valid fix_by (maintainer, us or contributor).")
+    if not f.get("headline") or not f.get("plain"):
+        raise SystemExit(f"{f['id']} needs a plain-language 'headline' and 'plain' summary (see data/SCHEMA.md).")
     cls, score = sw_rating(f)
     st, label, stext = sw_status(f)
     f["_status"] = (st, label, stext)
@@ -313,11 +349,12 @@ for f in SW["findings"]:
     if not f["_on_register"]:
         continue
     pk = PKG.get(f["package"], {})
-    title = f"{f['package']}: {f['where']}"
+    title = f"{f['package']}: {f['headline']}"
     sid = f["slug"]
     ent = dict(id=sid, fe_id=f["id"], title=title, target=f["package"], type="software", paper_type="Software",
                data_used="", conflict=False, status=st, status_label=label, status_text=stext, significance=cls,
-               reported=f["reported"], updated=f.get("maintainer_reply") or f["reported"], summary=f["what"],
+               reported=f["reported"], updated=f.get("maintainer_reply") or f["reported"], summary=f["plain"],
+               tech=f["what"], where=f["where"], status_help=sw_status_help(f), lang=f["lang"],
                verdict="Software defect, confirmed by rerunning the code", about=pk.get("does", ""), dispute="",
                fixed=f.get("maintainer_reply", "") if st == "fixed" else "", target_doi="", dois=[],
                topics=f.get("topics", []), package=f["package"], package_id=pk.get("id", ""))
@@ -326,17 +363,21 @@ for f in SW["findings"]:
     pklink = f'<a href="/software/{e(pk["id"])}.html">{e(f["package"])} in our software directory</a>' if pk else e(f["package"])
     body = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
 <h1>{e(title)}</h1>
-<div class="meta"><span class="pill status st-{st}">{e(stext)}</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#significance" title="How significance is scored">Significance: {cls}</a><span>{e(f["id"])}</span></div>
-<h2>What it is</h2>
-<p>{e(f['package'])} ({e(f['lang'])}){(': ' + e(pk['does'])) if pk.get('does') else ''} The defect is in <code>{e(f['where'])}</code>.</p>
-<h2>Finding</h2>
+<p class="lede">{e(f['plain'])}</p>
+<div class="meta"><span class="pill status st-{st}">{e(stext)}</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="{e(SIG_HELP[cls])}">Significance: {cls}</a><span>{e(f["id"])}</span></div>
+{sw_legend(f, cls)}
+<h2>The package</h2>
+<p>{e(f['package'])} is an open-source {e(f['lang'])} package{(': ' + e(pk['does'].rstrip('.')) + '.') if pk.get('does') else '.'} Open-source packages like this are free code that people and firms build their own tools and research on.</p>
+<h2>Technical details</h2>
+<p class="meta" style="display:block">For developers and anyone who wants to check the finding.</p>
+<p>Where the problem is: <code>{e(f['where'])}</code></p>
 <p>{e(f['what'])}</p>
 {prev}
 <table class="facts">
 <tr><th>Entry</th><td>{e(f['id'])}</td></tr>
 <tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
 <tr><th>Significance</th><td><strong>{cls}</strong> ({e(score)} of 6)<div class="meta" style="display:block;margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
-<tr><th>Status</th><td>{e(stext)}</td></tr>
+<tr><th>Status</th><td>{e(stext)}<div class="meta" style="display:block;margin-top:4px">{e(sw_status_help(f))}</div></td></tr>
 <tr><th>Fix</th><td>{e(FIX_STAGE.get(f.get('fix_stage', 'none'), ''))}{(' (' + e(f['fix_release']) + ')') if f.get('fix_release') else ''}{('<div class="meta" style="display:block;margin-top:4px">' + fix_by_text(f) + '</div>') if fix_by_text(f) else ''}</td></tr>
 <tr><th>Upstream</th><td>{e(_UP[f['upstream']])}. {e(f['state'])}</td></tr>
 <tr><th>Versions affected</th><td>{e(f['versions'])}</td></tr>
@@ -350,7 +391,7 @@ for f in SW["findings"]:
 <section class="respond" id="respond"><h2>Maintainers: respond or object</h2>
 <p>If you maintain this package and think we have misread something, reply on the GitHub issue or <a href="/report.html?kind=response&amp;entry={_q(title, safe='')}">send us your response</a>. If it shows our finding is wrong, we correct or withdraw the entry openly (see <a href="/policies.html#corrections">Corrections</a>).</p></section>
 {GISCUS}"""
-    _d = f"{stext}. {f['what']}"
+    _d = f"{f['plain']} {stext}."
     if len(_d) > 155:
         _d = _d[:154].rsplit(" ", 1)[0].rstrip(",;:–— ") + "…"
     (ROOT / "entries" / f"{sid}.html").write_text(page(f"{title} — {NAME}", _d, body))
@@ -403,7 +444,8 @@ def _swrow(f):
     st, label, stext = f["_status"]
     pk = PKG.get(f["package"], {})
     name = f'<a href="/software/{e(pk["id"])}.html">{e(f["package"])}</a>' if pk else e(f["package"])
-    what = (f'<a href="/entries/{e(f["slug"])}.html">{e(f["where"])}</a>' if f["_on_register"] else e(f["where"]))
+    what = (f'<a href="/entries/{e(f["slug"])}.html">{e(f["headline"])}</a>' if f["_on_register"] else e(f["headline"]))
+    what += f'<div class="meta"><code>{e(f["where"])}</code></div>'
     return (f'<tr><td>{name}</td><td>{what}</td><td>{e(sw_rating(f)[0])} ({e(str(f["score"]))}/6)</td>'
             f'<td>{e(_UPSHORT[f["upstream"]])}</td><td><span class="pill status st-{st}" title="{e(stext)}">{e(label)}</span><div class="meta">{e(stext)}</div></td>'
             f'<td><a href="{e(f["link"])}">{e(f["link_text"])}</a></td></tr>')
@@ -411,7 +453,7 @@ n_sw = len(SW["findings"]); n_pk = len({f["package"] for f in SW["findings"]})
 sw_html = f"""<h2 id="software-findings">Software defects we found</h2>
 <p>{n_sw} defects in {n_pk} open-source packages, each confirmed by rerunning the code ourselves, rated Medium or High on our <a href="/about.html#significance">six-point scale</a>, and reported to the maintainers on GitHub with a runnable example. <a href="/software/defects.html">Search and filter all defects</a>. Each package has a page in the <a href="/software/">software directory</a>, with what we tested and what passed. A defect gets its own register entry once the maintainers reply or three weeks pass; the linked rows below already have one.</p>
 <div class="note"><p style="margin:0"><b>The maintainers have been told.</b> Every defect here was reported on the project&rsquo;s public GitHub page before it was listed. A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package as a whole. We make no claim here about any paper, report or result that may have used these functions. (Some test data are option-income indexes; see our <a href="/policies.html#conflicts">conflicts of interest</a>.)</p></div>
-<div class="tablewrap"><table class="data swtable"><tr><th>Package</th><th>Function</th><th>Rating</th><th>Upstream</th><th>Status</th><th>Report</th></tr>
+<div class="tablewrap"><table class="data swtable"><tr><th>Package</th><th>What goes wrong</th><th>Rating</th><th>Upstream</th><th>Status</th><th>Report</th></tr>
 {"".join(_swrow(f) for f in SW["findings"])}</table></div>
 <p class="meta" style="display:block">List last updated {e(SW["updated"])}. Found something wrong here? <a href="/report.html?kind=comment">Write to us</a>.</p>"""
 body = f"""<h1>What we checked</h1>
@@ -472,16 +514,17 @@ def _pkdefect(f):
     st, label, stext = f["_status"]
     cls, score = sw_rating(f)
     if f["_on_register"]:
-        head = f'<a href="/entries/{e(f["slug"])}.html">{e(f["where"])}</a>'
+        head = f'<a href="/entries/{e(f["slug"])}.html">{e(f["headline"])}</a>'
         when = ""
     else:
-        head = e(f["where"])
+        head = e(f["headline"])
         when = (f'<p class="meta" style="display:block;margin:6px 0 0">Maintainers notified on {e(f["reported"])}. '
                 f'A full register entry follows when they reply, or on {sw_eligible_date(f)}.</p>')
     return (f'<article class="entry"><h3>{head}</h3>'
             f'<div class="meta"><span class="pill status st-{st}">{e(stext)}</span><span class="pill sig">Significance: {cls} ({e(str(score))}/6)</span>'
             f'<span>{e(f["id"])}</span><span>Reported {e(f["reported"])}</span><span>Versions: {e(f["versions"])}</span></div>'
-            f'<p style="margin:6px 0 0">{e(f["what"])}</p>'
+            f'<p style="margin:6px 0 0">{e(f["plain"])}</p>'
+            f'<details class="tech"><summary>Technical details</summary><p><code>{e(f["where"])}</code></p><p>{e(f["what"])}</p></details>'
             f'<p style="margin:6px 0 0"><a href="{e(f["link"])}">{e(f["link_text"])}</a> · {e(_UPSHORT[f["upstream"]])} · Fix: {e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}{(". " + fix_by_text(f)) if fix_by_text(f) else ""}. Upstream: {e(f["state"])}</p>{when}</article>')
 cards = []
 n_fixed_sw = sum(1 for f in SW["findings"] if f.get("fix_stage") in ("merged", "released"))
@@ -545,13 +588,13 @@ def _pkname(f):
     pk = PKG.get(f["package"], {})
     return f'<a href="/software/{e(pk["id"])}.html">{e(f["package"])}</a>' if pk else e(f["package"])
 def _fname(f):
-    return f'<a href="/entries/{e(f["slug"])}.html">{e(f["where"])}</a>' if f["_on_register"] else e(f["where"])
+    return f'<a href="/entries/{e(f["slug"])}.html">{e(f["headline"])}</a>' if f["_on_register"] else e(f["headline"])
 def _latest(f):
     st, label, stext = f["_status"]
     cls, score = sw_rating(f)
     return (f'<li><div class="swl-top"><span class="swl-pkg">{_pkname(f)}</span><span class="swl-fn">{_fname(f)}</span></div>'
-            f'<p>{e(_first_sentence(f["what"]))}</p>'
-            f'<div class="meta"><span class="pill status st-{st}">{e(label)}</span><span class="pill sig">{cls} ({e(str(score))}/6)</span>'
+            f'<p>{e(f["plain"])}</p>'
+            f'<div class="meta"><span class="pill status st-{st}" title="{e(sw_status_help(f))}">{e(stext)}</span><span class="pill sig" title="{e(SIG_HELP[cls])}">{cls} significance</span>'
             f'<span>{e(f["lang"])}</span><span>Reported {e(f["reported"])}</span><a href="{e(f["link"])}">{e(f["link_text"])} on GitHub</a></div></li>')
 SW_LATEST_N = 5
 sw_latest_html = f"""<section class="swfeature" aria-labelledby="swf-h">
@@ -568,6 +611,7 @@ sw_latest_html = f"""<section class="swfeature" aria-labelledby="swf-h">
 <p class="meta swf-cu">{CU["companies"]} companies publicly list a package with a defect on this register as a dependency of their software. {CU_CAVEAT} <a href="/software/commercial-use.html">How we count</a>.</p>
 <h3>Latest filings</h3>
 <ul class="swlatest">{"".join(_latest(f) for f in SW_SORTED[:SW_LATEST_N])}</ul>
+{LABEL_KEY}
 <p class="meta swf-note">A listing says that one function gave a wrong result in the versions shown. It is not a verdict on the package, and we make no claim about any paper or result that used it. <a href="/software/defects.html">All defects</a> · <a href="/software/">Software directory</a> · <a href="/about.html#software-scoring">How we test and score software</a></p>
 </section>"""
 
@@ -575,9 +619,9 @@ def _deflrow(f):
     st, label, stext = f["_status"]
     cls, score = sw_rating(f)
     pk = PKG.get(f["package"], {})
-    return (f'<tr data-pkg="{e(f["package"])}" data-sig="{cls}" data-status="{st}" data-fix="{e(f.get("fix_stage", "none"))}" data-by="{e(f.get("fix_by", ""))}" data-q="{e((f["package"]+" "+f["where"]+" "+f["what"]+" "+f["id"]).lower())}">'
+    return (f'<tr data-pkg="{e(f["package"])}" data-sig="{cls}" data-status="{st}" data-fix="{e(f.get("fix_stage", "none"))}" data-by="{e(f.get("fix_by", ""))}" data-q="{e((f["package"]+" "+f["headline"]+" "+f["plain"]+" "+f["where"]+" "+f["what"]+" "+f["id"]).lower())}">'
             f'<td class="nowrap">{e(f["reported"])}</td><td>{_pkname(f)}<div class="meta">{e(f["lang"])}</div></td>'
-            f'<td><strong>{_fname(f)}</strong><div class="swwhat">{e(f["what"])}</div><div class="meta">{e(f["id"])} · Versions: {e(f["versions"])} · {e(_UPSHORT[f["upstream"]])}</div></td>'
+            f'<td><strong>{_fname(f)}</strong><div class="swwhat">{e(f["plain"])}</div><details class="tech"><summary>Technical details</summary><p><code>{e(f["where"])}</code></p><p>{e(f["what"])}</p></details><div class="meta">{e(f["id"])} · Versions: {e(f["versions"])} · {e(_UPSHORT[f["upstream"]])}</div></td>'
             f'<td>{cls}<div class="meta">{e(str(score))}/6</div></td>'
             f'<td><span class="pill status st-{st}">{e(label)}</span><div class="meta">{e(FIX_STAGE.get(f.get("fix_stage", "none"), ""))}</div>{('<div class="meta">' + fix_by_text(f) + '</div>') if fix_by_text(f) else ''}</td>'
             f'<td><a href="{e(f["link"])}">{e(f["link_text"])}</a></td></tr>')
@@ -617,8 +661,9 @@ defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">
   <select id="status" aria-label="Status"><option value="">All statuses</option><option value="reported">Reported, open</option><option value="acknowledged">Acknowledged</option><option value="proposed">Fix proposed</option><option value="fixed">Fixed in the code</option></select>
   <select id="by" aria-label="Who wrote the fix"><option value="">Anyone wrote the fix</option><option value="maintainer">Fix by the maintainers</option><option value="us">Fix by Finance Errata</option><option value="contributor">Fix by an outside contributor</option></select>
 </div>
+{LABEL_KEY}
 <p class="meta" id="shown" style="display:block"></p>
-<div class="tablewrap"><table class="data swtable" id="swt"><thead><tr><th>Reported</th><th>Package</th><th>Function and what we found</th><th>Rating</th><th>Status</th><th>Report</th></tr></thead><tbody>
+<div class="tablewrap"><table class="data swtable" id="swt"><thead><tr><th>Reported</th><th>Package</th><th>What goes wrong</th><th>Rating</th><th>Status</th><th>Report</th></tr></thead><tbody>
 {"".join(_deflrow(f) for f in SW_SORTED)}</tbody></table></div>
 {cu_html}
 <p class="meta" style="display:block">List last updated {e(SW["updated"])}. Found something wrong here? <a href="/report.html?kind=comment">Write to us</a>.</p>
@@ -652,7 +697,7 @@ for src in sorted((ROOT / "pages").rglob("*.html")):
     n_sw_entries = sum(1 for x in entries if x.get("type") == "software")
     body = (t[m.end():].replace("%SW_DEFECTS%", str(n_sw)).replace("%SW_PACKAGES%", str(len(PK["packages"])))
             .replace("%SW_FIXED%", str(n_fixed_sw)).replace("%SW_ENTRIES%", str(n_sw_entries)).replace("%PAPER_ENTRIES%", str(n_paper_entries))
-            .replace("%SW_PENDING%", str(n_sw - n_sw_entries)).replace("%SW_LATEST%", sw_latest_html).replace("%PENDING_TILE%", f'<div class="stats">{pending_tile_html}</div>' if pending_tile_html else ""))
+            .replace("%SW_PENDING%", str(n_sw - n_sw_entries)).replace("%SW_LATEST%", sw_latest_html).replace("%LABEL_KEY%", LABEL_KEY).replace("%PENDING_TILE%", f'<div class="stats">{pending_tile_html}</div>' if pending_tile_html else ""))
     if n_sw == n_sw_entries:
         body = re.sub(r"; 0 more software defects join it[^.]*\.", ".", body)
     body = body.replace("%SCREENED%", str(CK["screened"])).replace("%ENTRIES%", str(n_named)).replace("%TOPIC_OPTIONS%", tops_opts)

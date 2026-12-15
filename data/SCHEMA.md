@@ -47,3 +47,14 @@ Every defect with `fix_stage` of `proposed`, `merged` or `released` must also ca
 | `fix_author` | no | GitHub name of the person who wrote the fix, for `maintainer` and `contributor`. |
 
 How to fill it in: check the author of the linked fix pull request or commit upstream. A pull request opened from `klemmeri` is `us`. If a maintainer takes over or rewrites a contributor's fix, record who wrote the merged code. The site shows it in the Status column of the defects list, on each entry and package page, and as the "Who wrote the fix" filter.
+
+## Software defects: plain-language fields (added 15 Dec 2026)
+
+Every defect in `data/software_findings.json` must carry two fields for visitors who are not programmers. `tools/build.py` stops if either is missing.
+
+| Field | Meaning |
+| --- | --- |
+| `headline` | A short title in everyday words, no function names (e.g. `Year-to-date return wrong when a month has no prices`). Shown after the package name as the entry title. |
+| `plain` | One or two sentences saying what goes wrong and, where we verified it, by how much, with an everyday example. Shown first on the entry, the home page and the defects list. |
+
+Keep both no broader than `what`: no claims about who uses the function, no claims about papers, no advice. `where` and `what` stay as the technical detail further down.

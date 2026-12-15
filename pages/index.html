@@ -22,7 +22,8 @@
   <select id="topic" aria-label="Topic"><option value="">All topics</option>%TOPIC_OPTIONS%</select>
   <select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="sig">Most significant first</option></select>
 </div>
-<p class="signote">Significance (High or Medium) is scored on how much the result changes, how widely the paper or package is used, and how sure we are of the finding. Findings below Medium are not recorded. <a href="/about.html#significance">How we score it</a>.</p>
+<p class="signote">Each entry starts with a plain description of what goes wrong. Technical details for developers are further down each entry.</p>
+%LABEL_KEY%
 <div id="list" aria-live="polite"></div>
 <p class="meta" style="margin-top:20px">Data: <a href="/entries.json">entries.json</a> (free to reuse under CC BY 4.0).</p>
 <!--SCRIPT-->
@@ -32,15 +33,16 @@ let all=[];
 function render(){
   const tp=document.getElementById('topic').value, q=document.getElementById('q').value.toLowerCase(), t=document.getElementById('type').value, s=document.getElementById('status').value, g=document.getElementById('sig').value, so=document.getElementById('sort').value;
   const ord={High:2,Medium:1};
-  const rows=all.filter(e=>(!tp||(e.topics||[]).some(x=>x.split('/')[0]===tp))&&(!t||e.type===t)&&(!s||e.status===s)&&(!g||e.significance===g)&&(!q||(e.title+' '+e.target+' '+e.summary+' '+(e.about||'')+' '+(e.fe_id||'')).toLowerCase().includes(q)))
+  const rows=all.filter(e=>(!tp||(e.topics||[]).some(x=>x.split('/')[0]===tp))&&(!t||e.type===t)&&(!s||e.status===s)&&(!g||e.significance===g)&&(!q||(e.title+' '+e.target+' '+e.summary+' '+(e.about||'')+' '+(e.tech||'')+' '+(e.where||'')+' '+(e.fe_id||'')).toLowerCase().includes(q)))
     .sort((a,b)=>so==='sig'?(ord[b.significance]-ord[a.significance])||b.reported.localeCompare(a.reported):b.reported.localeCompare(a.reported)||(ord[b.significance]-ord[a.significance]));
   if(!all.length){document.getElementById('list').innerHTML='<p class="empty">No entries yet. An entry appears only after the authors or maintainers have replied or three weeks have passed.</p>';return;}
   document.getElementById('list').innerHTML=rows.length?rows.map(e=>`<article class="entry">
     <h3><a href="/entries/${esc(e.id)}.html">${esc(e.title)}</a></h3>
-    <div class="meta"><span class="pill status st-${esc(e.status)}">${esc(e.status_text||e.status_label)}</span><span class="pill type">${esc(e.paper_type||'')}</span><a class="pill sig" href="/about.html#significance" title="How significance is scored">Significance: ${esc(e.significance)}</a>${e.conflict?'<a class="pill type" href="/policies.html#conflicts">Conflict disclosed</a>':''}<span>Reported ${esc(e.reported)}</span>${e.fe_id?`<span>${esc(e.fe_id)}</span>`:''}${e.fixed?`<span>${e.type==='software'?'Fixed':'Corrected'} ${esc(e.fixed)}</span>`:''}</div>
-    ${e.about?`<p class="about"><strong>${e.type==='software'?'What it is':'What the paper claims'}:</strong> ${esc(e.about)}</p>`:''}
+    <div class="meta"><span class="pill status st-${esc(e.status)}"${e.status_help?` title="${esc(e.status_help)}"`:''}>${esc(e.status_text||e.status_label)}</span><span class="pill type">${esc(e.paper_type||'')}</span><a class="pill sig" href="/about.html#significance" title="How significance is scored">Significance: ${esc(e.significance)}</a>${e.conflict?'<a class="pill type" href="/policies.html#conflicts">Conflict disclosed</a>':''}<span>Reported ${esc(e.reported)}</span>${e.fe_id?`<span>${esc(e.fe_id)}</span>`:''}${e.fixed?`<span>${e.type==='software'?'Fixed':'Corrected'} ${esc(e.fixed)}</span>`:''}</div>
+    ${e.type==='software'?`<p style="margin:6px 0 0"><strong>What goes wrong:</strong> ${esc(e.summary)}</p>${e.status_help?`<p class="meta" style="display:block;margin:4px 0 0">${esc(e.status_help)}</p>`:''}<details class="tech"><summary>Technical details</summary><p><code>${esc(e.where||'')}</code></p><p>${esc(e.tech||'')}</p></details>`:
+    `${e.about?`<p class="about"><strong>What the paper claims:</strong> ${esc(e.about)}</p>`:''}
     ${e.verdict?`<p style="margin:6px 0 0"><strong>Verdict:</strong> ${esc(e.verdict)}</p>`:''}
-    <p style="margin:6px 0 0"><strong>What we found:</strong> ${esc(e.summary)}</p>${e.dispute?`<p class="dispute"><strong>What the authors dispute:</strong> ${esc(e.dispute)}</p>`:''}</article>`).join(''):'<p class="meta">No entries match.</p>';
+    <p style="margin:6px 0 0"><strong>What we found:</strong> ${esc(e.summary)}</p>`}${e.dispute?`<p class="dispute"><strong>What the authors dispute:</strong> ${esc(e.dispute)}</p>`:''}</article>`).join(''):'<p class="meta">No entries match.</p>';
 }
 function stats(){const c=f=>all.filter(f).length;
   const items=[[all.length,'register entries'],[c(e=>e.type!=='software'),'paper entries'],[c(e=>e.type==='software'),'software entries'],[c(e=>e.status==='fixed'),'fixed or corrected'],[c(e=>e.status==='acknowledged'),'acknowledged'],[c(e=>e.status==='disputed'),'disputed'],[c(e=>e.significance==='High'),'High significance'],[c(e=>e.significance==='Medium'),'Medium']];

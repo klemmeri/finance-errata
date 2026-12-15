@@ -139,8 +139,8 @@ a.stat b{color:var(--accent)}
 .swlatest{list-style:none;margin:0;padding:0}
 .swlatest li{border-top:1px solid var(--line);padding:10px 0}
 .swl-top{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
-.swl-pkg{font-weight:700}.swl-pkg a{color:var(--fg)}
-.swl-fn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px}
+.swl-pkg{font-weight:700}.swl-pkg a{color:var(--fg)}.swl-pkg::after{content:":"}
+.swl-fn{font-size:16px;font-weight:600}
 .swlatest li p{margin:4px 0 6px;font-size:15.5px}
 .swlatest .pill.status{font-size:13.5px;padding:2px 10px}
 .swf-note{display:block;margin:6px 0 0;border-top:1px solid var(--line);padding-top:10px}
@@ -199,3 +199,15 @@ table.swtable .pill{white-space:nowrap}
 /* code samples on guide pages */
 .post pre{background:#f5f5f2;border:1px solid #ddd;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em;line-height:1.45;max-width:100%}
 .post pre code{font-family:ui-monospace,Menlo,Consolas,monospace}
+/* plain-language keys (15 Dec 2026) */
+.legend{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:12px 0 4px;padding:10px 14px;background:var(--infobg);border-radius:8px;font-size:15px;line-height:1.45}
+.legend dt{font-weight:700}.legend dd{margin:0}
+@media (max-width:560px){.legend{grid-template-columns:1fr}.legend dd{margin-bottom:6px}}
+.key{margin:8px 0 16px;font-size:15px;line-height:1.45}
+.key summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.key dl{margin:8px 0 0;padding:10px 14px;background:var(--infobg);border-radius:8px}
+.key dt{font-weight:700;margin-top:6px}.key dt:first-child{margin-top:0}.key dd{margin:0}
+details.tech{margin:6px 0 0;font-size:14.5px}
+details.tech summary{cursor:pointer;color:var(--muted)}
+details.tech p{margin:4px 0}
+details.tech code{overflow-wrap:anywhere}
