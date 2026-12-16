@@ -13,8 +13,8 @@
 <p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
 <h1>okama: Early losses are missed, so a spending-cut rule may never trigger</h1>
 <p class="lede">Drawdowns are measured from the first new high rather than from the starting value, so a fall right after the start is not counted. A withdrawal rule meant to cut spending after a 20% fall then fails to act: in our test, $1 million that fell 25% ran out after 250 months instead of keeping about $102,000.</p>
-<div class="meta"><span class="pill status st-fixed">Fixed in the code, not yet released</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="High (5 or 6 out of 6): the wrong result can change a reported figure a lot, the package or function is widely used, and we are sure of the error.">Significance: High</a><span>FE-S-0020</span></div>
-<dl class="legend"><dt>Status</dt><dd>The maintainers have corrected the code, but the version people normally install does not include the correction yet.</dd><dt>Significance</dt><dd>High (5 or 6 out of 6): the wrong result can change a reported figure a lot, the package or function is widely used, and we are sure of the error. <a href="/about.html#software-scoring">How we score</a></dd></dl>
+<div class="meta"><span class="pill status st-fixed">Fixed in a released version (okama 4.1.0)</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="High (5 or 6 out of 6): the wrong result can change a reported figure a lot, the package or function is widely used, and we are sure of the error.">Significance: High</a><span>FE-S-0020</span></div>
+<dl class="legend"><dt>Status</dt><dd>The maintainers corrected it in a released version. Older versions still give the wrong result.</dd><dt>Significance</dt><dd>High (5 or 6 out of 6): the wrong result can change a reported figure a lot, the package or function is widely used, and we are sure of the error. <a href="/about.html#software-scoring">How we score</a></dd></dl>
 <h2>The package</h2>
 <p>okama is an open-source Python package: Investment portfolio analysis, including withdrawal and financial-planning simulations. Open-source packages like this are free code that people and firms build their own tools and research on.</p>
 <h2>Technical details</h2>
@@ -26,9 +26,9 @@
 <tr><th>Entry</th><td>FE-S-0020</td></tr>
 <tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
 <tr><th>Significance</th><td><strong>High</strong> (5 of 6)<div class="meta" style="display:block;margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
-<tr><th>Status</th><td>Fixed in the code, not yet released<div class="meta" style="display:block;margin-top:4px">The maintainers have corrected the code, but the version people normally install does not include the correction yet.</div></td></tr>
-<tr><th>Fix</th><td>Fix merged into the code, not yet in a release<div class="meta" style="display:block;margin-top:4px">Written by the maintainers</div></td></tr>
-<tr><th>Upstream</th><td>Newly found (no earlier report found in the project&#x27;s issues and pull requests). Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch, which also fixes #172 and #173); not yet in a PyPI release (latest 4.0.2). We confirmed the fix on the dev branch: the $1 million example now cuts payments to $1,800 and keeps $102,000.</td></tr>
+<tr><th>Status</th><td>Fixed in a released version (okama 4.1.0)<div class="meta" style="display:block;margin-top:4px">The maintainers corrected it in a released version. Older versions still give the wrong result.</div></td></tr>
+<tr><th>Fix</th><td>Fix released (okama 4.1.0)<div class="meta" style="display:block;margin-top:4px">Written by the maintainers</div></td></tr>
+<tr><th>Upstream</th><td>Newly found (no earlier report found in the project&#x27;s issues and pull requests). Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch, which also fixes #172 and #173); released in okama 4.1.0 on PyPI (16 Dec 2026), which contains the fix commit (939e2b3). We confirmed the fix on the dev branch: the $1 million example now cuts payments to $1,800 and keeps $102,000.</td></tr>
 <tr><th>Versions affected</th><td>4.0.2 and current master</td></tr>
 <tr><th>Where reported</th><td>GitHub, with a runnable example: <a href="https://github.com/mbk-dev/okama/issues/171">Issue #171</a></td></tr>
 <tr><th>Effect on published research</th><td>Not assessed. We make no claim about any paper, report or result that may have used this function.</td></tr>

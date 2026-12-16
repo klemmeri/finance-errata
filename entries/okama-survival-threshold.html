@@ -13,8 +13,8 @@
 <p class="meta"><a href="/">← Register</a> · <a href="/software/">Software directory</a></p>
 <h1>okama: Retirement survival date comes too early</h1>
 <p class="lede">The tool reports when a portfolio would fall below a set floor. It grows the floor at a slightly different rate from the one it uses to discount wealth, so it reports running short earlier than it should. At 5% and a 30% floor it reported month 353 though the floor was never reached.</p>
-<div class="meta"><span class="pill status st-fixed">Fixed in the code, not yet released</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are.">Significance: Medium</a><span>FE-S-0021</span></div>
-<dl class="legend"><dt>Status</dt><dd>The maintainers have corrected the code, but the version people normally install does not include the correction yet.</dd><dt>Significance</dt><dd>Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are. <a href="/about.html#software-scoring">How we score</a></dd></dl>
+<div class="meta"><span class="pill status st-fixed">Fixed in a released version (okama 4.1.0)</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are.">Significance: Medium</a><span>FE-S-0021</span></div>
+<dl class="legend"><dt>Status</dt><dd>The maintainers corrected it in a released version. Older versions still give the wrong result.</dd><dt>Significance</dt><dd>Medium (3 or 4 out of 6): a real error that can change a reported figure, scored lower than High on how much, how widely used, or how sure we are. <a href="/about.html#software-scoring">How we score</a></dd></dl>
 <h2>The package</h2>
 <p>okama is an open-source Python package: Investment portfolio analysis, including withdrawal and financial-planning simulations. Open-source packages like this are free code that people and firms build their own tools and research on.</p>
 <h2>Technical details</h2>
@@ -26,9 +26,9 @@
 <tr><th>Entry</th><td>FE-S-0021</td></tr>
 <tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
 <tr><th>Significance</th><td><strong>Medium</strong> (4 of 6)<div class="meta" style="display:block;margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
-<tr><th>Status</th><td>Fixed in the code, not yet released<div class="meta" style="display:block;margin-top:4px">The maintainers have corrected the code, but the version people normally install does not include the correction yet.</div></td></tr>
-<tr><th>Fix</th><td>Fix merged into the code, not yet in a release<div class="meta" style="display:block;margin-top:4px">Written by the maintainers</div></td></tr>
-<tr><th>Upstream</th><td>Newly found (no earlier report found in the project&#x27;s issues and pull requests). Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch); not yet in a PyPI release (latest 4.0.2). We confirmed the fix on the dev branch: the 30% threshold is no longer reported as reached.</td></tr>
+<tr><th>Status</th><td>Fixed in a released version (okama 4.1.0)<div class="meta" style="display:block;margin-top:4px">The maintainers corrected it in a released version. Older versions still give the wrong result.</div></td></tr>
+<tr><th>Fix</th><td>Fix released (okama 4.1.0)<div class="meta" style="display:block;margin-top:4px">Written by the maintainers</div></td></tr>
+<tr><th>Upstream</th><td>Newly found (no earlier report found in the project&#x27;s issues and pull requests). Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch); released in okama 4.1.0 on PyPI (16 Dec 2026), which contains the fix commit (939e2b3). We confirmed the fix on the dev branch: the 30% threshold is no longer reported as reached.</td></tr>
 <tr><th>Versions affected</th><td>4.0.2</td></tr>
 <tr><th>Where reported</th><td>GitHub, with a runnable example: <a href="https://github.com/mbk-dev/okama/issues/172">Issue #172</a></td></tr>
 <tr><th>Effect on published research</th><td>Not assessed. We make no claim about any paper, report or result that may have used this function.</td></tr>

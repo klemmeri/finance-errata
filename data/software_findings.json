@@ -515,14 +515,14 @@
    "link": "https://github.com/mbk-dev/okama/issues/171",
    "link_text": "Issue #171",
    "reported": "2026-12-12",
-   "state": "Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch, which also fixes #172 and #173); not yet in a PyPI release (latest 4.0.2). We confirmed the fix on the dev branch: the $1 million example now cuts payments to $1,800 and keeps $102,000.",
+   "state": "Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch, which also fixes #172 and #173); released in okama 4.1.0 on PyPI (16 Dec 2026), which contains the fix commit (939e2b3). We confirmed the fix on the dev branch: the $1 million example now cuts payments to $1,800 and keeps $102,000.",
    "topics": [
     "withdrawal",
     "software"
    ],
-   "maintainer_reply": "2026-12-15",
-   "fix_stage": "merged",
-   "fix_release": "",
+   "maintainer_reply": "2026-12-16",
+   "fix_stage": "released",
+   "fix_release": "okama 4.1.0",
    "fix_by": "maintainer"
   },
   {
@@ -541,14 +541,14 @@
    "link": "https://github.com/mbk-dev/okama/issues/172",
    "link_text": "Issue #172",
    "reported": "2026-12-12",
-   "state": "Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch); not yet in a PyPI release (latest 4.0.2). We confirmed the fix on the dev branch: the 30% threshold is no longer reported as reached.",
+   "state": "Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch); released in okama 4.1.0 on PyPI (16 Dec 2026), which contains the fix commit (939e2b3). We confirmed the fix on the dev branch: the 30% threshold is no longer reported as reached.",
    "topics": [
     "withdrawal",
     "software"
    ],
-   "maintainer_reply": "2026-12-15",
-   "fix_stage": "merged",
-   "fix_release": "",
+   "maintainer_reply": "2026-12-16",
+   "fix_stage": "released",
+   "fix_release": "okama 4.1.0",
    "fix_by": "maintainer"
   },
   {
@@ -617,14 +617,14 @@
    "link": "https://github.com/mbk-dev/okama/issues/173",
    "link_text": "Issue #173",
    "reported": "2026-12-12",
-   "state": "Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch); not yet in a PyPI release (latest 4.0.2). We confirmed the fix on the dev branch: the IRR in our example is 12.68%.",
+   "state": "Fixed by the maintainers on 15 Dec 2026 (PR #193, merged into the dev branch); released in okama 4.1.0 on PyPI (16 Dec 2026), which contains the fix commit (939e2b3). We confirmed the fix on the dev branch: the IRR in our example is 12.68%.",
    "topics": [
     "withdrawal",
     "software"
    ],
-   "maintainer_reply": "2026-12-15",
-   "fix_stage": "merged",
-   "fix_release": "",
+   "maintainer_reply": "2026-12-16",
+   "fix_stage": "released",
+   "fix_release": "okama 4.1.0",
    "fix_by": "maintainer"
   },
   {
@@ -2295,13 +2295,13 @@
    "score": "4",
    "upstream": "new",
    "reported": "2026-12-14",
-   "state": "Open. The maintainer asked for a pull request; we opened pull request #227 with a fix and tests.",
+   "state": "Fixed by our pull request #227, merged by the maintainer on 16 Dec 2026; not yet in a release that we have confirmed.",
    "topics": [
     "metrics",
     "software"
    ],
-   "maintainer_reply": "2026-12-14",
-   "fix_stage": "proposed",
+   "maintainer_reply": "2026-12-16",
+   "fix_stage": "merged",
    "fix_release": "",
    "fix_by": "us",
    "fix_url": "https://github.com/dgorissen/pycel/pull/227"
