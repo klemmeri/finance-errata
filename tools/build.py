@@ -264,6 +264,10 @@ def sw_status(f):
         return "fixed", "Fixed", f"Fixed in a released version ({rel})"
     if stg == "merged":
         return "fixed", "Fixed, not yet released", "Fixed in the code, not yet released"
+    if f.get("maintainer_outcome") == "disputed":
+        return "disputed", "Disputed", "Disputed by the maintainer"
+    if f.get("maintainer_outcome") == "closed_nofix":
+        return "acknowledged", "Closed, not fixed", "Closed by the maintainer without a fix"
     if f.get("maintainer_reply"):
         return "acknowledged", "Acknowledged", "Maintainers replied, not fixed yet"
     return "reported", "Open", "Maintainers told, no reply yet"
@@ -279,6 +283,11 @@ def sw_status_help(f):
                 "does not include the correction yet.")
     if stg == "proposed":
         return "A correction has been proposed but not yet accepted by the maintainers. Current versions still give the wrong result."
+    if f.get("maintainer_outcome") == "disputed":
+        return ("The maintainer does not consider this a defect and closed the report. Our test result stands; "
+                "what the maintainer says is summarized below.")
+    if f.get("maintainer_outcome") == "closed_nofix":
+        return "The maintainer closed the report without changing the code. Current versions still give the wrong result."
     if f.get("maintainer_reply"):
         return "The maintainers have replied. Current versions still give the wrong result."
     return "We reported it to the maintainers on GitHub. They have not replied yet."
@@ -291,6 +300,8 @@ SIG_HELP = {"High": "High (5 or 6 out of 6): the wrong result can change a repor
 LABEL_KEY = """<details class="key"><summary>What the labels mean</summary><dl>
 <dt>Open</dt><dd>We reported the problem to the people who wrote it (the authors of a paper, or the maintainers of a software package). They have not replied yet.</dd>
 <dt>Acknowledged</dt><dd>They have replied. The problem is not corrected yet.</dd>
+<dt>Closed, not fixed</dt><dd>The maintainers closed the report without correcting the code. Current versions still have the problem.</dd>
+<dt>Disputed</dt><dd>The authors or maintainers disagree that it is an error. We say what they say, in our own words, next to our finding.</dd>
 <dt>Fixed, not yet released</dt><dd>The software&rsquo;s code has been corrected, but the version people normally install does not include the correction yet.</dd>
 <dt>Fixed, or Corrected</dt><dd>The correction is published: a new software version, or an erratum for a paper. Older versions still have the problem.</dd>
 <dt>Medium and High</dt><dd>How significant the error is, scored out of 6 on how much it can change a result, how widely the paper or package is used, and how sure we are. Medium is 3 or 4, High is 5 or 6. Anything lower is not published. <a href="/about.html#significance">How we score</a>.</dd>
@@ -349,13 +360,17 @@ for f in SW["findings"]:
     if not f["_on_register"]:
         continue
     pk = PKG.get(f["package"], {})
+    _verdict = ("Result confirmed by rerunning the code; the maintainer disputes that it is a defect"
+                if f.get("maintainer_outcome") == "disputed" else "Software defect, confirmed by rerunning the code")
+    _mpos = (f'<h2>What the maintainer says</h2>\n<p>{e(f["maintainer_position"])}</p>\n<h2>Our view</h2>\n<p>{e(f["our_view"])}</p>'
+             if f.get("maintainer_position") and f.get("our_view") else "")
     title = f"{f['package']}: {f['headline']}"
     sid = f["slug"]
     ent = dict(id=sid, fe_id=f["id"], title=title, target=f["package"], type="software", paper_type="Software",
                data_used="", conflict=False, status=st, status_label=label, status_text=stext, significance=cls,
                reported=f["reported"], updated=f.get("maintainer_reply") or f["reported"], summary=f["plain"],
                tech=f["what"], where=f["where"], status_help=sw_status_help(f), lang=f["lang"],
-               verdict="Software defect, confirmed by rerunning the code", about=pk.get("does", ""), dispute="",
+               verdict=_verdict, about=pk.get("does", ""), dispute=f.get("maintainer_position", ""),
                fixed=f.get("maintainer_reply", "") if st == "fixed" else "", target_doi="", dois=[],
                topics=f.get("topics", []), package=f["package"], package_id=pk.get("id", ""))
     sw_entries.append(ent)
@@ -366,6 +381,7 @@ for f in SW["findings"]:
 <p class="lede">{e(f['plain'])}</p>
 <div class="meta"><span class="pill status st-{st}">{e(stext)}</span><span class="pill type">Software</span><a class="pill sig" href="/about.html#software-scoring" title="{e(SIG_HELP[cls])}">Significance: {cls}</a><span>{e(f["id"])}</span></div>
 {sw_legend(f, cls)}
+{_mpos}
 <h2>The package</h2>
 <p>{e(f['package'])} is an open-source {e(f['lang'])} package{(': ' + e(pk['does'].rstrip('.')) + '.') if pk.get('does') else '.'} Open-source packages like this are free code that people and firms build their own tools and research on.</p>
 <h2>Technical details</h2>
@@ -375,7 +391,7 @@ for f in SW["findings"]:
 {prev}
 <table class="facts">
 <tr><th>Entry</th><td>{e(f['id'])}</td></tr>
-<tr><th>Verdict</th><td>Software defect, confirmed by rerunning the code</td></tr>
+<tr><th>Verdict</th><td>{e(_verdict)}</td></tr>
 <tr><th>Significance</th><td><strong>{cls}</strong> ({e(score)} of 6)<div class="meta" style="display:block;margin-top:4px">Scored on realistic inputs and default settings; see <a href="/about.html#software-scoring">how software is scored</a>.</div></td></tr>
 <tr><th>Status</th><td>{e(stext)}<div class="meta" style="display:block;margin-top:4px">{e(sw_status_help(f))}</div></td></tr>
 <tr><th>Fix</th><td>{e(FIX_STAGE.get(f.get('fix_stage', 'none'), ''))}{(' (' + e(f['fix_release']) + ')') if f.get('fix_release') else ''}{('<div class="meta" style="display:block;margin-top:4px">' + fix_by_text(f) + '</div>') if fix_by_text(f) else ''}</td></tr>
@@ -688,7 +704,7 @@ defl = f"""<p class="meta"><a href="/">← Register</a> · <a href="/software/">
   <input id="q" type="search" placeholder="Search defects" aria-label="Search defects">
   <select id="pkg" aria-label="Package"><option value="">All packages</option>{pk_opts}</select>
   <select id="sig" aria-label="Significance"><option value="">All significance</option><option>High</option><option>Medium</option></select>
-  <select id="status" aria-label="Status"><option value="">All statuses</option><option value="reported">Reported, open</option><option value="acknowledged">Acknowledged</option><option value="proposed">Fix proposed</option><option value="fixed">Fixed in the code</option></select>
+  <select id="status" aria-label="Status"><option value="">All statuses</option><option value="reported">Reported, open</option><option value="acknowledged">Acknowledged</option><option value="disputed">Disputed</option><option value="proposed">Fix proposed</option><option value="fixed">Fixed in the code</option></select>
   <select id="by" aria-label="Who wrote the fix"><option value="">Anyone wrote the fix</option><option value="maintainer">Fix by the maintainers</option><option value="us">Fix by Finance Errata</option><option value="contributor">Fix by an outside contributor</option></select>
 </div>
 {LABEL_KEY}
