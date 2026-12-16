@@ -31,7 +31,8 @@ def clean(t, n=4000):
     return re.sub(r"\s+", " ", t).strip()[:n]
 
 entries = {e["id"]: e["title"] for e in json.load(open(ROOT / "entries.json"))}
-datasets = {d["id"]: d["name"] for d in json.load(open(ROOT / "data/datasets.json"))["datasets"]}
+_ds = ROOT / "data/datasets.json"  # Finance Errata has no dataset pages; keep the lookup optional
+datasets = {d["id"]: d["name"] for d in json.load(open(_ds))["datasets"]} if _ds.exists() else {}
 items, after = [], None
 while True:
     d = gql({"owner": OWNER, "name": NAME, "after": after})
