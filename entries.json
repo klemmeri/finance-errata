@@ -693,5 +693,38 @@
   ],
   "package": "pycel",
   "package_id": "pycel"
+ },
+ {
+  "id": "libreoffice-tbillyield-extra-day",
+  "fe_id": "FE-S-0106",
+  "title": "LibreOffice Calc: A Treasury bill's yield counted one day too many",
+  "target": "LibreOffice Calc",
+  "type": "software",
+  "paper_type": "Software",
+  "data_used": "",
+  "conflict": false,
+  "status": "fixed",
+  "status_label": "Fixed, not yet released",
+  "status_text": "Fixed in the code, not yet released",
+  "significance": "Medium",
+  "reported": "2026-12-15",
+  "updated": "2026-12-20",
+  "summary": "TBILLYIELD turns a Treasury bill's price into a yield. Calc added one day to the bill's life before dividing, so the yield of a short bill came out too low. For two real bills bought on 9 September 2025, that put the 28-day bill about 8 basis points behind the 56-day bill, when it should have been ahead.",
+  "tech": "getTbillyield adds one to the 30/360 day count (nDiff++) before computing (100/price - 1) x 360/days. For the 28-day and 56-day bills of the 9 Sep 2025 auctions, Calc returned 4.0442% and 4.1263%; the definition gives 4.1886% and 4.1263%. We reproduced this in LibreOffice 24.2.7.2 and read the code at 25.8.0.4. The bug had already been reported upstream, with Microsoft 365 matching the plain formula.",
+  "where": "TBILLYIELD (scaddins/source/analysis/financial.cxx, getTbillyield)",
+  "status_help": "The maintainers have corrected the code, but the version people normally install does not include the correction yet.",
+  "lang": "C++",
+  "verdict": "Software defect, confirmed by rerunning the code",
+  "about": "",
+  "dispute": "",
+  "fixed": "2026-12-20",
+  "target_doi": "",
+  "dois": [],
+  "topics": [
+   "metrics",
+   "software"
+  ],
+  "package": "LibreOffice Calc",
+  "package_id": ""
  }
 ]

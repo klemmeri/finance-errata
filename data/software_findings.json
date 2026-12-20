@@ -1,6 +1,6 @@
 {
  "_about": "Public list of software defects shown on checked.html#software-findings (tools/build.py). Only defects we verified ourselves (Medium 3/6 or higher) and that are on record upstream on GitHub. 'upstream' is one of: new (not previously reported, as far as our search of the project's issues and pull requests found), previously (already reported by someone else; we added an independent reproduction), rediscovered (a symptom was reported before, without the cause or a reproduction), fixed. 'state' is the plain-language state of the upstream issue; update it when maintainers respond. No claims about papers or research here. Fields added 13 Dec 2026 for the register: 'id' (permanent, FE-S-NNNN, never reused), 'slug' (entry page name, never changed), 'topics' (up to two topic keys from topics.json), 'maintainer_reply' (date the maintainers first replied, '' if not yet), 'fix_stage' (none, proposed, merged, released) and 'fix_release' (the release that ships the fix, once released). A defect gets a register entry page once maintainer_reply is set or 21 days have passed since 'reported' (rebuild the site to promote it). Fields added 15 Dec 2026 for visitors: 'headline' (a short plain-language title, no code names) and 'plain' (one or two sentences in everyday words saying what goes wrong and, where we verified it, by how much). Every new defect needs both; build.py stops if either is missing. Keep them no broader than 'what'.",
- "updated": "2026-12-15",
+ "updated": "2026-12-20",
  "findings": [
   {
    "id": "FE-S-0001",
@@ -2687,6 +2687,33 @@
    "fix_by": "contributor",
    "fix_author": "stoeggich",
    "fix_url": "https://github.com/portfolio-performance/portfolio/pull/6504"
+  },
+  {
+   "id": "FE-S-0106",
+   "slug": "libreoffice-tbillyield-extra-day",
+   "package": "LibreOffice Calc",
+   "lang": "C++",
+   "where": "TBILLYIELD (scaddins/source/analysis/financial.cxx, getTbillyield)",
+   "headline": "A Treasury bill's yield counted one day too many",
+   "plain": "TBILLYIELD turns a Treasury bill's price into a yield. Calc added one day to the bill's life before dividing, so the yield of a short bill came out too low. For two real bills bought on 9 September 2025, that put the 28-day bill about 8 basis points behind the 56-day bill, when it should have been ahead.",
+   "what": "getTbillyield adds one to the 30/360 day count (nDiff++) before computing (100/price - 1) x 360/days. For the 28-day and 56-day bills of the 9 Sep 2025 auctions, Calc returned 4.0442% and 4.1263%; the definition gives 4.1886% and 4.1263%. We reproduced this in LibreOffice 24.2.7.2 and read the code at 25.8.0.4. The bug had already been reported upstream, with Microsoft 365 matching the plain formula.",
+   "versions": "24.2.7.2 (replayed), 25.8.0.4 (source)",
+   "rating": "Medium",
+   "score": "4",
+   "upstream": "previously",
+   "link": "https://bugs.documentfoundation.org/show_bug.cgi?id=156572",
+   "link_text": "Bug 156572",
+   "reported": "2026-12-15",
+   "state": "Fixed by LibreOffice developer Julien Nabet on 20 Dec 2026 (\"Fix TBILLYIELD day count\"), committed to the master branch (commit 4ba7e6e, due in 27.8.0) and the 27.2 branch (commit c94f153, due in 27.2.0.2). Not yet in a release; we have not yet tested a daily build.",
+   "topics": [
+    "metrics",
+    "software"
+   ],
+   "maintainer_reply": "2026-12-20",
+   "fix_stage": "merged",
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_url": "https://git.libreoffice.org/core/commit/4ba7e6ef395da23c770b2725eeae67b44665afc6"
   }
  ]
 }
