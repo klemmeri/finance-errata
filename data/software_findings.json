@@ -1,6 +1,6 @@
 {
  "_about": "Public list of software defects shown on checked.html#software-findings (tools/build.py). Only defects we verified ourselves (Medium 3/6 or higher) and that are on record upstream on GitHub. 'upstream' is one of: new (not previously reported, as far as our search of the project's issues and pull requests found), previously (already reported by someone else; we added an independent reproduction), rediscovered (a symptom was reported before, without the cause or a reproduction), fixed. 'state' is the plain-language state of the upstream issue; update it when maintainers respond. No claims about papers or research here. Fields added 13 Dec 2026 for the register: 'id' (permanent, FE-S-NNNN, never reused), 'slug' (entry page name, never changed), 'topics' (up to two topic keys from topics.json), 'maintainer_reply' (date the maintainers first replied, '' if not yet), 'fix_stage' (none, proposed, merged, released) and 'fix_release' (the release that ships the fix, once released). A defect gets a register entry page once maintainer_reply is set or 21 days have passed since 'reported' (rebuild the site to promote it). Fields added 15 Dec 2026 for visitors: 'headline' (a short plain-language title, no code names) and 'plain' (one or two sentences in everyday words saying what goes wrong and, where we verified it, by how much). Every new defect needs both; build.py stops if either is missing. Keep them no broader than 'what'.",
- "updated": "2026-12-15",
+ "updated": "2026-12-21",
  "findings": [
   {
    "id": "FE-S-0001",
@@ -923,14 +923,17 @@
    "link": "https://github.com/Lumiwealth/quantstats_lumi/issues/93",
    "link_text": "Issue #93",
    "reported": "2026-12-13",
-   "state": "Open.",
+   "state": "Fixed by the maintainers on 21 Dec 2026 (commit aa27545, closes #93); tagged v1.1.7 on GitHub; we have not yet checked PyPI. We confirmed the fix: in our test, changing returns after a window ended no longer changes that window's alpha (v1.1.6 moved it from -0.00004 to 0.00101 a day; v1.1.7 leaves it at 0.00037).",
    "topics": [
     "metrics",
     "software"
    ],
-   "maintainer_reply": "",
-   "fix_stage": "none",
-   "fix_release": ""
+   "maintainer_reply": "2026-12-21",
+   "fix_stage": "merged",
+   "fix_release": "",
+   "fix_by": "maintainer",
+   "fix_author": "Robert Grzesik",
+   "fix_url": "https://github.com/Lumiwealth/quantstats_lumi/commit/aa27545"
   },
   {
    "id": "FE-S-0037",
