@@ -1,6 +1,6 @@
 {
  "_about": "Public list of software defects shown on checked.html#software-findings (tools/build.py). Only defects we verified ourselves (Medium 3/6 or higher) and that are on record upstream on GitHub. 'upstream' is one of: new (not previously reported, as far as our search of the project's issues and pull requests found), previously (already reported by someone else; we added an independent reproduction), rediscovered (a symptom was reported before, without the cause or a reproduction), fixed. 'state' is the plain-language state of the upstream issue; update it when maintainers respond. No claims about papers or research here. Fields added 13 Dec 2026 for the register: 'id' (permanent, FE-S-NNNN, never reused), 'slug' (entry page name, never changed), 'topics' (up to two topic keys from topics.json), 'maintainer_reply' (date the maintainers first replied, '' if not yet), 'fix_stage' (none, proposed, merged, released) and 'fix_release' (the release that ships the fix, once released). A defect gets a register entry page once maintainer_reply is set or 21 days have passed since 'reported' (rebuild the site to promote it). Fields added 15 Dec 2026 for visitors: 'headline' (a short plain-language title, no code names) and 'plain' (one or two sentences in everyday words saying what goes wrong and, where we verified it, by how much). Every new defect needs both; build.py stops if either is missing. Keep them no broader than 'what'.",
- "updated": "2026-12-21",
+ "updated": "2026-12-23",
  "findings": [
   {
    "id": "FE-S-0001",
@@ -277,12 +277,12 @@
    "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/288",
    "link_text": "Issue #288",
    "reported": "2026-12-12",
-   "state": "Open.",
+   "state": "Closed by the maintainers on 23 Dec 2026 as \"solved in version 8.0\". Our check of Riskfolio-Lib 8.0.0 finds the fix is partial: the first row now counts a loss from the starting value, but later rows still take the peak from the first recorded value, so a loss that begins at the start and keeps falling is still understated (returns of -10% and -10% give 10% in the sheet, 20% correct).",
    "topics": [
     "metrics",
     "software"
    ],
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-23",
    "fix_stage": "none",
    "fix_release": ""
   },
@@ -303,12 +303,12 @@
    "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/289",
    "link_text": "Issue #289",
    "reported": "2026-12-12",
-   "state": "Open.",
+   "state": "Closed by the maintainers on 23 Dec 2026 as \"solved in version 8.0\". Our check of Riskfolio-Lib 8.0.0 finds weights still not adding to 100%: in a four-asset case with bounds of 20% to 40% HRP returns a total of 102.4%, and in a random five-asset sweep 60 of 150 bound sets missed 100% (25 of 150 in 7.4.1).",
    "topics": [
     "portfolio",
     "software"
    ],
-   "maintainer_reply": "",
+   "maintainer_reply": "2026-12-23",
    "fix_stage": "none",
    "fix_release": ""
   },
@@ -328,14 +328,15 @@
    "link": "https://github.com/dcajasn/Riskfolio-Lib/issues/290",
    "link_text": "Issue #290",
    "reported": "2026-12-12",
-   "state": "Open.",
+   "state": "Fixed by the maintainers: closed on 23 Dec 2026 as \"solved in version 8.0\". We confirmed the fix in Riskfolio-Lib 8.0.0 (PyPI): the ratio now subtracts the matching annualized MAR, so a nonzero hurdle no longer changes the sign.",
    "topics": [
     "metrics",
     "software"
    ],
-   "maintainer_reply": "",
-   "fix_stage": "none",
-   "fix_release": ""
+   "maintainer_reply": "2026-12-23",
+   "fix_stage": "released",
+   "fix_release": "Riskfolio-Lib 8.0.0",
+   "fix_by": "maintainer"
   },
   {
    "id": "FE-S-0014",
@@ -1006,10 +1007,11 @@
    "score": "4",
    "upstream": "new",
    "reported": "2026-12-13",
-   "state": "Open.",
-   "maintainer_reply": "",
-   "fix_stage": "none",
-   "fix_release": ""
+   "state": "Fixed by the maintainers: closed on 23 Dec 2026 as \"solved in version 8.0\". We confirmed the fix in Riskfolio-Lib 8.0.0 (PyPI): after the frontier runs, the 1% risk limit is still set and the next portfolio keeps it at 1.00%.",
+   "maintainer_reply": "2026-12-23",
+   "fix_stage": "released",
+   "fix_release": "Riskfolio-Lib 8.0.0",
+   "fix_by": "maintainer"
   },
   {
    "id": "FE-S-0040",
