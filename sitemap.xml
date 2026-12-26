@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://financeerrata.org/about.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/backtests.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://financeerrata.org/checked.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://financeerrata.org/checked.html</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/classics.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/doi.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/entries/alphalens-equal-weight-tied-scores-not-neutral.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
@@ -10,6 +10,7 @@
   <url><loc>https://financeerrata.org/entries/empyrical-gpd-risk-estimates.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/ffn-return-table-ytd.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/finoptions-american-put-gamma-vega.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://financeerrata.org/entries/libreoffice-tbillyield-extra-day.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/lifecontingencies-duration-k-scaling.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/okama-drawdowns-opening-peak.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/okama-irr-floored-wealth.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
@@ -31,7 +32,7 @@
   <url><loc>https://financeerrata.org/entries/riskfolio-hrp-herc-nco-bounds.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/riskfolio-return-minus-mar-ratio.html</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://financeerrata.org/entries/yieldcurves-short-maturity-zero-price.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://financeerrata.org/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>
+  <url><loc>https://financeerrata.org/</loc><lastmod>2026-12-26</lastmod><priority>1.0</priority></url>
   <url><loc>https://financeerrata.org/known-problems.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/mission-control.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/policies.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -47,7 +48,7 @@
   <url><loc>https://financeerrata.org/software/bond-pricing.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/commercial-use.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/cvxportfolio.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://financeerrata.org/software/defects.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://financeerrata.org/software/defects.html</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/derivmkts.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/empyrical-reloaded.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/ffn.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -61,7 +62,7 @@
   <url><loc>https://financeerrata.org/software/formulajs.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/formulas.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/hyperformula.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://financeerrata.org/software/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://financeerrata.org/software/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/lean.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/lifecontingencies.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/software/mibian.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -95,11 +96,11 @@
   <url><loc>https://financeerrata.org/subscribe.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/topics/annuities.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/topics/backtests.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://financeerrata.org/topics/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
-  <url><loc>https://financeerrata.org/topics/metrics.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://financeerrata.org/topics/</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://financeerrata.org/topics/metrics.html</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/topics/options.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/topics/portfolio.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
-  <url><loc>https://financeerrata.org/topics/software.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://financeerrata.org/topics/software.html</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/topics/taxes.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/topics/withdrawal.html</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://financeerrata.org/updates.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
