@@ -2656,14 +2656,17 @@
    "score": "4",
    "upstream": "new",
    "reported": "2026-12-15",
-   "state": "Open.",
+   "state": "Fixed by contributor Raj Chhetri (commit a7432c4, pull request #6534, 23 Dec 2026); the maintainers closed the issue as completed on 26 Dec 2026. We replayed the code before and after the fix: the minimal case that gave 20 days now gives 0, and the fixed code matched an independent calculation on 2,000 random price series and all 360 prefixes of a long one (the old code differed in 184 and 3 of them). On the master branch (0.91.1 development); not yet in a release.",
    "topics": [
     "metrics",
     "software"
    ],
-   "maintainer_reply": "",
-   "fix_stage": "none",
-   "fix_release": ""
+   "maintainer_reply": "2026-12-26",
+   "fix_stage": "merged",
+   "fix_release": "",
+   "fix_by": "contributor",
+   "fix_author": "Raj Chhetri",
+   "fix_url": "https://github.com/portfolio-performance/portfolio/pull/6534"
   },
   {
    "id": "FE-S-0105",
